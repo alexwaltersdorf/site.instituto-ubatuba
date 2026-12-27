@@ -89,7 +89,7 @@ const _unused_postsDemo = [
     slug: "bituqueira-ecologica-e-projeto-itaguaa-azul-em-acao",
     title: "Bituqueira Ecológica e Projeto Itaguá Azul avançam na conservação das praias",
     excerpt: "O Instituto Ubatuba intensifica as ações da Bituqueira Ecológica e do Projeto Itaguá Azul, iniciativas que combatem a poluição nas praias de Ubatuba e promovem a conservação dos ecossistemas costeiros, alinhadas à ODS 17 de parcerias para o desenvolvimento sustentável.",
-    coverImage: "/manus-storage/ubatuba-natureza_083c332c.png",
+    coverImage: "/manus-storage/ubatuba-natureza.jpg",
     category: "Meio Ambiente",
     publishedAt: new Date("2025-05-22"),
     published: true,

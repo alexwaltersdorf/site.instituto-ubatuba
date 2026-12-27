@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import {
   Shield, FileText, BarChart3, Scale, AlertTriangle, Award,
-  ChevronDown, ChevronRight, Download, ExternalLink, CheckCircle2,
+  ChevronDown, Download, ExternalLink, CheckCircle2,
   Eye, Lock, Users, Globe, ArrowRight, Search, Send, Copy, Check
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
@@ -15,7 +15,7 @@ import { toast } from "sonner";
 import { useSEO } from "@/components/SEOHead";
 
 
-const HERO_IMAGE = "/manus-storage/ubatuba-natureza_083c332c.png";
+const HERO_IMAGE = "/manus-storage/ubatuba-natureza.jpg";
 
 /* ── Dados estáticos ── */
 const principiosGovernanca = [
@@ -41,12 +41,30 @@ const principiosGovernanca = [
   },
 ];
 
+/* Objetivos de Desenvolvimento Sustentável da Agenda 2030.
+   As cores sao as oficiais da ONU e nao seguem a paleta do Instituto de
+   proposito: o selo so e reconhecivel na cor em que a ONU o publica. A paleta
+   do Instituto fica no resto do card (vinheta, borda, botao). */
+const ODS_INFO: Record<number, { nome: string; cor: string }> = {
+  8: { nome: "Trabalho Decente e Crescimento Econômico", cor: "#A21942" },
+  12: { nome: "Consumo e Produção Responsáveis", cor: "#BF8B2E" },
+  16: { nome: "Paz, Justiça e Instituições Eficazes", cor: "#00689D" },
+  17: { nome: "Parcerias e Meios de Implementação", cor: "#19486A" },
+};
+
 const documentosPublicos = [
   {
     categoria: "Governança",
     icone: Shield,
     cor: "text-forest",
     bg: "bg-forest/8",
+    anchor: "doc-governanca",
+    tinta: "bg-forest-dark/42",
+    ring: "ring-forest",
+    imagem: "/imagens/transparencia/governanca.webp",
+    imagemAlt: "Pessoas reunidas ao redor de uma mesa com um documento aberto, diante do mar",
+    resumo: "Estatuto, atas e quem dirige o Instituto.",
+    ods: [16, 17],
     docs: [
       { nome: "Estatuto Social", tipo: "PDF", status: "disponivel", desc: "Documento constitutivo do Instituto, com finalidade, estrutura e normas de funcionamento. Registrado no Registro Civil de Pessoa Jurídica de Ubatuba em 10/09/2021 (Livro A-49, Fls. 208).", url: "/documentos/estatuto-social.pdf" },
       { nome: "Ata de Fundação (30/08/2021)", tipo: "PDF", status: "disponivel", desc: "Ata da Assembleia Geral de Criação e Fundação do Instituto Ubatuba Santuário Ecológico, com o Estatuto aprovado na íntegra.", url: "/documentos/ata-fundacao.pdf" },
@@ -59,6 +77,13 @@ const documentosPublicos = [
     icone: Award,
     cor: "text-earth",
     bg: "bg-earth/8",
+    anchor: "doc-oscip",
+    tinta: "bg-earth/45",
+    ring: "ring-earth",
+    imagem: "/imagens/transparencia/oscip.webp",
+    imagemAlt: "Certificado com selo em relevo e fita sobre uma mesa de madeira",
+    resumo: "Título concedido pelo Ministério da Justiça em 2025.",
+    ods: [17, 16],
     docs: [
       { nome: "Despacho OSCIP — Ministério da Justiça", tipo: "PDF", status: "disponivel", desc: "Despacho nº 2430/2025 da Secretaria Nacional de Justiça, que deferiu a qualificação como Organização da Sociedade Civil de Interesse Público em 22/10/2025 (Processo SEI/MJ nº 08071.000274/2025-33).", url: "/documentos/despacho-oscip-ministerio-justica.pdf" },
       { nome: "Publicação DOU — Certificação OSCIP", tipo: "PDF", status: "disponivel", desc: "Publicação no Diário Oficial da União nº 207, de 30 de outubro de 2025, confirmando a qualificação OSCIP.", url: "/documentos/publicacao-dou-oscip.pdf" },
@@ -69,6 +94,13 @@ const documentosPublicos = [
     icone: CheckCircle2,
     cor: "text-ocean",
     bg: "bg-ocean/8",
+    anchor: "doc-certidoes",
+    tinta: "bg-azul-oceano/50",
+    ring: "ring-ocean",
+    imagem: "/imagens/transparencia/certidoes.webp",
+    imagemAlt: "Documentos oficiais empilhados ao lado de um carimbo e almofada de tinta",
+    resumo: "Regularidade fiscal, trabalhista e judicial.",
+    ods: [16, 8],
     docs: [
       { nome: "CND — Contas Julgadas Irregulares (TCU)", tipo: "PDF", status: "disponivel", desc: "Certidão Negativa de Contas Julgadas Irregulares do Tribunal de Contas da União. Emitida em 27/12/2026, válida até 26/01/2027.", url: "/documentos/cnd-contas-julgadas-tcu.pdf" },
       { nome: "CND — Débitos Trabalhistas", tipo: "PDF", status: "disponivel", desc: "Certidão Negativa de Débitos Trabalhistas do Tribunal Superior do Trabalho. Emitida em 27/12/2026, válida até 25/06/2027.", url: "/documentos/cnd-debitos-trabalhistas.pdf" },
@@ -83,6 +115,13 @@ const documentosPublicos = [
     icone: BarChart3,
     cor: "text-forest-light",
     bg: "bg-forest-light/8",
+    anchor: "doc-financeiro",
+    tinta: "bg-forest/55",
+    imagem: "/imagens/transparencia/financeiro.webp",
+    ring: "ring-forest-light",
+    imagemAlt: "Relatório com gráficos de barras e linhas ao lado de uma calculadora e moedas",
+    resumo: "Quanto entrou, para onde foi, que resultado deu.",
+    ods: [12, 16, 17],
     docs: [
       { nome: "Demonstrações Financeiras 2024", tipo: "PDF", status: "em_breve", desc: "Balanço patrimonial, DRE e notas explicativas auditadas por empresa independente." },
       { nome: "Relatório de Atividades 2024", tipo: "PDF", status: "em_breve", desc: "Resultados, impacto social e aplicação de recursos do exercício." },
@@ -154,27 +193,78 @@ const statusLabels: Record<string, { label: string; cor: string }> = {
   arquivado: { label: "Arquivado", cor: "text-muted-foreground" },
 };
 
-/* ── Componente Seção Colapsável ── */
-function SecaoColapsavel({ id, titulo, icone: Icone, cor, children, defaultOpen = false }: {
-  id: string; titulo: string; icone: React.ElementType; cor: string; children: React.ReactNode; defaultOpen?: boolean;
-}) {
-  const [aberta, setAberta] = useState(defaultOpen);
+/* ── Selo de ODS ── */
+function SeloODS({ numero }: { numero: number }) {
+  const ods = ODS_INFO[numero];
+  if (!ods) return null;
   return (
-    <div id={id} className="border border-border rounded-xl overflow-hidden">
-      <button
-        onClick={() => setAberta(!aberta)}
-        className="w-full flex items-center justify-between p-6 bg-background hover:bg-muted/30 transition-colors text-left"
-      >
-        <div className="flex items-center gap-4">
-          <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center", cor.replace("text-", "bg-") + "/10")}>
-            <Icone className={cn("w-5 h-5", cor)} />
-          </div>
-          <span className="text-xl font-extrabold text-foreground">{titulo}</span>
+    <span
+      className="flex flex-col items-center justify-center rounded-md px-2.5 py-1 leading-none text-white shadow-sm"
+      style={{ backgroundColor: ods.cor }}
+      title={`ODS ${numero} — ${ods.nome}`}
+    >
+      <span className="text-lg font-extrabold">{numero}</span>
+      <span className="text-[9px] font-bold tracking-wider">ODS</span>
+      <span className="sr-only">{ods.nome}</span>
+    </span>
+  );
+}
+
+/* ── Card de categoria de documento ──
+   Foto de fundo com vinheta na cor da marca, titulo em caixa alta e os ODS da
+   Agenda 2030 a que a categoria responde. Funciona como seletor: o card aberto
+   mostra a lista de documentos no painel abaixo da grade, em largura total,
+   porque num card de ~300px a lista de certidoes fica ilegivel. */
+function CardCategoria({ cat, ativo, onSelect }: {
+  cat: typeof documentosPublicos[0]; ativo: boolean; onSelect: () => void;
+}) {
+  const Icone = cat.icone;
+  const disponiveis = cat.docs.filter((d) => d.status === "disponivel").length;
+  return (
+    <button
+      id={cat.anchor}
+      onClick={onSelect}
+      aria-expanded={ativo}
+      aria-controls="lista-documentos"
+      className={cn(
+        "group relative h-[300px] w-full overflow-hidden rounded-xl text-left shadow-lg transition-all scroll-mt-28",
+        "hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+        ativo ? cn("ring-2 ring-offset-2", cat.ring) : "ring-0"
+      )}
+    >
+      <img
+        src={cat.imagem}
+        alt={cat.imagemAlt}
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+      />
+      {/* Duas camadas de proposito. A tinta da marca sozinha, forte o bastante
+          para o texto branco, virava um chapado que apagava a foto; o degrade
+          preto sozinho tirava a cor do Instituto do card. Uma faz a cor, a
+          outra faz a legibilidade no topo (titulo) e no rodape (selos). */}
+      <div className={cn("absolute inset-0", cat.tinta)} />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/15 to-black/65" />
+      <div className="absolute inset-0 flex flex-col justify-between p-5">
+        <div>
+          <Icone className="mb-2 h-6 w-6 text-white/85" />
+          <h3 className="text-lg font-extrabold uppercase leading-tight tracking-tight text-white">
+            {cat.categoria}
+          </h3>
+          <p className="mt-2 text-xs leading-relaxed text-white/85">{cat.resumo}</p>
         </div>
-        {aberta ? <ChevronDown className="w-5 h-5 text-muted-foreground" /> : <ChevronRight className="w-5 h-5 text-muted-foreground" />}
-      </button>
-      {aberta && <div className="border-t border-border">{children}</div>}
-    </div>
+        <div>
+          <div className="mb-3 flex gap-1.5">
+            {cat.ods.map((n) => <SeloODS key={n} numero={n} />)}
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/95 px-3 py-1.5 text-xs font-semibold text-foreground">
+            {disponiveis > 0
+              ? `${disponiveis} de ${cat.docs.length} ${cat.docs.length === 1 ? "documento" : "documentos"}`
+              : "Em breve"}
+            <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", ativo && "rotate-180")} />
+          </span>
+        </div>
+      </div>
+    </button>
   );
 }
 
@@ -187,6 +277,23 @@ export default function Transparencia() {
     ogTitle: "Transparência | Instituto Ubatuba",
     ogDescription: "Documentos públicos, relatórios financeiros e informações de governança.",
   });
+
+  // Card de documentos aberto. As ancoras levam o prefixo doc- porque
+  // #financeiro e #integridade ja sao secoes proprias mais abaixo na pagina:
+  // o acordeao antigo repetia esses ids e deixava a ancora ambigua.
+  const [categoriaAtiva, setCategoriaAtiva] = useState(0);
+  const catAtiva = documentosPublicos[categoriaAtiva];
+
+  useEffect(() => {
+    const abrirPelaHash = () => {
+      const alvo = window.location.hash.replace("#", "");
+      const idx = documentosPublicos.findIndex((c) => c.anchor === alvo);
+      if (idx >= 0) setCategoriaAtiva(idx);
+    };
+    abrirPelaHash();
+    window.addEventListener("hashchange", abrirPelaHash);
+    return () => window.removeEventListener("hashchange", abrirPelaHash);
+  }, []);
 
   const [protocoloBusca, setProtocoloBusca] = useState("");
   const [protocoloEnviado, setProtocoloEnviado] = useState<string | null>(null);
@@ -327,53 +434,61 @@ export default function Transparencia() {
               </a>.
             </p>
           </div>
-          <div className="space-y-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {documentosPublicos.map((cat, ci) => (
-              <SecaoColapsavel
+              <CardCategoria
                 key={ci}
-                id={ci === 1 ? "financeiro" : ci === 2 ? "integridade" : ""}
-                titulo={cat.categoria}
-                icone={cat.icone}
-                cor={cat.cor}
-                defaultOpen={ci === 0}
-              >
-                <div className="divide-y divide-border">
-                  {cat.docs.map((doc, di) => (
-                    <div key={di} className="flex items-start justify-between gap-4 p-5 hover:bg-muted/20 transition-colors">
-                      <div className="flex items-start gap-3 flex-1 min-w-0">
-                        <FileText className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
-                        <div>
-                          <p className="font-medium text-foreground text-sm">{doc.nome}</p>
-                          <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{doc.desc}</p>
-                        </div>
-                      </div>
-                      <div className="shrink-0">
-                        {doc.status === "disponivel" && (doc as any).url ? (
-                          <a
-                            href={(doc as any).url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-medium text-forest hover:text-forest-dark transition-colors px-3 py-1.5 rounded-lg border border-forest/20 hover:border-forest/40 hover:bg-forest/5"
-                          >
-                            <ExternalLink className="w-3.5 h-3.5" />
-                            Abrir {doc.tipo}
-                          </a>
-                        ) : doc.status === "disponivel" ? (
-                          <button className="inline-flex items-center gap-1.5 text-xs font-medium text-forest hover:text-forest-dark transition-colors px-3 py-1.5 rounded-lg border border-forest/20 hover:border-forest/40 hover:bg-forest/5">
-                            <Download className="w-3.5 h-3.5" />
-                            {doc.tipo}
-                          </button>
-                        ) : (
-                          <span className="text-xs text-muted-foreground px-3 py-1.5 rounded-lg border border-border bg-muted/30">
-                            Em breve
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </SecaoColapsavel>
+                cat={cat}
+                ativo={ci === categoriaAtiva}
+                onSelect={() => setCategoriaAtiva(ci)}
+              />
             ))}
+          </div>
+
+          {/* Lista do card selecionado, em largura total. */}
+          <div id="lista-documentos" className="mt-8 overflow-hidden rounded-xl border border-border bg-background">
+            <div className={cn("flex items-center gap-3 border-b border-border px-5 py-4", catAtiva.bg)}>
+              <catAtiva.icone className={cn("h-5 w-5", catAtiva.cor)} />
+              <h3 className="text-lg font-extrabold text-foreground">{catAtiva.categoria}</h3>
+              <div className="ml-auto flex gap-1.5">
+                {catAtiva.ods.map((n) => <SeloODS key={n} numero={n} />)}
+              </div>
+            </div>
+            <div className="divide-y divide-border">
+              {catAtiva.docs.map((doc, di) => (
+                <div key={di} className="flex items-start justify-between gap-4 p-5 hover:bg-muted/20 transition-colors">
+                  <div className="flex items-start gap-3 flex-1 min-w-0">
+                    <FileText className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-medium text-foreground text-sm">{doc.nome}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{doc.desc}</p>
+                    </div>
+                  </div>
+                  <div className="shrink-0">
+                    {doc.status === "disponivel" && (doc as any).url ? (
+                      <a
+                        href={(doc as any).url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-forest hover:text-forest-dark transition-colors px-3 py-1.5 rounded-lg border border-forest/20 hover:border-forest/40 hover:bg-forest/5"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        Abrir {doc.tipo}
+                      </a>
+                    ) : doc.status === "disponivel" ? (
+                      <button className="inline-flex items-center gap-1.5 text-xs font-medium text-forest hover:text-forest-dark transition-colors px-3 py-1.5 rounded-lg border border-forest/20 hover:border-forest/40 hover:bg-forest/5">
+                        <Download className="w-3.5 h-3.5" />
+                        {doc.tipo}
+                      </button>
+                    ) : (
+                      <span className="text-xs text-muted-foreground px-3 py-1.5 rounded-lg border border-border bg-muted/30">
+                        Em breve
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
