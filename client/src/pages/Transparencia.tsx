@@ -48,11 +48,10 @@ const documentosPublicos = [
     cor: "text-forest",
     bg: "bg-forest/8",
     docs: [
-      { nome: "Estatuto Social (Atualizado 2025)", tipo: "PDF", status: "disponivel", desc: "Documento constitutivo do instituto com finalidade, estrutura e normas de funcionamento — versão atualizada.", url: "/manus-storage/ESTATUTO2025-ATUALIZADO_a0210599.pdf" },
-      { nome: "Estatuto Social (Fundação)", tipo: "PDF", status: "disponivel", desc: "Estatuto original aprovado na Assembleia Geral de Criação e Fundação em 30/08/2021.", url: "/manus-storage/10-ESTATUTOINSTITUTOUBATUBASANTUARIOECOLOGICO_343a2569.pdf" },
-      { nome: "Ata de Fundação (30/08/2021)", tipo: "PDF", status: "disponivel", desc: "Ata da Assembleia Geral de Criação e Fundação do Instituto Ubatuba Santuário Ecológico.", url: "/manus-storage/10-ESTATUTOINSTITUTOUBATUBASANTUARIOECOLOGICO_343a2569.pdf" },
-      { nome: "Composição do Conselho e Diretoria (2025)", tipo: "PDF", status: "disponivel", desc: "Ata de Eleição e Posse dos integrantes dos Órgãos de Administração — Diretoria Executiva e Conselho Fiscal.", url: "/manus-storage/ATADEPOSSE-ATUALIZADO2025_5c0bccec.pdf" },
-      { nome: "Regimento Interno", tipo: "PDF", status: "disponivel", desc: "Normas internas de funcionamento, atribuições, competências e responsabilidades dos órgãos de direção.", url: "/manus-storage/regimento_interno_4eefe0ff.pdf" },
+      { nome: "Estatuto Social", tipo: "PDF", status: "disponivel", desc: "Documento constitutivo do Instituto, com finalidade, estrutura e normas de funcionamento. Registrado no Registro Civil de Pessoa Jurídica de Ubatuba em 10/09/2021 (Livro A-49, Fls. 208).", url: "/documentos/estatuto-social.pdf" },
+      { nome: "Ata de Fundação (30/08/2021)", tipo: "PDF", status: "disponivel", desc: "Ata da Assembleia Geral de Criação e Fundação do Instituto Ubatuba Santuário Ecológico, com o Estatuto aprovado na íntegra.", url: "/documentos/ata-fundacao.pdf" },
+      { nome: "Composição do Conselho e Diretoria (2025)", tipo: "PDF", status: "disponivel", desc: "Ata de Eleição e Posse de 10/04/2025 e respectivos Termos de Posse — Diretoria Executiva e Conselho Fiscal.", url: "/documentos/ata-eleicao-posse-2025.pdf" },
+      { nome: "Regimento Interno", tipo: "PDF", status: "em_breve", desc: "Normas internas de funcionamento, atribuições, competências e responsabilidades dos órgãos de direção." },
     ],
   },
   {
@@ -61,8 +60,8 @@ const documentosPublicos = [
     cor: "text-earth",
     bg: "bg-earth/8",
     docs: [
-      { nome: "Despacho OSCIP — Ministério da Justiça", tipo: "PDF", status: "disponivel", desc: "SEI/MJ — Despacho de qualificação como Organização da Sociedade Civil de Interesse Público.", url: "/manus-storage/SEI_MJ-33323909-Despacho-OSCIP_5fe1c086.pdf" },
-      { nome: "Publicação DOU — Certificação OSCIP", tipo: "PDF", status: "disponivel", desc: "Publicação no Diário Oficial da União em 30 de outubro, confirmando a qualificação OSCIP.", url: "/manus-storage/Publicacao_30_outubro-OSCIP_40a43af2.pdf" },
+      { nome: "Despacho OSCIP — Ministério da Justiça", tipo: "PDF", status: "disponivel", desc: "Despacho nº 2430/2025 da Secretaria Nacional de Justiça, que deferiu a qualificação como Organização da Sociedade Civil de Interesse Público em 22/10/2025 (Processo SEI/MJ nº 08071.000274/2025-33).", url: "/documentos/despacho-oscip-ministerio-justica.pdf" },
+      { nome: "Publicação DOU — Certificação OSCIP", tipo: "PDF", status: "disponivel", desc: "Publicação no Diário Oficial da União nº 207, de 30 de outubro de 2025, confirmando a qualificação OSCIP.", url: "/documentos/publicacao-dou-oscip.pdf" },
     ],
   },
   {
@@ -71,12 +70,12 @@ const documentosPublicos = [
     cor: "text-ocean",
     bg: "bg-ocean/8",
     docs: [
-      { nome: "CND — Contas Julgadas Irregulares (TCU)", tipo: "PDF", status: "disponivel", desc: "Certidão Negativa de Débitos de Contas Julgadas Irregulares pelo Tribunal de Contas da União.", url: "/manus-storage/03-CND-CONTAS-JULGADAS-TCU_39f82166.pdf" },
-      { nome: "CND — Débitos Trabalhistas", tipo: "PDF", status: "disponivel", desc: "Certidão Negativa de Débitos Trabalhistas emitida pelo Tribunal Superior do Trabalho.", url: "/manus-storage/05-CND-DEBITOSTRABALHISTAS_5c815fbb.pdf" },
-      { nome: "CND — Improbidade Administrativa e Inelegibilidade", tipo: "PDF", status: "disponivel", desc: "Certidão Negativa de Improbidade Administrativa e Inelegibilidade do Instituto.", url: "/manus-storage/06-CND-IMPROBIDADE_16b65f4d.pdf" },
-      { nome: "CND — FGTS", tipo: "PDF", status: "disponivel", desc: "Certificado de Regularidade do FGTS emitido pela Caixa Econômica Federal.", url: "/manus-storage/07-CND-FGTS_cc6c8a11.pdf" },
-      { nome: "CND — Estadual (Fazenda do Estado de SP)", tipo: "PDF", status: "disponivel", desc: "Certidão Negativa de Débitos Tributários da Fazenda do Estado de São Paulo.", url: "/manus-storage/24-CNDESTADUAL_c5633455.pdf" },
-      { nome: "CND — Falência e Concordata", tipo: "PDF", status: "disponivel", desc: "Certidão Negativa de Falência, Concordata e Recuperação Judicial.", url: "/manus-storage/CND-FALENCIA-CONCORDATA_63b8e0c6.pdf" },
+      { nome: "CND — Contas Julgadas Irregulares (TCU)", tipo: "PDF", status: "disponivel", desc: "Certidão Negativa de Contas Julgadas Irregulares do Tribunal de Contas da União. Emitida em 27/12/2026, válida até 26/01/2027.", url: "/documentos/cnd-contas-julgadas-tcu.pdf" },
+      { nome: "CND — Débitos Trabalhistas", tipo: "PDF", status: "disponivel", desc: "Certidão Negativa de Débitos Trabalhistas do Tribunal Superior do Trabalho. Emitida em 27/12/2026, válida até 25/06/2027.", url: "/documentos/cnd-debitos-trabalhistas.pdf" },
+      { nome: "CND — Improbidade Administrativa e Inelegibilidade", tipo: "PDF", status: "disponivel", desc: "Certidão Negativa do Cadastro Nacional de Condenações Cíveis por Ato de Improbidade Administrativa e Inelegibilidade (CNJ). Emitida em 27/12/2026.", url: "/documentos/cnd-improbidade-administrativa.pdf" },
+      { nome: "CND — FGTS", tipo: "PDF", status: "disponivel", desc: "Certificado de Regularidade do FGTS emitido pela Caixa Econômica Federal. Válido de 07/12/2026 a 05/01/2027.", url: "/documentos/crf-fgts.pdf" },
+      { nome: "CND — Estadual (Fazenda do Estado de SP)", tipo: "PDF", status: "em_breve", desc: "Certidão Negativa de Débitos Tributários não inscritos na Dívida Ativa do Estado de São Paulo." },
+      { nome: "CND — Falência e Concordata", tipo: "PDF", status: "disponivel", desc: "Certidão Estadual de Distribuições Cíveis do Tribunal de Justiça de São Paulo — falência, concordata e recuperação judicial. Emitida em 27/12/2026.", url: "/documentos/cnd-falencia-concordata.pdf" },
     ],
   },
   {
@@ -315,6 +314,17 @@ export default function Transparencia() {
             <h2 className="section-title mx-auto mb-4">Documentos Institucionais</h2>
             <p className="section-subtitle mx-auto">
               Disponibilizamos todos os documentos relevantes para consulta pública, seguindo o modelo de transparência da Gates Foundation e da Fundação Amazonas Sustentável.
+            </p>
+            {/* Sem esta nota, a tarja parece defeito de digitalização. */}
+            <p className="text-xs text-muted-foreground mx-auto mt-4 max-w-2xl leading-relaxed">
+              Em atendimento à Lei Geral de Proteção de Dados (Lei nº 13.709/2018), os
+              documentos abaixo têm CPF, RG, endereço residencial, telefone e e-mail
+              pessoal dos integrantes ocultados. Nome, cargo e as deliberações permanecem
+              integralmente legíveis. A versão sem tarjas pode ser solicitada, mediante
+              justificativa, pelo e-mail{" "}
+              <a href="mailto:compliance@institutoubatuba.org" className="underline hover:text-forest">
+                compliance@institutoubatuba.org
+              </a>.
             </p>
           </div>
           <div className="space-y-4">

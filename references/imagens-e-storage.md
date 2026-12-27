@@ -54,6 +54,64 @@ grep -rhoE 'manus-storage/[A-Za-z0-9_.-]+' client/ | sed 's#manus-storage/##' | 
 - Novos assets do site devem ir **direto para `client/public/`**, nao para o storage
   da Manus. O padrao de `client/public/cursos/` e o certo.
 
+## Documentos da transparencia (dez/2026)
+
+Os 12 PDFs da pagina de transparencia nunca foram repostos: ficaram na Manus e
+se perderam. O Instituto reenviou os originais, e eles agora moram em
+`client/public/documentos/`, com nome limpo (`estatuto-social.pdf`), fora do
+esquema de chave com hash do `manus-storage`. Novos documentos vao para la.
+
+Dois cuidados que valem para qualquer documento que entre nessa pasta:
+
+- **Dado pessoal.** Ata, termo de posse e lista de presenca trazem CPF, RG,
+  endereco residencial, assinatura e as vezes copia do RG com foto e digital
+  dos integrantes. Isso nao sobe sem tarja. O que a transparencia exige e quem
+  dirige a entidade e em que cargo, nao o CPF de cada um. Conferir pagina por
+  pagina antes de commitar. Como tarjar: secao abaixo.
+- **Validade.** Certidao negativa vence (CRF do FGTS em ~1 mes, CND trabalhista
+  em 180 dias, CND estadual em 6 meses). Certidao vencida publicada e pior que
+  certidao ausente. A data de validade esta na `desc` de cada item em
+  `client/src/pages/Transparencia.tsx`: atualizar junto com o arquivo.
+
+O servidor devolve **404** para um arquivo que falta em `/documentos`
+(terminador em `server/_core/vite.ts`), em vez de entregar a pagina do site com
+status 200. Sem isso um link quebrado passa despercebido.
+
+Os PDFs digitalizados sao pesados (o estatuto veio com 8,9 MB). Reduzir antes
+de commitar, rasterizando em tons de cinza a 150 dpi com lado maior de 1700 px
+e JPEG ~72 — o estatuto caiu para 2,8 MB sem perder legibilidade. O script de
+tarja ja faz essa reducao.
+
+## Como tarjar um documento (dez/2026)
+
+```bash
+apt-get install -y tesseract-ocr tesseract-ocr-por   # o container nao traz
+
+# tarjar:  <entrada> <saida> <paginas a remover> <paginas pretas> <paginas sem tarja>
+python3 scripts/redigir-documentos.py entrada.pdf saida.pdf "9,10,11" "" "8,19"
+python3 scripts/conferir-documentos.py saida.pdf    # tem de imprimir OK
+```
+
+Esses PDFs **nao tem camada de texto**: sao imagem pura. O script rasteriza,
+pinta retangulo opaco e regrava, entao a tarja e destrutiva de verdade — nao e
+overlay que se remove. O OCR serve so para localizar.
+
+Cuidados que custaram caro e estao resolvidos no script:
+
+- **Pagina manuscrita o OCR nao le.** Lista de presenca e requerimento a mao
+  vao em `paginas a remover`, nunca "tarjadas por tentativa". Copia de RG com
+  foto e digital idem: remover a pagina.
+- **O OCR nao le "@".** Devolve `(O`, `(D`, `%`, `E`. Casar e-mail por "@" nao
+  acha nada: casa-se pelo dominio e anda-se para tras.
+- **Numero quebra linha.** `33.599.375-` e `8` saem como tokens separados;
+  tarjar so o primeiro deixa o digito verificador na pagina.
+- **A sede do Instituto fica.** Pessoa juridica nao e titular de dado pessoal e
+  o Artigo 1o do Estatuto precisa declarar a sede. So e tarjada quando aparece
+  como residencia de alguem ("domiciliado na...").
+
+**Sempre rodar o `conferir`**, que faz OCR do resultado do zero. Foi ele que
+pegou tres vazamentos que passaram pela conferencia visual.
+
 ## Resgatar o que ainda esta na Manus
 
 Se a credencial do projeto Manus voltar a valer, da para baixar TUDO de uma vez e
