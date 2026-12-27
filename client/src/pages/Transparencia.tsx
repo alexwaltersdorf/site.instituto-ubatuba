@@ -49,8 +49,8 @@ const documentosPublicos = [
     bg: "bg-forest/8",
     docs: [
       { nome: "Estatuto Social", tipo: "PDF", status: "disponivel", desc: "Documento constitutivo do Instituto, com finalidade, estrutura e normas de funcionamento. Registrado no Registro Civil de Pessoa Jurídica de Ubatuba em 10/09/2021 (Livro A-49, Fls. 208).", url: "/documentos/estatuto-social.pdf" },
-      { nome: "Ata de Fundação (30/08/2021)", tipo: "PDF", status: "em_breve", desc: "Ata da Assembleia Geral de Criação e Fundação do Instituto Ubatuba Santuário Ecológico." },
-      { nome: "Composição do Conselho e Diretoria (2025)", tipo: "PDF", status: "em_breve", desc: "Ata de Eleição e Posse dos integrantes dos Órgãos de Administração — Diretoria Executiva e Conselho Fiscal." },
+      { nome: "Ata de Fundação (30/08/2021)", tipo: "PDF", status: "disponivel", desc: "Ata da Assembleia Geral de Criação e Fundação do Instituto Ubatuba Santuário Ecológico, com o Estatuto aprovado na íntegra.", url: "/documentos/ata-fundacao.pdf" },
+      { nome: "Composição do Conselho e Diretoria (2025)", tipo: "PDF", status: "disponivel", desc: "Ata de Eleição e Posse de 10/04/2025 e respectivos Termos de Posse — Diretoria Executiva e Conselho Fiscal.", url: "/documentos/ata-eleicao-posse-2025.pdf" },
       { nome: "Regimento Interno", tipo: "PDF", status: "em_breve", desc: "Normas internas de funcionamento, atribuições, competências e responsabilidades dos órgãos de direção." },
     ],
   },
@@ -314,6 +314,17 @@ export default function Transparencia() {
             <h2 className="section-title mx-auto mb-4">Documentos Institucionais</h2>
             <p className="section-subtitle mx-auto">
               Disponibilizamos todos os documentos relevantes para consulta pública, seguindo o modelo de transparência da Gates Foundation e da Fundação Amazonas Sustentável.
+            </p>
+            {/* Sem esta nota, a tarja parece defeito de digitalização. */}
+            <p className="text-xs text-muted-foreground mx-auto mt-4 max-w-2xl leading-relaxed">
+              Em atendimento à Lei Geral de Proteção de Dados (Lei nº 13.709/2018), os
+              documentos abaixo têm CPF, RG, endereço residencial, telefone e e-mail
+              pessoal dos integrantes ocultados. Nome, cargo e as deliberações permanecem
+              integralmente legíveis. A versão sem tarjas pode ser solicitada, mediante
+              justificativa, pelo e-mail{" "}
+              <a href="mailto:compliance@institutoubatuba.org" className="underline hover:text-forest">
+                compliance@institutoubatuba.org
+              </a>.
             </p>
           </div>
           <div className="space-y-4">
