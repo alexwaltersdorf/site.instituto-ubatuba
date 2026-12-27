@@ -112,6 +112,38 @@ Cuidados que custaram caro e estao resolvidos no script:
 **Sempre rodar o `conferir`**, que faz OCR do resultado do zero. Foi ele que
 pegou tres vazamentos que passaram pela conferencia visual.
 
+## Tarjar um PDF que TEM texto e assinatura digital (dez/2026)
+
+Os demonstrativos financeiros sao outro caso: tem camada de texto de verdade e
+vem assinados digitalmente. `redigir-documentos.py` nao serve aqui.
+
+```bash
+pip install pymupdf    # o container nao traz
+
+python3 scripts/redigir-pdf-assinado.py entrada.pdf saida.pdf "287.086.128-11" "fulano@exemplo.com"
+pdftotext saida.pdf - | grep -c "287.086"    # tem de dar 0
+```
+
+- **Retangulo preto nao basta.** Com camada de texto, desenhar por cima nao
+  apaga nada: o dado continua selecionavel e sai no `pdftotext`. E preciso
+  `apply_redactions`, que remove do content stream antes de pintar.
+- **Tarjar quebra a assinatura digital, e nao ha contorno.** Mudar um byte
+  coberto pela assinatura a invalida, por definicao. Pior: o `/ByteRange` que
+  sobra passa a apontar para fora do arquivo reescrito, e o leitor abre o PDF
+  com "pelo menos uma assinatura e invalida" — num documento de transparencia
+  isso sugere adulteracao das contas quando o que houve foi protecao de dado
+  pessoal. Por isso o script tambem remove os campos de assinatura e zera o
+  `/SigFlags`. O carimbo visual ("Assinado de forma digital por...") e conteudo
+  de pagina e continua visivel.
+- **O original assinado nao se substitui.** Fica arquivado no Instituto e e ele
+  que vale para fins legais. O que vai ao site e copia informativa, e a nota de
+  LGPD da pagina de transparencia diz isso.
+- **Dado de pessoa juridica fica.** CNPJ, CRC, razao social e endereco
+  comercial do escritorio contabil permanecem: sao eles que permitem conferir
+  quem elaborou as contas. So o e-mail nominal de pessoa fisica foi tarjado.
+- O `conferir-documentos.py` ainda aponta o telefone e o site do escritorio.
+  E esperado: sao identificadores comerciais da empresa, mantidos de proposito.
+
 ## Resgatar o que ainda esta na Manus
 
 Se a credencial do projeto Manus voltar a valer, da para baixar TUDO de uma vez e
