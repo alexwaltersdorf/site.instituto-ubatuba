@@ -54,6 +54,33 @@ grep -rhoE 'manus-storage/[A-Za-z0-9_.-]+' client/ | sed 's#manus-storage/##' | 
 - Novos assets do site devem ir **direto para `client/public/`**, nao para o storage
   da Manus. O padrao de `client/public/cursos/` e o certo.
 
+## Documentos da transparencia (dez/2026)
+
+Os 12 PDFs da pagina de transparencia nunca foram repostos: ficaram na Manus e
+se perderam. O Instituto reenviou os originais, e eles agora moram em
+`client/public/documentos/`, com nome limpo (`estatuto-social.pdf`), fora do
+esquema de chave com hash do `manus-storage`. Novos documentos vao para la.
+
+Dois cuidados que valem para qualquer documento que entre nessa pasta:
+
+- **Dado pessoal.** Ata, termo de posse e lista de presenca trazem CPF, RG,
+  endereco residencial, assinatura e as vezes copia do RG com foto e digital
+  dos integrantes. Isso nao sobe sem tarja. O que a transparencia exige e quem
+  dirige a entidade e em que cargo, nao o CPF de cada um. Conferir pagina por
+  pagina antes de commitar.
+- **Validade.** Certidao negativa vence (CRF do FGTS em ~1 mes, CND trabalhista
+  em 180 dias, CND estadual em 6 meses). Certidao vencida publicada e pior que
+  certidao ausente. A data de validade esta na `desc` de cada item em
+  `client/src/pages/Transparencia.tsx`: atualizar junto com o arquivo.
+
+O servidor devolve **404** para um arquivo que falta em `/documentos`
+(terminador em `server/_core/vite.ts`), em vez de entregar a pagina do site com
+status 200. Sem isso um link quebrado passa despercebido.
+
+Os PDFs digitalizados sao pesados (o estatuto veio com 8,9 MB). Reduzir antes
+de commitar, rasterizando em tons de cinza a 150 dpi com lado maior de 1700 px
+e JPEG ~72 — o estatuto caiu para 2,8 MB sem perder legibilidade.
+
 ## Resgatar o que ainda esta na Manus
 
 Se a credencial do projeto Manus voltar a valer, da para baixar TUDO de uma vez e

@@ -1881,6 +1881,9 @@ function serveStatic(app) {
     );
   }
   app.use(express2.static(distPath));
+  app.use("/documentos", (_req, res) => {
+    res.status(404).type("text/plain").send("Documento nao encontrado");
+  });
   app.use("*", (req, res) => {
     const indexPath = path3.resolve(distPath, "index.html");
     let html = fs2.readFileSync(indexPath, "utf-8");

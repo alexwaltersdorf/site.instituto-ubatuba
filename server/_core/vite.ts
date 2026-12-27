@@ -122,6 +122,15 @@ export function serveStatic(app: Express) {
 
   app.use(express.static(distPath));
 
+  // Terminador para /documentos: sem ele, um PDF que falta cai no catch-all
+  // abaixo e o visitante recebe a pagina do site com status 200 no lugar do
+  // documento. Foi exatamente assim que os PDFs da transparencia ficaram
+  // quebrados sem ninguem notar. Mesma protecao que registerStorageProxy da a
+  // /manus-storage. Vem depois do express.static, que serve os que existem.
+  app.use("/documentos", (_req, res) => {
+    res.status(404).type("text/plain").send("Documento nao encontrado");
+  });
+
   // fall through to index.html if the file doesn't exist
   // Also inject SEO meta tags for production
   app.use("*", (req, res) => {
