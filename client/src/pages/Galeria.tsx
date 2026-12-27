@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { useSEO } from "@/components/SEOHead";
 
 
-const HERO_IMAGE = "/manus-storage/ubatuba-natureza_083c332c.png";
+const HERO_IMAGE = "/manus-storage/ubatuba-natureza.jpg";
 
 // Galeria com fotos reais do instituto (Instagram e Facebook)
 const galeriaDemo = [
@@ -60,7 +60,7 @@ const galeriaDemo = [
   },
   {
     id: 8,
-    imageUrl: "/manus-storage/ubatuba-natureza_083c332c.png",
+    imageUrl: "/manus-storage/ubatuba-natureza.jpg",
     title: "Mata Atlântica",
     category: "Natureza",
     description: "Conservação da Mata Atlântica — um dos biomas mais ameaçados do planeta",

@@ -3,7 +3,7 @@ import { useSEO } from "@/components/SEOHead";
 
 
 const MATA_IMAGE = "/manus-storage/santuario-mata_c008072f.jpg";
-const NATUREZA_IMAGE = "/manus-storage/ubatuba-natureza_083c332c.png";
+const NATUREZA_IMAGE = "/manus-storage/ubatuba-natureza.jpg";
 
 const valores = [
   { icon: Users, title: "Colaboração", desc: "Construímos pontes entre comunidades, ciência e poder público para gerar impacto real e duradouro em Ubatuba." },
