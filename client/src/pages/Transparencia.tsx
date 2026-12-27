@@ -123,7 +123,8 @@ const documentosPublicos = [
     resumo: "Quanto entrou, para onde foi, que resultado deu.",
     ods: [12, 16, 17],
     docs: [
-      { nome: "Demonstrações Financeiras 2024", tipo: "PDF", status: "em_breve", desc: "Balanço patrimonial, DRE e notas explicativas auditadas por empresa independente." },
+      { nome: "Demonstrações Financeiras 2024", tipo: "PDF", status: "disponivel", desc: "Balanço patrimonial, demonstração do resultado, mutações do patrimônio líquido, fluxo de caixa e notas explicativas do exercício. Receita de R$ 337.941,85 e déficit de R$ 6.328,53 no período. Elaboradas por P.M. Passos Contabilidade (CRC SP321982O9) e assinadas pela diretoria.", url: "/documentos/demonstracoes-financeiras-2024.pdf" },
+      { nome: "Demonstrações Financeiras 2023", tipo: "PDF", status: "disponivel", desc: "Balanço patrimonial, demonstração do resultado, mutações do patrimônio líquido, fluxo de caixa e notas explicativas do exercício. Receita de R$ 145.934,81 e superávit de R$ 1.163,94 no período. Elaboradas por P.M. Passos Contabilidade (CRC SP321982O9) e assinadas pela diretoria.", url: "/documentos/demonstracoes-financeiras-2023.pdf" },
       { nome: "Relatório de Atividades 2024", tipo: "PDF", status: "em_breve", desc: "Resultados, impacto social e aplicação de recursos do exercício." },
     ],
   },
@@ -427,8 +428,10 @@ export default function Transparencia() {
               Em atendimento à Lei Geral de Proteção de Dados (Lei nº 13.709/2018), os
               documentos abaixo têm CPF, RG, endereço residencial, telefone e e-mail
               pessoal dos integrantes ocultados. Nome, cargo e as deliberações permanecem
-              integralmente legíveis. A versão sem tarjas pode ser solicitada, mediante
-              justificativa, pelo e-mail{" "}
+              integralmente legíveis. Ocultar esses dados altera o arquivo e, com isso,
+              invalida a assinatura digital original: as vias aqui publicadas são cópias
+              informativas, e os originais assinados ficam arquivados no Instituto. A
+              versão sem tarjas pode ser solicitada, mediante justificativa, pelo e-mail{" "}
               <a href="mailto:compliance@institutoubatuba.org" className="underline hover:text-forest">
                 compliance@institutoubatuba.org
               </a>.
