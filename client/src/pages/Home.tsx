@@ -8,7 +8,27 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import WaveDivider from "@/components/WaveDivider";
 import FloatingSidebar from "@/components/FloatingSidebar";
 
-const HERO_IMAGE = "/manus-storage/ubatuba-hero_110ea313.jpg";
+/* Capas do carrossel. Cada uma tem duas versoes: a horizontal, para desktop, e
+   um recorte vertical proprio para celular.
+
+   Por que duas. A area que a capa precisa preencher muda muito de forma: no
+   desktop e 1,37:1 deitada, no celular e 0,46:1 em pe. Com um arquivo so, o
+   object-cover resolvia isso cortando as laterais, e no celular sobrava a
+   faixa central de 20% da largura — a foto chegava irreconhecivel em quem
+   acessa pelo telefone, que e a maioria. O recorte de celular e enquadrado a
+   mao em 0,46:1, que e a proporcao de tela de praticamente todo aparelho, e
+   por isso aparece inteiro. */
+const HERO_1 = "/imagens/capa/hero-1-santuario.webp";
+const HERO_1_MOBILE = "/imagens/capa/hero-1-santuario-mobile.webp";
+const HERO_2 = "/imagens/capa/hero-2-escolinhas.webp";
+const HERO_2_MOBILE = "/imagens/capa/hero-2-escolinhas-mobile.webp";
+const HERO_3 = "/imagens/capa/hero-3-ubatuba.webp";
+const HERO_3_MOBILE = "/imagens/capa/hero-3-ubatuba-mobile.webp";
+
+/* Imagens da secao Causas, que nao mudam aqui. A primeira era ate entao a capa
+   do carrossel e se chamava HERO_IMAGE; ficou com nome proprio para que trocar
+   a capa nao troque junto, sem querer, o card de Saude. */
+const CAUSA_SAUDE_IMAGE = "/manus-storage/ubatuba-hero_110ea313.jpg";
 const PRAIA_IMAGE = "/manus-storage/ubatuba-praia_8ed0b366.jpg";
 const NATUREZA_IMAGE = "/manus-storage/ubatuba-natureza.jpg";
 
@@ -20,21 +40,27 @@ const heroSlides = [
     subtitle: "Saúde, esporte e meio ambiente para as comunidades de Ubatuba. Some com a gente e faça parte da rede.",
     cta: "Conhecer as ações",
     ctaHref: "/#acoes",
-    image: HERO_IMAGE,
+    image: HERO_1,
+    imageMobile: HERO_1_MOBILE,
+    alt: "Crianças do projeto Guardiões da Natureza reunidas sob a tenda do Instituto, na praia",
   },
   {
     title: "Cada criança que entra na quadra encontra um caminho.",
     subtitle: "+ de 7.500 aulas ministradas nas escolinhas de surfe, futebol e futevôlei — oportunidades reais para jovens de Ubatuba.",
     cta: "Veja nosso impacto",
     ctaHref: "/#acoes",
-    image: PRAIA_IMAGE,
+    image: HERO_2,
+    imageMobile: HERO_2_MOBILE,
+    alt: "Turma da escolinha de surfe do Instituto reunida na areia depois da aula",
   },
   {
     title: "Ubatuba cresce com cuidado.",
     subtitle: "Parcerias entre poder público, institutos e comunidade. Sua contribuição preserva ecossistemas e transforma vidas.",
     cta: "Quero ser voluntário",
     ctaHref: "/apoie",
-    image: NATUREZA_IMAGE,
+    image: HERO_3,
+    imageMobile: HERO_3_MOBILE,
+    alt: "Vista aérea de Ubatuba ao entardecer, com a enseada, a cidade e a serra do mar",
   },
 ];
 
@@ -60,7 +86,7 @@ const causasData = [
     icon: Stethoscope,
     title: "Saúde",
     description: "Mutirões e exames gratuitos com clínicas parceiras. Já realizamos mais de 5.000 exames e atendimentos para a comunidade em parceria com a Total Quality Medicina Diagnóstica. Prevenção e políticas públicas que cuidam de quem mais precisa.",
-    image: HERO_IMAGE,
+    image: CAUSA_SAUDE_IMAGE,
     link: "#acoes",
     gallery: [
       { src: "/manus-storage/saude_equipe_outubro_rosa_30c65acf.webp", alt: "Ação de saúde com a Total Quality Medicina Diagnóstica" },
@@ -722,6 +748,23 @@ export default function Home() {
   // Parallax scroll state
   const [parallaxOffset, setParallaxOffset] = useState(0);
 
+  /* No celular a capa nao tem parallax, e isso e deliberado.
+     O efeito exige renderizar a imagem com 130% da altura da secao, para haver
+     o que deslizar. No desktop isso custa pouco: a area fica 1,37:1 e a foto
+     cabe quase inteira. No celular os mesmos 130% esticam a area para 0,36:1,
+     estreita demais, e o recorte vertical teria de ser uma lasca. Sem os 130%,
+     a area fica na propria proporcao da tela e a foto aparece como foi
+     enquadrada. Um efeito de rolagem vale menos que a foto chegar legivel. */
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
   useEffect(() => {
     // Respect prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -777,12 +820,20 @@ export default function Home() {
               i === currentSlide ? "opacity-100" : "opacity-0 pointer-events-none"
             )}
           >
-            <img
-              src={slide.image}
-              alt={slide.title}
-              className="absolute inset-0 w-full h-[130%] object-cover object-center will-change-transform"
-              style={{ transform: `translateY(${-parallaxOffset * 0.6}px)` }}
-            />
+            <picture>
+              <source media="(max-width: 767px)" srcSet={slide.imageMobile} />
+              <img
+                src={slide.image}
+                alt={slide.alt}
+                fetchPriority={i === 0 ? "high" : undefined}
+                loading={i === 0 ? "eager" : "lazy"}
+                className={cn(
+                  "absolute inset-0 w-full object-cover object-center",
+                  isMobile ? "h-full" : "h-[130%] will-change-transform"
+                )}
+                style={isMobile ? undefined : { transform: `translateY(${-parallaxOffset * 0.6}px)` }}
+              />
+            </picture>
             <div className="absolute inset-0 gradient-hero" />
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-forest-dark/60" />
           </div>
