@@ -42,6 +42,19 @@ const NATUREZA_IMAGE = "/manus-storage/ubatuba-natureza.jpg";
 
 const heroSlides = [
   {
+    /* Texto escrito pelo Instituto, usado como veio: sem ponto final, que e
+       escolha dele. O anterior falava em "quadra" sobre uma foto de turma de
+       surfe na areia. O numero de 7.500 aulas, que saiu daqui, continua no
+       carrossel, no subtitulo da lamina do futebol. */
+    title: "O mar é a nossa sala de aula",
+    subtitle: "Cada sorriso na areia é uma onda de futuro",
+    cta: "Veja nosso impacto",
+    ctaHref: "/#acoes",
+    image: HERO_2,
+    imageMobile: HERO_2_MOBILE,
+    alt: "Turma da escolinha de surfe do Instituto reunida na areia depois da aula",
+  },
+  {
     title: "Um santuário que cuida de gente e de natureza.",
     subtitle: "Saúde, esporte e meio ambiente para as comunidades de Ubatuba. Some com a gente e faça parte da rede.",
     cta: "Conhecer as ações",
@@ -49,15 +62,6 @@ const heroSlides = [
     image: HERO_1,
     imageMobile: HERO_1_MOBILE,
     alt: "Crianças do projeto Guardiões da Natureza reunidas sob a tenda do Instituto, na praia",
-  },
-  {
-    title: "Cada criança que entra na quadra encontra um caminho.",
-    subtitle: "+ de 7.500 aulas ministradas nas escolinhas de surfe, futebol e futevôlei — oportunidades reais para jovens de Ubatuba.",
-    cta: "Veja nosso impacto",
-    ctaHref: "/#acoes",
-    image: HERO_2,
-    imageMobile: HERO_2_MOBILE,
-    alt: "Turma da escolinha de surfe do Instituto reunida na areia depois da aula",
   },
   {
     title: "Ubatuba cresce com cuidado.",
@@ -87,13 +91,22 @@ const heroSlides = [
     alt: "Estudantes segurando mudas nativas durante uma ação de plantio do Instituto",
   },
   {
-    title: "Uma cidade que cabe a pé e de bicicleta.",
-    subtitle: "Mobilização por mais ciclovias em Ubatuba, feita com quem vive a cidade.",
-    cta: "Quero ser voluntário",
-    ctaHref: "/apoie",
+    /* Esta lamina ja afirmou que o Instituto faz "mobilizacao por mais
+       ciclovias em Ubatuba". A frase saiu da foto, nao de um programa: o site
+       nao descreve nenhuma frente de mobilidade urbana em lugar algum, e uma
+       capa nao e lugar de estrear uma atuacao que as outras paginas nao
+       sustentam. O texto agora diz o que da para conferir na propria casa — a
+       pagina /emendas-parlamentares, que publica a execucao das Emendas PIX
+       recebidas por Ubatuba, com valor, situacao e link para o Transferegov.
+       A revitalizacao da ciclovia da Regiao Sul e uma delas, o que liga o
+       texto a foto sem inventar nada. */
+    title: "Acompanhamos onde o dinheiro público chega.",
+    subtitle: "Publicamos a execução das emendas PIX recebidas por Ubatuba de 2020 a 2026, com valor, situação e link para a fonte oficial.",
+    cta: "Ver as emendas",
+    ctaHref: "/emendas-parlamentares",
     image: HERO_6,
     imageMobile: HERO_6_MOBILE,
-    alt: "Participantes de uma ação por mobilidade urbana com cartazes pedindo mais ciclovias",
+    alt: "Moradores de Ubatuba com cartazes pedindo mais ciclovias, em ação pela mobilidade urbana",
   },
 ];
 
