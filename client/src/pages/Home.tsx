@@ -42,15 +42,6 @@ const NATUREZA_IMAGE = "/manus-storage/ubatuba-natureza.jpg";
 
 const heroSlides = [
   {
-    title: "Um santuário que cuida de gente e de natureza.",
-    subtitle: "Saúde, esporte e meio ambiente para as comunidades de Ubatuba. Some com a gente e faça parte da rede.",
-    cta: "Conhecer as ações",
-    ctaHref: "/#acoes",
-    image: HERO_1,
-    imageMobile: HERO_1_MOBILE,
-    alt: "Crianças do projeto Guardiões da Natureza reunidas sob a tenda do Instituto, na praia",
-  },
-  {
     title: "Cada criança que entra na quadra encontra um caminho.",
     subtitle: "+ de 7.500 aulas ministradas nas escolinhas de surfe, futebol e futevôlei — oportunidades reais para jovens de Ubatuba.",
     cta: "Veja nosso impacto",
@@ -58,6 +49,15 @@ const heroSlides = [
     image: HERO_2,
     imageMobile: HERO_2_MOBILE,
     alt: "Turma da escolinha de surfe do Instituto reunida na areia depois da aula",
+  },
+  {
+    title: "Um santuário que cuida de gente e de natureza.",
+    subtitle: "Saúde, esporte e meio ambiente para as comunidades de Ubatuba. Some com a gente e faça parte da rede.",
+    cta: "Conhecer as ações",
+    ctaHref: "/#acoes",
+    image: HERO_1,
+    imageMobile: HERO_1_MOBILE,
+    alt: "Crianças do projeto Guardiões da Natureza reunidas sob a tenda do Instituto, na praia",
   },
   {
     title: "Ubatuba cresce com cuidado.",
