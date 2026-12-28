@@ -132,14 +132,35 @@ const impactNumbers = [
   { value: "120", label: "Bolsas de estudo concedidas", icon: GraduationCap },
 ];
 
+/* Fotos do proprio Instituto, nas quatro modalidades que ele fotografou:
+   futebol, surfe, skate e futevolei. Neste carrossel o `alt` aparece como
+   legenda escrita sobre a foto, entao cada um nomeia a modalidade e descreve
+   so o que da para ver no enquadramento.
+
+   A ordem alterna as modalidades de proposito: quem deixa o carrossel correr
+   ve as quatro logo nas quatro primeiras laminas, em vez de quatro fotos de
+   futebol seguidas. Abre pela turma de futebol com a serra ao fundo, a unica
+   em que aparecem de uma vez a turma inteira, o professor, os coletes do
+   Instituto e a paisagem de Ubatuba.
+
+   A lista anterior saiu inteira: cinco das sete fotos eram de banco de
+   imagens e a setima tinha a legenda "Guardioes do Litoral", um nome de
+   programa que nao existe em lugar nenhum do site. */
 const esporteImages = [
-  { src: "/manus-storage/esporte_futebol_01_eab01f3c.jpg", alt: "Escolinha de Futebol — crianças treinando em campo" },
-  { src: "/imagens/acoes/escolinha-skate.webp", alt: "Escolinha de Skate — turma no bowl, na beira da mata" },
-  { src: "/manus-storage/esporte_surfe_01_4756749a.jpg", alt: "Escolinha de Surfe — aulas no mar de Ubatuba" },
-  { src: "/imagens/acoes/escolinha-futevolei.webp", alt: "Escolinha de Futevôlei — turma na areia, antes do treino" },
-  { src: "/manus-storage/esporte_surfe_02_dcda585e.jpg", alt: "Surfe — jovens conectados com o oceano" },
-  { src: "/manus-storage/esporte_futebol_02_aa55a128.jpg", alt: "Futebol — formação de cidadania pelo esporte" },
-  { src: "/manus-storage/esporte_guardioes_01_8ddcf9ac.webp", alt: "Guardiões do Litoral — jovens protetores da natureza" },
+  { src: "/imagens/esporte/futebol-turma-serra.webp", alt: "Escolinha de Futebol — turma reunida no campo, com a serra do mar ao fundo" },
+  { src: "/imagens/esporte/surfe-turma-praia.webp", alt: "Escolinha de Surfe — turma e instrutores na praia, depois da aula" },
+  { src: "/imagens/esporte/skate-turma-pista.webp", alt: "Escolinha de Skate — turma da pista, cada um com o seu skate" },
+  { src: "/imagens/esporte/futevolei-turma-praia.webp", alt: "Escolinha de Futevôlei — turma na areia, antes do treino" },
+  { src: "/imagens/esporte/futebol-treino-cones.webp", alt: "Escolinha de Futebol — treino de condução de bola entre cones" },
+  { src: "/imagens/esporte/surfe-na-onda.webp", alt: "Escolinha de Surfe — aluno de pé na prancha, na onda" },
+  { src: "/imagens/esporte/skate-primeiros-passos.webp", alt: "Escolinha de Skate — os primeiros metros, de mãos dadas com o professor" },
+  { src: "/imagens/esporte/futevolei-cabeceio.webp", alt: "Escolinha de Futevôlei — treino de cabeceio na beira da praia" },
+  { src: "/imagens/esporte/surfe-parafina.webp", alt: "Escolinha de Surfe — parafinando as pranchas antes de entrar no mar" },
+  { src: "/imagens/esporte/skate-alongamento.webp", alt: "Escolinha de Skate — alongamento em roda antes de subir no skate" },
+  { src: "/imagens/esporte/futebol-turma-campo.webp", alt: "Escolinha de Futebol — turma reunida no gramado no fim do treino" },
+  { src: "/imagens/esporte/surfe-saindo-do-mar.webp", alt: "Escolinha de Surfe — saindo da água com a prancha, no fim da aula" },
+  { src: "/imagens/esporte/skate-aquecimento-bowl.webp", alt: "Escolinha de Skate — aquecimento no bowl, cercado pela mata" },
+  { src: "/imagens/esporte/futevolei-retrato.webp", alt: "Escolinha de Futevôlei — aluno com a camisa da modalidade, na orla" },
 ];
 
 const causasData = [
@@ -486,6 +507,15 @@ const programas = [
     bg: "bg-ocean/10",
     border: "border-ocean/20",
     image: "/manus-storage/esporte_surfe_01_4756749a.jpg",
+    /* Quando existe `images`, o cartao vira carrossel e a foto de banco de
+       imagens acima deixa de aparecer. Ela fica na entrada so porque `image`
+       e lida fora da home, na pagina do programa. */
+    images: [
+      { src: "/imagens/esporte/surfe-turma-praia.webp", alt: "Turma e instrutores da Escolinha de Surfe na praia, depois da aula" },
+      { src: "/imagens/esporte/surfe-na-onda.webp", alt: "Aluno da escolinha de pé na prancha, na onda" },
+      { src: "/imagens/esporte/surfe-parafina.webp", alt: "Alunos parafinando as pranchas antes de entrar no mar" },
+      { src: "/imagens/esporte/surfe-saindo-do-mar.webp", alt: "Alunos saindo da água com a prancha, no fim da aula" },
+    ],
   },
   {
     id: "futebol",
@@ -505,6 +535,11 @@ const programas = [
     bg: "bg-earth/10",
     border: "border-earth/20",
     image: "/manus-storage/esporte_futebol_01_eab01f3c.jpg",
+    images: [
+      { src: "/imagens/esporte/futebol-turma-serra.webp", alt: "Turma da Escolinha de Futebol no campo, com a serra do mar ao fundo" },
+      { src: "/imagens/esporte/futebol-treino-cones.webp", alt: "Treino de condução de bola entre cones" },
+      { src: "/imagens/esporte/futebol-turma-campo.webp", alt: "Turma reunida no gramado no fim do treino" },
+    ],
   },
   {
     id: "futevolei",
@@ -524,6 +559,11 @@ const programas = [
     bg: "bg-forest/10",
     border: "border-forest/20",
     image: "/manus-storage/esporte_futevolei_01_075b0952.jpg",
+    images: [
+      { src: "/imagens/esporte/futevolei-turma-praia.webp", alt: "Turma da Escolinha de Futevôlei na areia, antes do treino" },
+      { src: "/imagens/esporte/futevolei-cabeceio.webp", alt: "Treino de cabeceio na beira da praia" },
+      { src: "/imagens/esporte/futevolei-retrato.webp", alt: "Aluno com a camisa da modalidade, na orla" },
+    ],
   },
   {
     id: "ituaga-azul",
