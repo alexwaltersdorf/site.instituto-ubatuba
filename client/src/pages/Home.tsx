@@ -87,13 +87,22 @@ const heroSlides = [
     alt: "Estudantes segurando mudas nativas durante uma ação de plantio do Instituto",
   },
   {
-    title: "Uma cidade que cabe a pé e de bicicleta.",
-    subtitle: "Mobilização por mais ciclovias em Ubatuba, feita com quem vive a cidade.",
-    cta: "Quero ser voluntário",
-    ctaHref: "/apoie",
+    /* Esta lamina ja afirmou que o Instituto faz "mobilizacao por mais
+       ciclovias em Ubatuba". A frase saiu da foto, nao de um programa: o site
+       nao descreve nenhuma frente de mobilidade urbana em lugar algum, e uma
+       capa nao e lugar de estrear uma atuacao que as outras paginas nao
+       sustentam. O texto agora diz o que da para conferir na propria casa — a
+       pagina /emendas-parlamentares, que publica a execucao das Emendas PIX
+       recebidas por Ubatuba, com valor, situacao e link para o Transferegov.
+       A revitalizacao da ciclovia da Regiao Sul e uma delas, o que liga o
+       texto a foto sem inventar nada. */
+    title: "Acompanhamos onde o dinheiro público chega.",
+    subtitle: "Publicamos a execução das emendas PIX recebidas por Ubatuba de 2020 a 2026, com valor, situação e link para a fonte oficial.",
+    cta: "Ver as emendas",
+    ctaHref: "/emendas-parlamentares",
     image: HERO_6,
     imageMobile: HERO_6_MOBILE,
-    alt: "Participantes de uma ação por mobilidade urbana com cartazes pedindo mais ciclovias",
+    alt: "Moradores de Ubatuba com cartazes pedindo mais ciclovias, em ação pela mobilidade urbana",
   },
 ];
 
