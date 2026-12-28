@@ -313,21 +313,24 @@ export default function Programas() {
       {/* ── Números de Impacto ── */}
       <section className="bg-forest py-14">
         <div className="container">
+          {/* Mesma faixa de numeros da home, no mesmo verde: os numeros saem
+              do branco e vao para o amarelo-sol da marca, que da 5,62:1 de
+              contraste sobre este fundo. */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
             <div>
-              <div className="text-5xl font-extrabold mb-2">7.500+</div>
+              <div className="text-5xl font-extrabold text-amarelo-sol mb-2">7.500+</div>
               <div className="text-sm text-white/60">Aulas Ministradas</div>
             </div>
             <div>
-              <div className="text-5xl font-extrabold mb-2">5.000+</div>
+              <div className="text-5xl font-extrabold text-amarelo-sol mb-2">5.000+</div>
               <div className="text-sm text-white/60">Exames e Atendimentos</div>
             </div>
             <div>
-              <div className="text-5xl font-extrabold mb-2">120</div>
+              <div className="text-5xl font-extrabold text-amarelo-sol mb-2">120</div>
               <div className="text-sm text-white/60">Bolsas de Estudo</div>
             </div>
             <div>
-              <div className="text-5xl font-extrabold mb-2">8+</div>
+              <div className="text-5xl font-extrabold text-amarelo-sol mb-2">8+</div>
               <div className="text-sm text-white/60">Projetos Ativos</div>
             </div>
           </div>

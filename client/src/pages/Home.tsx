@@ -358,7 +358,18 @@ function ImpactCounter({ item, delay }: { item: { value: string; label: string; 
       <div className="w-11 h-11 mx-auto mb-2 rounded-full border-2 border-white/20 flex items-center justify-center">
         <item.icon className="w-5 h-5 text-earth" />
       </div>
-      <div className="text-3xl md:text-4xl font-extrabold text-white mb-1">{displayValue}</div>
+      {/* Os numeros saem do branco e vao para o amarelo-sol da marca. Medi o
+          contraste de toda a paleta sobre o verde desta faixa (bg-forest,
+          #2a502b): amarelo-sol da 5,62:1 e passa ate no criterio de texto
+          corrido, que e 4,5:1.
+
+          Nao da para dar uma cor diferente a cada numero com a paleta do
+          Instituto: o azul-oceano fica em 2,41:1 sobre este verde e reprova
+          ate no criterio de texto grande, que e 3:1, e verde sobre verde
+          (forest-light) fica em 1,59:1. Sobram amarelo e laranja, que sao
+          vizinhos e pareceriam dois tons da mesma cor. Entao e uma cor so,
+          e o laranja segue nos icones logo acima. */}
+      <div className="text-3xl md:text-4xl font-extrabold text-amarelo-sol mb-1">{displayValue}</div>
       <div className="text-xs text-white/60 leading-snug">{item.label}</div>
     </div>
   );
