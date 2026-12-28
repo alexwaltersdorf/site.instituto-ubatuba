@@ -698,8 +698,23 @@ const programas = [
     color: "text-forest-light",
     bg: "bg-forest-light/10",
     border: "border-forest-light/20",
+    /* A unica foto que havia aqui, feira_literaria_alunos_2d34f79e.webp,
+       nao e da Feira: sao dois meninos parafinando uma prancha de surfe na
+       praia, com a marca do Instituto no canto. O arquivo tem "feira
+       literaria" no nome e a legenda dizia "Alunos em atividade educativa",
+       entao a troca passava despercebida. Ele continua no repositorio, mas
+       deixa de representar a Feira aqui e na pagina /programas.
+
+       As cinco que entram sao da Feira Literaria na Escola Marina Nepomuceno
+       do Amaral. A camiseta da equipe traz o ano, 2023; o numero da edicao
+       esta na mesma estampa, mas nao da para ler na foto, entao fica de fora
+       das legendas. */
     images: [
-      { src: "/manus-storage/feira_literaria_alunos_2d34f79e.webp", alt: "Alunos em atividade educativa do Instituto" },
+      { src: "/imagens/feira/feira-tenda-da-semana-literaria.webp", alt: "A tenda da Semana Literária montada com tecidos coloridos no pátio da escola" },
+      { src: "/imagens/feira/feira-bate-papo-com-o-autor.webp", alt: "Bate-papo com o autor convidado, de microfone na mão, durante a Feira" },
+      { src: "/imagens/feira/feira-oficina-com-as-criancas.webp", alt: "Oficina com as crianças durante a Feira, com as peças de papel sobre a mesa" },
+      { src: "/imagens/feira/feira-equipe-e-parceiros.webp", alt: "Equipe e parceiros da Feira Literária com as camisetas da edição, no pátio da escola" },
+      { src: "/imagens/feira/feira-montagem-das-oficinas.webp", alt: "Montagem das oficinas: uma das maquetes de papelão sendo preparada antes da abertura" },
     ],
   },
   {

@@ -125,12 +125,17 @@ const programas = [
     bg: "bg-earth/10",
     border: "border-earth/20",
     images: [
-      { src: "/manus-storage/saude_equipe_outubro_rosa_30c65acf.webp", alt: "Equipe de saúde no Outubro Rosa" },
-      { src: "/manus-storage/saude_palestra_comunitaria_087af887.webp", alt: "Palestra de saúde comunitária" },
-      { src: "/manus-storage/saude_grupo_mulheres_ff963075.webp", alt: "Grupo de mulheres em ação de saúde" },
-      { src: "/manus-storage/saude_evento_rosa_e8d42020.JPEG", alt: "Evento Outubro Rosa com comunidade" },
-      { src: "/manus-storage/saude_ultrassom_85631ea7.webp", alt: "Exame de ultrassom gratuito" },
-      { src: "/manus-storage/saude_consulta_medica_8b0bf6d6.webp", alt: "Consulta médica comunitária" },
+      /* Cinco das seis imagens que estavam nesta lista nao existem no
+         repositorio e davam 404 em producao. No lugar entram as oito fotos
+         de Saude que ja estao no site, as mesmas do card da home. */
+      { src: "/imagens/saude/posto-na-praia.webp", alt: "Aferição de pressão em um posto de saúde do Instituto montado na praia, com fila de moradores" },
+      { src: "/imagens/saude/conferencia-de-saude.webp", alt: "Representantes do Instituto na 9ª Conferência Municipal de Saúde" },
+      { src: "/imagens/saude/outubro-rosa-comunidade.webp", alt: "Encontro do Outubro Rosa reunindo equipe de saúde e mulheres da comunidade" },
+      { src: "/imagens/saude/outubro-rosa-equipe.webp", alt: "Equipe e participantes do Outubro Rosa na clínica parceira" },
+      { src: "/imagens/saude/encontro-sus.webp", alt: "Encontro de conselheiros e movimentos em defesa do SUS" },
+      { src: "/imagens/saude/teste-itagua-azul.webp", alt: "Teste rápido de glicemia durante uma ação do Itaguá Azul, na orla" },
+      { src: "/imagens/saude/avaliacao-corporal.webp", alt: "Avaliação de composição corporal durante atendimento" },
+      { src: "/imagens/saude/oximetro.webp", alt: "Oximetria em uma criança durante atendimento na praia" },
     ],
   },
   {
@@ -150,16 +155,16 @@ const programas = [
     bg: "bg-forest-light/10",
     border: "border-forest-light/20",
     images: [
-      { src: "/manus-storage/feira_literaria_criancas_db3322cc.jpg", alt: "Crianças participando da Feira Literária" },
-      { src: "/manus-storage/feira_literaria_palco_4a670986.JPEG", alt: "Apresentação no palco da Feira Literária" },
-      { src: "/manus-storage/feira_literaria_leitura_b1803c62.jpg", alt: "Momento de leitura com alunos" },
-      { src: "/manus-storage/feira_literaria_banner_e3e5de01.webp", alt: "Banner da Feira Literária" },
-      { src: "/manus-storage/feira_literaria_teatro_7517dc4d.webp", alt: "Encenação teatral dos alunos" },
-      { src: "/manus-storage/feira_literaria_apresentacao_8d9d2a86.webp", alt: "Apresentação cultural dos estudantes" },
-      { src: "/manus-storage/feira_literaria_alunos_2d34f79e.webp", alt: "Alunos reunidos na Feira Literária" },
-      { src: "/manus-storage/feira_literaria_grupo_f4ce68a5.webp", alt: "Grupo de alunos em atividade literária" },
-      { src: "/manus-storage/feira_literaria_plateia_473b972d.webp", alt: "Plateia assistindo à apresentação" },
-      { src: "/manus-storage/feira_literaria_encenacao_9d5acc6f.webp", alt: "Encenação literária dos estudantes" },
+      /* feira_literaria_alunos_2d34f79e.webp saiu daqui: a legenda dizia
+         "Alunos reunidos na Feira Literaria", mas a foto e de dois meninos
+         parafinando uma prancha de surfe na praia. As outras nove imagens
+         que estavam nesta lista nao existem no repositorio e davam 404 em
+         producao, com o espaco em branco no lugar. */
+      { src: "/imagens/feira/feira-tenda-da-semana-literaria.webp", alt: "A tenda da Semana Literária montada com tecidos coloridos no pátio da escola" },
+      { src: "/imagens/feira/feira-bate-papo-com-o-autor.webp", alt: "Bate-papo com o autor convidado, de microfone na mão, durante a Feira" },
+      { src: "/imagens/feira/feira-oficina-com-as-criancas.webp", alt: "Oficina com as crianças durante a Feira, com as peças de papel sobre a mesa" },
+      { src: "/imagens/feira/feira-equipe-e-parceiros.webp", alt: "Equipe e parceiros da Feira Literária com as camisetas da edição, no pátio da escola" },
+      { src: "/imagens/feira/feira-montagem-das-oficinas.webp", alt: "Montagem das oficinas: uma das maquetes de papelão sendo preparada antes da abertura" },
     ],
   },
   {
@@ -179,18 +184,10 @@ const programas = [
     bg: "bg-earth/10",
     border: "border-earth/20",
     images: [
-      { src: "/manus-storage/festival_pipas_praia_a67c2a3e.webp", alt: "Pai e filho empinando pipa na praia" },
-      { src: "/manus-storage/festival_pipas_bandeira_50bc9892.webp", alt: "Pipa com bandeira de Ubatuba" },
-      { src: "/manus-storage/festival_tenda_equipe_47c337af.webp", alt: "Equipe do Instituto na tenda do festival" },
+      /* Onze das treze imagens que estavam nesta lista nao existem no
+         repositorio e davam 404 em producao. Sobraram as duas que existem;
+         nao inventei substitutas. */
       { src: "/manus-storage/festival_oficina_pipas_e69d60d0.webp", alt: "Oficina de construção de pipas" },
-      { src: "/manus-storage/festival_tenda_publico_f81c00a5.webp", alt: "Público no festival com tenda do Instituto" },
-      { src: "/manus-storage/festival_escultura_criancas_6d9d4675.webp", alt: "Crianças esculpindo na areia" },
-      { src: "/manus-storage/festival_escultura_roda_0d35331f.webp", alt: "Escultura de roda na areia" },
-      { src: "/manus-storage/festival_escultura_artista_c4b77740.webp", alt: "Artista criando escultura de tartaruga" },
-      { src: "/manus-storage/festival_escultura_sereia_6bbe8b40.webp", alt: "Escultura de sereia na areia" },
-      { src: "/manus-storage/festival_escultura_pessoa_0e51b2d2.webp", alt: "Escultura de figura humana na areia" },
-      { src: "/manus-storage/festival_escultura_caranguejo_6e7c0afa.webp", alt: "Escultura de caranguejo na areia" },
-      { src: "/manus-storage/festival_escultura_elefante_fe7aba55.webp", alt: "Escultura de elefante na areia" },
       { src: "/manus-storage/festival_comunidade_tenda_c7c9efa8.webp", alt: "Comunidade reunida na tenda do Instituto" },
     ],
   },
