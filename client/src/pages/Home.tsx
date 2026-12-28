@@ -38,6 +38,21 @@ const CAUSA_SAUDE_IMAGE = "/manus-storage/ubatuba-hero_110ea313.jpg";
 const PRAIA_IMAGE = "/manus-storage/ubatuba-praia_8ed0b366.jpg";
 const NATUREZA_IMAGE = "/manus-storage/ubatuba-natureza.jpg";
 
+/* Galeria da area de Saude. Vive numa constante porque a home mostra a mesma
+   lista em dois lugares: o card de Areas de Atuacao e a secao de Programas
+   logo abaixo. Antes as duas repetiam uma foto so, e so uma delas teria sido
+   atualizada se a lista estivesse escrita duas vezes. */
+const SAUDE_GALERIA = [
+  { src: "/imagens/saude/posto-na-praia.webp", alt: "Aferição de pressão em um posto de saúde do Instituto montado na praia, com fila de moradores" },
+  { src: "/imagens/saude/conferencia-de-saude.webp", alt: "Representantes do Instituto na 9ª Conferência Municipal de Saúde" },
+  { src: "/imagens/saude/outubro-rosa-comunidade.webp", alt: "Encontro do Outubro Rosa reunindo equipe de saúde e mulheres da comunidade" },
+  { src: "/imagens/saude/outubro-rosa-equipe.webp", alt: "Equipe e participantes do Outubro Rosa na clínica parceira" },
+  { src: "/imagens/saude/encontro-sus.webp", alt: "Encontro de conselheiros e movimentos em defesa do SUS" },
+  { src: "/imagens/saude/teste-itagua-azul.webp", alt: "Teste rápido de glicemia durante uma ação do Itaguá Azul, na orla" },
+  { src: "/imagens/saude/avaliacao-corporal.webp", alt: "Avaliação de composição corporal durante atendimento" },
+  { src: "/imagens/saude/oximetro.webp", alt: "Oximetria em uma criança durante atendimento na praia" },
+];
+
 /* ── Dados ── */
 
 const heroSlides = [
@@ -136,9 +151,11 @@ const causasData = [
     description: "Mutirões e exames gratuitos com clínicas parceiras. Já realizamos mais de 5.000 exames e atendimentos para a comunidade em parceria com a Total Quality Medicina Diagnóstica. Prevenção e políticas públicas que cuidam de quem mais precisa.",
     image: CAUSA_SAUDE_IMAGE,
     link: "#acoes",
-    gallery: [
-      { src: "/manus-storage/saude_equipe_outubro_rosa_30c65acf.webp", alt: "Ação de saúde com a Total Quality Medicina Diagnóstica" },
-    ],
+    /* Fotos do proprio Instituto. Abre com o posto na praia porque e a unica
+       em que da para ver, de uma vez, quem atende, quem e atendido e a marca
+       do Instituto — as outras mostram encontros e equipes, que dizem menos
+       sobre o que a area faz. */
+    gallery: SAUDE_GALERIA,
   },
   {
     id: "esporte",
@@ -575,9 +592,7 @@ const programas = [
     color: "text-earth",
     bg: "bg-earth/10",
     border: "border-earth/20",
-    images: [
-      { src: "/manus-storage/saude_equipe_outubro_rosa_30c65acf.webp", alt: "Ação de saúde com a Total Quality Medicina Diagnóstica" },
-    ],
+    images: SAUDE_GALERIA,
   },
   {
     id: "educacao",
