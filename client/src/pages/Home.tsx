@@ -139,28 +139,34 @@ const impactNumbers = [
 
    A ordem alterna as modalidades de proposito: quem deixa o carrossel correr
    ve as quatro logo nas quatro primeiras laminas, em vez de quatro fotos de
-   futebol seguidas. Abre pela turma de futebol com a serra ao fundo, a unica
-   em que aparecem de uma vez a turma inteira, o professor, os coletes do
-   Instituto e a paisagem de Ubatuba.
+   futebol seguidas. Abre pela turma de futebol posada com as bolas, a unica
+   em que aparecem de uma vez a turma inteira, os dois professores, os coletes
+   do Instituto e a paisagem de Ubatuba.
+
+   O futebol ganhou tres fotos novas. Saiu daqui "futebol-turma-serra": era
+   outra turma posada em dia de ceu azul, muito parecida com a que abre agora,
+   so que menor e menos nitida. O arquivo continua no repositorio.
 
    A lista anterior saiu inteira: cinco das sete fotos eram de banco de
    imagens e a setima tinha a legenda "Guardioes do Litoral", um nome de
    programa que nao existe em lugar nenhum do site. */
 const esporteImages = [
-  { src: "/imagens/esporte/futebol-turma-serra.webp", alt: "Escolinha de Futebol — turma reunida no campo, com a serra do mar ao fundo" },
+  { src: "/imagens/esporte/futebol-turma-com-as-bolas.webp", alt: "Escolinha de Futebol — turma posada com as bolas e os dois professores, no campo" },
   { src: "/imagens/esporte/surfe-turma-praia.webp", alt: "Escolinha de Surfe — turma e instrutores na praia, depois da aula" },
   { src: "/imagens/esporte/skate-turma-pista.webp", alt: "Escolinha de Skate — turma da pista, cada um com o seu skate" },
   { src: "/imagens/esporte/futevolei-turma-praia.webp", alt: "Escolinha de Futevôlei — turma na areia, antes do treino" },
-  { src: "/imagens/esporte/futebol-treino-cones.webp", alt: "Escolinha de Futebol — treino de condução de bola entre cones" },
+  { src: "/imagens/esporte/futebol-treino-com-os-tecnicos.webp", alt: "Escolinha de Futebol — professores orientando a turma em roda, no meio do treino" },
   { src: "/imagens/esporte/surfe-na-onda.webp", alt: "Escolinha de Surfe — aluno de pé na prancha, na onda" },
   { src: "/imagens/esporte/skate-primeiros-passos.webp", alt: "Escolinha de Skate — os primeiros metros, de mãos dadas com o professor" },
   { src: "/imagens/esporte/futevolei-cabeceio.webp", alt: "Escolinha de Futevôlei — treino de cabeceio na beira da praia" },
+  { src: "/imagens/esporte/futebol-turma-perfilada.webp", alt: "Escolinha de Futebol — turma perfilada de braços cruzados, com as bolas na linha" },
   { src: "/imagens/esporte/surfe-parafina.webp", alt: "Escolinha de Surfe — parafinando as pranchas antes de entrar no mar" },
   { src: "/imagens/esporte/skate-alongamento.webp", alt: "Escolinha de Skate — alongamento em roda antes de subir no skate" },
-  { src: "/imagens/esporte/futebol-turma-campo.webp", alt: "Escolinha de Futebol — turma reunida no gramado no fim do treino" },
+  { src: "/imagens/esporte/futevolei-retrato.webp", alt: "Escolinha de Futevôlei — aluno com a camisa da modalidade, na orla" },
+  { src: "/imagens/esporte/futebol-treino-cones.webp", alt: "Escolinha de Futebol — treino de condução de bola entre cones" },
   { src: "/imagens/esporte/surfe-saindo-do-mar.webp", alt: "Escolinha de Surfe — saindo da água com a prancha, no fim da aula" },
   { src: "/imagens/esporte/skate-aquecimento-bowl.webp", alt: "Escolinha de Skate — aquecimento no bowl, cercado pela mata" },
-  { src: "/imagens/esporte/futevolei-retrato.webp", alt: "Escolinha de Futevôlei — aluno com a camisa da modalidade, na orla" },
+  { src: "/imagens/esporte/futebol-turma-campo.webp", alt: "Escolinha de Futebol — turma reunida no gramado no fim do treino" },
 ];
 
 const causasData = [
@@ -565,8 +571,21 @@ const programas = [
     bg: "bg-earth/10",
     border: "border-earth/20",
     image: "/manus-storage/esporte_futebol_01_eab01f3c.jpg",
+    /* Tres fotos novas entram aqui. Das quatro enviadas, uma ja estava no
+       site: era a propria "futebol-turma-campo" que fecha esta lista, no
+       mesmo tamanho, 768x1024. Comparei pixel a pixel antes de converter.
+
+       Saiu "futebol-turma-serra": outra turma posada em dia de ceu azul,
+       muito parecida com a que abre agora, so que menor e menos nitida. O
+       arquivo continua no repositorio, so deixa de aparecer nos carrosseis.
+
+       Fica o treino nos cones, que e a unica foto de um exercicio tecnico e
+       lastreia o item "treinos regulares com metodologia pedagogica" logo
+       acima. Nenhuma das novas o substitui. */
     images: [
-      { src: "/imagens/esporte/futebol-turma-serra.webp", alt: "Turma da Escolinha de Futebol no campo, com a serra do mar ao fundo" },
+      { src: "/imagens/esporte/futebol-turma-com-as-bolas.webp", alt: "Turma da Escolinha de Futebol posada com as bolas e os dois professores, no campo" },
+      { src: "/imagens/esporte/futebol-treino-com-os-tecnicos.webp", alt: "Professores orientando a turma em roda, no meio do treino" },
+      { src: "/imagens/esporte/futebol-turma-perfilada.webp", alt: "Turma perfilada de braços cruzados, com as bolas alinhadas na marcação do campo" },
       { src: "/imagens/esporte/futebol-treino-cones.webp", alt: "Treino de condução de bola entre cones" },
       { src: "/imagens/esporte/futebol-turma-campo.webp", alt: "Turma reunida no gramado no fim do treino" },
     ],
@@ -734,9 +753,28 @@ const programas = [
     color: "text-earth",
     bg: "bg-earth/10",
     border: "border-earth/20",
+    /* Sete fotos novas. As duas que ja estavam aqui eram as unicas das treze
+       citadas em /programas que existiam de verdade no repositorio; as outras
+       onze davam 404. Agora os dois festivais que a descricao promete tem
+       foto: quatro do Festival de Pipas e duas do de Escultura na Areia.
+
+       A ordem alterna os dois festivais, para que os dois aparecam logo nas
+       primeiras laminas.
+
+       A ultima foto e de um grupo de percussao tocando numa acao do
+       Instituto, debaixo do mesmo arco inflavel que aparece nas fotos das
+       pipas. Nao da para dizer de qual dos dois festivais ela e, entao a
+       legenda nao diz: fala do que se ve. */
     images: [
-      { src: "/manus-storage/festival_comunidade_tenda_c7c9efa8.webp", alt: "Comunidade reunida na tenda do Instituto" },
+      { src: "/imagens/festivais/pipas-oficina-sob-o-arco.webp", alt: "Oficina de pipas do Festival, montada na areia sob o arco do Instituto" },
+      { src: "/imagens/festivais/escultura-criancas-na-areia.webp", alt: "Crianças do Instituto esculpindo na areia, cada equipe em sua quadra demarcada" },
+      { src: "/imagens/festivais/pipas-oficina-nas-mesas.webp", alt: "Mesas da oficina de pipas, com as varetas e o papel de seda sendo montados" },
+      { src: "/imagens/festivais/escultura-elefante.webp", alt: "Escultura de areia de um elefante deitado, acabada, com os detalhes talhados" },
+      { src: "/imagens/festivais/pipas-pronta-para-soltar.webp", alt: "Pipa montada com as cores da bandeira de Ubatuba, pronta para subir" },
       { src: "/manus-storage/festival_oficina_pipas_e69d60d0.webp", alt: "Oficina de construção de pipas" },
+      { src: "/imagens/festivais/pipas-equipe-no-arco.webp", alt: "Equipe e parceiros do Festival diante do arco do Instituto, na praia" },
+      { src: "/manus-storage/festival_comunidade_tenda_c7c9efa8.webp", alt: "Comunidade reunida na tenda do Instituto" },
+      { src: "/imagens/festivais/batuque-apresentacao.webp", alt: "Grupo de percussão se apresentando em uma ação cultural do Instituto" },
     ],
   },
 ];

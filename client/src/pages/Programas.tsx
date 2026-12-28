@@ -43,6 +43,17 @@ const programas = [
     bg: "bg-earth/10",
     border: "border-earth/20",
     image: "/manus-storage/esporte_futebol_01_eab01f3c.jpg",
+    /* Esta entrada mostrava uma foto so. Passa a mostrar as mesmas cinco do
+       cartao da home, tres delas novas. A foto antiga continua no `image`
+       acima: e legitima, do proprio Instituto, e volta a aparecer sozinha se
+       um dia esta lista sair. */
+    images: [
+      { src: "/imagens/esporte/futebol-turma-com-as-bolas.webp", alt: "Turma da Escolinha de Futebol posada com as bolas e os dois professores, no campo" },
+      { src: "/imagens/esporte/futebol-treino-com-os-tecnicos.webp", alt: "Professores orientando a turma em roda, no meio do treino" },
+      { src: "/imagens/esporte/futebol-turma-perfilada.webp", alt: "Turma perfilada de braços cruzados, com as bolas alinhadas na marcação do campo" },
+      { src: "/imagens/esporte/futebol-treino-cones.webp", alt: "Treino de condução de bola entre cones" },
+      { src: "/imagens/esporte/futebol-turma-campo.webp", alt: "Turma reunida no gramado no fim do treino" },
+    ],
   },
   {
     id: "futevolei",
@@ -184,11 +195,20 @@ const programas = [
     bg: "bg-earth/10",
     border: "border-earth/20",
     images: [
-      /* Onze das treze imagens que estavam nesta lista nao existem no
-         repositorio e davam 404 em producao. Sobraram as duas que existem;
-         nao inventei substitutas. */
+      /* Onze das treze imagens que estavam nesta lista nao existiam no
+         repositorio e davam 404 em producao. Sairam, e no lugar delas entram
+         sete fotos novas: quatro do Festival de Pipas, duas do Festival de
+         Escultura na Areia e uma de uma apresentacao de percussao. A ordem
+         alterna os dois festivais. E a mesma lista do cartao da home. */
+      { src: "/imagens/festivais/pipas-oficina-sob-o-arco.webp", alt: "Oficina de pipas do Festival, montada na areia sob o arco do Instituto" },
+      { src: "/imagens/festivais/escultura-criancas-na-areia.webp", alt: "Crianças do Instituto esculpindo na areia, cada equipe em sua quadra demarcada" },
+      { src: "/imagens/festivais/pipas-oficina-nas-mesas.webp", alt: "Mesas da oficina de pipas, com as varetas e o papel de seda sendo montados" },
+      { src: "/imagens/festivais/escultura-elefante.webp", alt: "Escultura de areia de um elefante deitado, acabada, com os detalhes talhados" },
+      { src: "/imagens/festivais/pipas-pronta-para-soltar.webp", alt: "Pipa montada com as cores da bandeira de Ubatuba, pronta para subir" },
       { src: "/manus-storage/festival_oficina_pipas_e69d60d0.webp", alt: "Oficina de construção de pipas" },
+      { src: "/imagens/festivais/pipas-equipe-no-arco.webp", alt: "Equipe e parceiros do Festival diante do arco do Instituto, na praia" },
       { src: "/manus-storage/festival_comunidade_tenda_c7c9efa8.webp", alt: "Comunidade reunida na tenda do Instituto" },
+      { src: "/imagens/festivais/batuque-apresentacao.webp", alt: "Grupo de percussão se apresentando em uma ação cultural do Instituto" },
     ],
   },
 ];
