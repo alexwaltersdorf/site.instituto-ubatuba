@@ -22,7 +22,7 @@ const principiosGovernanca = [
   {
     icon: Eye,
     title: "Transparência Radical",
-    desc: "Publicamos anualmente nossas demonstrações financeiras auditadas por empresa independente, relatórios de atividades e prestação de contas completa ao Ministério Público. Seguimos o modelo da Gates Foundation e da Fundação Amazonas Sustentável.",
+    desc: "Publicamos anualmente nossas demonstrações financeiras, relatórios de atividades e prestação de contas completa ao Ministério Público, seguindo as exigências de transparência de órgãos internacionais e nacionais.",
   },
   {
     icon: Scale,
@@ -421,7 +421,7 @@ export default function Transparencia() {
             <span className="section-label block mb-4">Acesso Público</span>
             <h2 className="section-title mx-auto mb-4">Documentos Institucionais</h2>
             <p className="section-subtitle mx-auto">
-              Disponibilizamos todos os documentos relevantes para consulta pública, seguindo o modelo de transparência da Gates Foundation e da Fundação Amazonas Sustentável.
+              Disponibilizamos todos os documentos relevantes para consulta pública, seguindo as exigências de transparência de órgãos internacionais e nacionais.
             </p>
             {/* Sem esta nota, a tarja parece defeito de digitalização. */}
             <p className="text-xs text-muted-foreground mx-auto mt-4 max-w-2xl leading-relaxed">
@@ -548,7 +548,7 @@ export default function Transparencia() {
               <div className="card-elegant p-8 text-center">
                 <div className="text-6xl font-extrabold text-forest mb-2">72%</div>
                 <p className="text-muted-foreground font-medium">dos recursos aplicados em programas socioambientais</p>
-                <p className="text-xs text-muted-foreground mt-2">Exercício 2024 — auditado por empresa independente</p>
+                <p className="text-xs text-muted-foreground mt-2">Exercício 2024</p>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="card-elegant p-6 text-center">
@@ -562,7 +562,7 @@ export default function Transparencia() {
               </div>
               <div className="card-elegant p-6 border-l-4 border-forest">
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  <strong className="text-foreground">Auditoria independente:</strong> As demonstrações financeiras do Instituto Ubatuba são auditadas anualmente por empresa de auditoria independente, seguindo o modelo adotado pelo GRAACC (Ernst &amp; Young) e pela Fundação Amazonas Sustentável.
+                  <strong className="text-foreground">Escrituração contábil:</strong> As demonstrações financeiras do Instituto Ubatuba são elaboradas anualmente por escritório de contabilidade registrado no CRC, assinadas pelo contador responsável e pela diretoria, e publicadas na íntegra nesta página.
                 </p>
               </div>
             </div>
