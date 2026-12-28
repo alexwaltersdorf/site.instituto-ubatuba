@@ -24,6 +24,12 @@ const HERO_2 = "/imagens/capa/hero-2-escolinhas.webp";
 const HERO_2_MOBILE = "/imagens/capa/hero-2-escolinhas-mobile.webp";
 const HERO_3 = "/imagens/capa/hero-3-ubatuba.webp";
 const HERO_3_MOBILE = "/imagens/capa/hero-3-ubatuba-mobile.webp";
+const HERO_4 = "/imagens/capa/hero-4-futebol.webp";
+const HERO_4_MOBILE = "/imagens/capa/hero-4-futebol-mobile.webp";
+const HERO_5 = "/imagens/capa/hero-5-plantio.webp";
+const HERO_5_MOBILE = "/imagens/capa/hero-5-plantio-mobile.webp";
+const HERO_6 = "/imagens/capa/hero-6-ciclovia.webp";
+const HERO_6_MOBILE = "/imagens/capa/hero-6-ciclovia-mobile.webp";
 
 /* Imagens da secao Causas, que nao mudam aqui. A primeira era ate entao a capa
    do carrossel e se chamava HERO_IMAGE; ficou com nome proprio para que trocar
@@ -62,6 +68,33 @@ const heroSlides = [
     imageMobile: HERO_3_MOBILE,
     alt: "Vista aérea de Ubatuba ao entardecer, com a enseada, a cidade e a serra do mar",
   },
+  {
+    title: "O time começa antes do apito.",
+    subtitle: "A escolinha de futebol é uma das modalidades que somam mais de 7.500 aulas ministradas pelo Instituto.",
+    cta: "Veja nosso impacto",
+    ctaHref: "/#acoes",
+    image: HERO_4,
+    imageMobile: HERO_4_MOBILE,
+    alt: "Turma da escolinha de futebol do Instituto no campo, com os coletes do Instituto",
+  },
+  {
+    title: "Cada muda plantada é um pedaço de mata que volta.",
+    subtitle: "Reflorestamento da Mata Atlântica com escolas e voluntários de Ubatuba.",
+    cta: "Conhecer as ações",
+    ctaHref: "/#acoes",
+    image: HERO_5,
+    imageMobile: HERO_5_MOBILE,
+    alt: "Estudantes segurando mudas nativas durante uma ação de plantio do Instituto",
+  },
+  {
+    title: "Uma cidade que cabe a pé e de bicicleta.",
+    subtitle: "Mobilização por mais ciclovias em Ubatuba, feita com quem vive a cidade.",
+    cta: "Quero ser voluntário",
+    ctaHref: "/apoie",
+    image: HERO_6,
+    imageMobile: HERO_6_MOBILE,
+    alt: "Participantes de uma ação por mobilidade urbana com cartazes pedindo mais ciclovias",
+  },
 ];
 
 const impactNumbers = [
@@ -73,7 +106,9 @@ const impactNumbers = [
 
 const esporteImages = [
   { src: "/manus-storage/esporte_futebol_01_eab01f3c.jpg", alt: "Escolinha de Futebol — crianças treinando em campo" },
+  { src: "/imagens/acoes/escolinha-skate.webp", alt: "Escolinha de Skate — turma no bowl, na beira da mata" },
   { src: "/manus-storage/esporte_surfe_01_4756749a.jpg", alt: "Escolinha de Surfe — aulas no mar de Ubatuba" },
+  { src: "/imagens/acoes/escolinha-futevolei.webp", alt: "Escolinha de Futevôlei — turma na areia, antes do treino" },
   { src: "/manus-storage/esporte_surfe_02_dcda585e.jpg", alt: "Surfe — jovens conectados com o oceano" },
   { src: "/manus-storage/esporte_futebol_02_aa55a128.jpg", alt: "Futebol — formação de cidadania pelo esporte" },
   { src: "/manus-storage/esporte_guardioes_01_8ddcf9ac.webp", alt: "Guardiões do Litoral — jovens protetores da natureza" },
@@ -112,6 +147,8 @@ const causasData = [
     link: "#acoes",
     gallery: [
       { src: "/manus-storage/itaguaazul_voluntarios_praia_f3eed109.jpg", alt: "Voluntários do Itaguá Azul na praia" },
+      { src: "/imagens/acoes/limpeza-de-praia.webp", alt: "Limpeza de praia — o que a turma recolheu em uma manhã" },
+      { src: "/imagens/acoes/acao-na-praia.webp", alt: "Dia de ação na praia — a tenda do Instituto e os coletes dos Guardiões" },
       { src: "/manus-storage/itaguaazul_grupo_limpeza_734d6de7.jpg", alt: "Grupo de voluntários em ação de limpeza" },
       { src: "/manus-storage/itaguaazul_limpeza_praia_8b82609f.jpg", alt: "Limpeza da praia de Ubatuba" },
       { src: "/manus-storage/itaguaazul_canoa_bc570881.jpg", alt: "Voluntárias com canoa na praia" },
@@ -477,6 +514,8 @@ const programas = [
     border: "border-ocean/20",
     images: [
       { src: "/manus-storage/itaguaazul_voluntarios_praia_f3eed109.jpg", alt: "Voluntários do Itaguá Azul na praia" },
+      { src: "/imagens/acoes/limpeza-de-praia.webp", alt: "Limpeza de praia — o que a turma recolheu em uma manhã" },
+      { src: "/imagens/acoes/acao-na-praia.webp", alt: "Dia de ação na praia — a tenda do Instituto e os coletes dos Guardiões" },
       { src: "/manus-storage/itaguaazul_grupo_limpeza_734d6de7.jpg", alt: "Grupo de voluntários em ação de limpeza" },
       { src: "/manus-storage/itaguaazul_limpeza_praia_8b82609f.jpg", alt: "Limpeza da praia de Ubatuba" },
       { src: "/manus-storage/itaguaazul_canoa_bc570881.jpg", alt: "Voluntárias com canoa na praia" },
