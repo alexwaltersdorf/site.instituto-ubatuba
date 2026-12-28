@@ -341,7 +341,7 @@ export default function Transparencia() {
             Compliance e Transparência
           </h1>
           <p className="text-white/70 text-lg max-w-2xl mx-auto leading-relaxed mb-10">
-            Seguimos os mais altos padrões de governança, integridade e prestação de contas — alinhados às melhores práticas de fundações filantrópicas internacionais como a Gates Foundation, Obama Foundation e Instituto Ayrton Senna.
+            Seguimos os mais altos padrões de governança, integridade e prestação de contas, alinhados às exigências de transparência de órgãos internacionais e nacionais.
           </p>
           {/* Navegação rápida */}
           <div className="flex flex-wrap justify-center gap-3">
@@ -524,7 +524,7 @@ export default function Transparencia() {
                 Como aplicamos os recursos
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-8">
-                Seguindo o modelo da Fundação Amazonas Sustentável — que aplica em média 78% dos recursos em áreas finalísticas — o Instituto Ubatuba destina <strong className="text-forest font-semibold">72% dos recursos diretamente aos programas socioambientais</strong>, com total transparência na prestação de contas.
+                O Instituto Ubatuba destina <strong className="text-forest font-semibold">72% dos recursos diretamente aos programas socioambientais</strong>, com total transparência na prestação de contas.
               </p>
               <div className="space-y-5">
                 {alocacaoRecursos.map((item, i) => (
@@ -577,7 +577,7 @@ export default function Transparencia() {
             <span className="section-label block mb-4">Programa de Integridade</span>
             <h2 className="section-title mx-auto mb-4">Ética como fundamento</h2>
             <p className="section-subtitle mx-auto">
-              Inspirado no modelo do Instituto Ayrton Senna — reconhecido entre as 200 melhores organizações de impacto social do mundo — nosso Programa de Integridade estrutura a cultura ética em toda a organização.
+              Nosso Programa de Integridade estrutura a cultura ética em toda a organização, segundo as práticas de compliance consolidadas no terceiro setor.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-6 mb-10">
@@ -651,7 +651,7 @@ export default function Transparencia() {
               <span className="section-label block mb-4">Canal de Ética</span>
               <h2 className="section-title mx-auto mb-4">Denúncias seguras e confidenciais</h2>
               <p className="section-subtitle mx-auto">
-                Seguindo as melhores práticas da Fundação Amazonas Sustentável e do Instituto Ayrton Senna, mantemos um canal seguro, confidencial e — se preferir — completamente anônimo para receber denúncias, sugestões e relatos de irregularidades.
+                Seguindo as melhores práticas de integridade no terceiro setor, mantemos um canal seguro, confidencial e — se preferir — completamente anônimo para receber denúncias, sugestões e relatos de irregularidades.
               </p>
             </div>
 
@@ -827,7 +827,7 @@ export default function Transparencia() {
             <span className="section-label block mb-4">Reconhecimentos</span>
             <h2 className="section-title mx-auto mb-4">Certificações e Selos</h2>
             <p className="section-subtitle mx-auto">
-              Buscamos os mais altos reconhecimentos de qualidade e transparência, seguindo o exemplo da Obama Foundation (GuideStar Platinum) e do Instituto Ayrton Senna (TheDotGood).
+              Buscamos os mais altos reconhecimentos de qualidade e transparência concedidos a organizações da sociedade civil, no Brasil e no exterior.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -863,7 +863,7 @@ export default function Transparencia() {
                 </div>
               </div>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                O Instituto Ubatuba Santuário Ecológico publica anualmente seu Relatório de Transparência e Igualdade Salarial entre Mulheres e Homens, seguindo o modelo adotado pelo GRAACC e pela Fundação Amazonas Sustentável. Acreditamos que a equidade de gênero começa pela transparência remuneratória.
+                O Instituto Ubatuba Santuário Ecológico publica anualmente seu Relatório de Transparência e Igualdade Salarial entre Mulheres e Homens, seguindo as exigências de transparência de órgãos internacionais e nacionais. Acreditamos que a equidade de gênero começa pela transparência remuneratória.
               </p>
               <div className="grid sm:grid-cols-3 gap-4 mb-6">
                 {[
