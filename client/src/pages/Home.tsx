@@ -196,34 +196,45 @@ const causasData = [
     description: "Limpeza de praias, reflorestamento da Mata Atlântica e a Bituqueira Ecológica. Com o Projeto Itaguá Azul, protegemos os ecossistemas marinhos e terrestres de Ubatuba para as próximas gerações.",
     image: NATUREZA_IMAGE,
     link: "#acoes",
-    /* Alterna Itagua Azul e BitucAqui, para que as duas frentes aparecam
-       logo nas primeiras laminas em vez de seis fotos de limpeza seguidas.
+    /* Tres frentes se alternam a cada lamina — limpeza de praia, BitucAqui e
+       plantio — para que as tres aparecam logo no comeco, em vez de seis
+       fotos de limpeza seguidas. Abre pelos Guardioes com os sacos: e a unica
+       em que aparecem de uma vez as criancas, o que foi recolhido, a separacao
+       dos reciclaveis e a paisagem de Ubatuba.
+
+       O plantio entra aqui pela primeira vez. A descricao deste card promete
+       "reflorestamento da Mata Atlantica" desde sempre, e nenhuma das nove
+       fotos antigas mostrava uma muda.
 
        Saiu daqui o card "PROIBIDO FUMAR E JOGAR BITUCA DE CIGARRO", que e
        uma peca grafica de rede social, nao uma foto: num carrossel de fotos
-       de acao ele parecia um anuncio. O arquivo continua no repositorio. */
+       de acao ele parecia um anuncio. O arquivo continua no repositorio.
+
+       As fotos que nao couberam neste carrossel estao nos cartoes de programa
+       logo abaixo, no Projeto Itagua Azul e na Bituqueira Ecologica. */
     gallery: [
       { src: "/imagens/ambiente/guardioes-com-os-sacos.webp", alt: "Guardiões da Natureza com os sacos de lixo e os recicláveis separados, no fim do mutirão" },
       { src: "/imagens/ambiente/bitucaqui-coletor-na-arvore.webp", alt: "Coletor do BitucAqui instalado no tronco de uma árvore, na beira da praia" },
+      { src: "/imagens/ambiente/plantio-mudas-na-mao.webp", alt: "Guardiões da Natureza e voluntários com as mudas nativas na mão, antes do plantio" },
       { src: "/imagens/ambiente/itagua-mutirao-voluntarios.webp", alt: "Mutirão do Itaguá Azul reunido na praia, com os sacos do que foi recolhido" },
       { src: "/imagens/ambiente/bitucaqui-coletor-instalado.webp", alt: "Equipe e parceiro ao lado de um coletor do BitucAqui recém-instalado" },
+      { src: "/imagens/ambiente/plantio-muda-na-terra.webp", alt: "Plantio de uma muda nativa, com as mãos firmando a terra em volta do caule" },
       { src: "/imagens/ambiente/guardioes-catando-na-areia.webp", alt: "Crianças dos Guardiões catando resíduos na areia com pegadores e baldes" },
       { src: "/imagens/ambiente/bitucas-instalacao-artistica.webp", alt: "Bitucas recolhidas na areia, reunidas em uma instalação artística sobre uma peneira" },
-      { src: "/manus-storage/itaguaazul_voluntarios_praia_f3eed109.jpg", alt: "Crianças do Instituto ensacando o lixo recolhido na praia" },
-      { src: "/imagens/ambiente/guardioes-no-arco.webp", alt: "Turma dos Guardiões da Natureza sob o arco inflável do Instituto, na praia" },
-      { src: "/imagens/acoes/limpeza-de-praia.webp", alt: "Limpeza de praia — o que a turma recolheu em uma manhã" },
-      { src: "/imagens/ambiente/coleta-seletiva-no-evento.webp", alt: "Sacos de coleta seletiva alinhados na areia durante uma ação aberta ao público" },
-      { src: "/imagens/ambiente/itagua-entrega-de-luvas.webp", alt: "Entrega de luvas às crianças antes de começar a limpeza, com as canoas ao fundo" },
+      { src: "/imagens/ambiente/plantio-entrega-de-mudas.webp", alt: "Entrega das mudas aos estudantes, no início da ação de plantio" },
+      { src: "/imagens/ambiente/guardioes-limpeza-com-sacos.webp", alt: "Guardiões recolhendo resíduos na areia, com a serra do mar ao fundo" },
       /* O alt deste arquivo dizia "coletor fixado em arvore". Nao e: aqui o
          coletor esta sendo parafusado no pilar azulejado de um quiosque.
-         A foto de coletor em arvore chegou depois e esta cinco linhas acima,
+         A foto de coletor em arvore chegou depois e esta oito linhas acima,
          e a da instalacao artistica, que estava noutro arquivo errado, esta
-         duas linhas acima. As duas legendas existiam antes das fotos. */
+         tres linhas acima. As duas legendas existiam antes das fotos. */
       { src: "/manus-storage/bituqueira_coletor_arvore_6c62721b.jpg", alt: "Instalação de um coletor do BitucAqui no pilar azulejado de um quiosque" },
-      { src: "/imagens/acoes/acao-na-praia.webp", alt: "Dia de ação na praia — a tenda do Instituto e os coletes dos Guardiões" },
+      { src: "/imagens/ambiente/guardioes-cartazes-do-plantio.webp", alt: "Estudantes dos Guardiões com os cartazes que fizeram para a ação de plantio" },
+      { src: "/imagens/ambiente/guardioes-no-arco.webp", alt: "Turma dos Guardiões da Natureza sob o arco inflável do Instituto, na praia" },
       { src: "/imagens/ambiente/bitucaqui-montagem-da-placa.webp", alt: "Montagem da placa do BitucAqui, com o coletor fixado antes da instalação" },
-      { src: "/imagens/ambiente/itagua-canoa-havaiana.webp", alt: "Voluntárias do Itaguá Azul carregando a canoa havaiana na areia" },
-      { src: "/manus-storage/itaguaazul_limpeza_praia_8b82609f.jpg", alt: "Limpeza da praia de Ubatuba" },
+      { src: "/imagens/ambiente/plantio-grupo-no-calcadao.webp", alt: "Todos os participantes da ação de plantio reunidos no calçadão da orla" },
+      { src: "/imagens/acoes/limpeza-de-praia.webp", alt: "Limpeza de praia — o que a turma recolheu em uma manhã" },
+      { src: "/imagens/ambiente/coleta-seletiva-no-evento.webp", alt: "Sacos de coleta seletiva alinhados na areia durante uma ação aberta ao público" },
       { src: "/imagens/ambiente/ecoturismo-muda.webp", alt: "Representante do Instituto com uma muda no II Encontro de Ecoturismo de Ubatuba, em agosto de 2022" },
     ],
   },
@@ -607,11 +618,14 @@ const programas = [
       { src: "/imagens/ambiente/guardioes-catando-na-areia.webp", alt: "Crianças dos Guardiões catando resíduos na areia com pegadores e baldes" },
       { src: "/imagens/acoes/limpeza-de-praia.webp", alt: "Limpeza de praia — o que a turma recolheu em uma manhã" },
       { src: "/imagens/ambiente/itagua-entrega-de-luvas.webp", alt: "Entrega de luvas às crianças antes de começar a limpeza, com as canoas ao fundo" },
-      { src: "/imagens/ambiente/guardioes-no-arco.webp", alt: "Turma dos Guardiões da Natureza sob o arco inflável do Instituto, na praia" },
+      { src: "/imagens/ambiente/guardioes-fim-do-mutirao.webp", alt: "A turma reunida com os sacos cheios, no fim do mutirão de limpeza" },
       { src: "/imagens/acoes/acao-na-praia.webp", alt: "Dia de ação na praia — a tenda do Instituto e os coletes dos Guardiões" },
+      { src: "/imagens/ambiente/guardioes-limpeza-com-sacos.webp", alt: "Guardiões recolhendo resíduos na areia, com a serra do mar ao fundo" },
+      { src: "/imagens/ambiente/guardioes-no-arco.webp", alt: "Turma dos Guardiões da Natureza sob o arco inflável do Instituto, na praia" },
       { src: "/imagens/ambiente/coleta-seletiva-no-evento.webp", alt: "Sacos de coleta seletiva alinhados na areia durante uma ação aberta ao público" },
       { src: "/imagens/ambiente/itagua-canoa-havaiana.webp", alt: "Voluntárias do Itaguá Azul carregando a canoa havaiana na areia" },
       { src: "/manus-storage/itaguaazul_voluntarios_praia_f3eed109.jpg", alt: "Crianças do Instituto ensacando o lixo recolhido na praia" },
+      { src: "/manus-storage/itaguaazul_limpeza_praia_8b82609f.jpg", alt: "Limpeza da praia de Ubatuba" },
     ],
   },
   {
