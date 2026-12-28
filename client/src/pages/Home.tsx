@@ -42,8 +42,12 @@ const NATUREZA_IMAGE = "/manus-storage/ubatuba-natureza.jpg";
 
 const heroSlides = [
   {
-    title: "Cada criança que entra na quadra encontra um caminho.",
-    subtitle: "+ de 7.500 aulas ministradas nas escolinhas de surfe, futebol e futevôlei — oportunidades reais para jovens de Ubatuba.",
+    /* Texto escrito pelo Instituto, usado como veio: sem ponto final, que e
+       escolha dele. O anterior falava em "quadra" sobre uma foto de turma de
+       surfe na areia. O numero de 7.500 aulas, que saiu daqui, continua no
+       carrossel, no subtitulo da lamina do futebol. */
+    title: "O mar é a nossa sala de aula",
+    subtitle: "Cada sorriso na areia é uma onda de futuro",
     cta: "Veja nosso impacto",
     ctaHref: "/#acoes",
     image: HERO_2,
