@@ -203,12 +203,16 @@ const causasData = [
        uma peca grafica de rede social, nao uma foto: num carrossel de fotos
        de acao ele parecia um anuncio. O arquivo continua no repositorio. */
     gallery: [
-      { src: "/manus-storage/itaguaazul_voluntarios_praia_f3eed109.jpg", alt: "Crianças do Instituto ensacando o lixo recolhido na praia" },
+      { src: "/imagens/ambiente/guardioes-com-os-sacos.webp", alt: "Guardiões da Natureza com os sacos de lixo e os recicláveis separados, no fim do mutirão" },
       { src: "/imagens/ambiente/bitucaqui-coletor-na-arvore.webp", alt: "Coletor do BitucAqui instalado no tronco de uma árvore, na beira da praia" },
       { src: "/imagens/ambiente/itagua-mutirao-voluntarios.webp", alt: "Mutirão do Itaguá Azul reunido na praia, com os sacos do que foi recolhido" },
       { src: "/imagens/ambiente/bitucaqui-coletor-instalado.webp", alt: "Equipe e parceiro ao lado de um coletor do BitucAqui recém-instalado" },
-      { src: "/imagens/acoes/limpeza-de-praia.webp", alt: "Limpeza de praia — o que a turma recolheu em uma manhã" },
+      { src: "/imagens/ambiente/guardioes-catando-na-areia.webp", alt: "Crianças dos Guardiões catando resíduos na areia com pegadores e baldes" },
       { src: "/imagens/ambiente/bitucas-instalacao-artistica.webp", alt: "Bitucas recolhidas na areia, reunidas em uma instalação artística sobre uma peneira" },
+      { src: "/manus-storage/itaguaazul_voluntarios_praia_f3eed109.jpg", alt: "Crianças do Instituto ensacando o lixo recolhido na praia" },
+      { src: "/imagens/ambiente/guardioes-no-arco.webp", alt: "Turma dos Guardiões da Natureza sob o arco inflável do Instituto, na praia" },
+      { src: "/imagens/acoes/limpeza-de-praia.webp", alt: "Limpeza de praia — o que a turma recolheu em uma manhã" },
+      { src: "/imagens/ambiente/coleta-seletiva-no-evento.webp", alt: "Sacos de coleta seletiva alinhados na areia durante uma ação aberta ao público" },
       { src: "/imagens/ambiente/itagua-entrega-de-luvas.webp", alt: "Entrega de luvas às crianças antes de começar a limpeza, com as canoas ao fundo" },
       /* O alt deste arquivo dizia "coletor fixado em arvore". Nao e: aqui o
          coletor esta sendo parafusado no pilar azulejado de um quiosque.
@@ -219,7 +223,6 @@ const causasData = [
       { src: "/imagens/acoes/acao-na-praia.webp", alt: "Dia de ação na praia — a tenda do Instituto e os coletes dos Guardiões" },
       { src: "/imagens/ambiente/bitucaqui-montagem-da-placa.webp", alt: "Montagem da placa do BitucAqui, com o coletor fixado antes da instalação" },
       { src: "/imagens/ambiente/itagua-canoa-havaiana.webp", alt: "Voluntárias do Itaguá Azul carregando a canoa havaiana na areia" },
-      { src: "/manus-storage/bituqueira_ponto_coleta_961501c5.jpg", alt: "Ponto de coleta montado em uma ação na orla" },
       { src: "/manus-storage/itaguaazul_limpeza_praia_8b82609f.jpg", alt: "Limpeza da praia de Ubatuba" },
       { src: "/imagens/ambiente/ecoturismo-muda.webp", alt: "Representante do Instituto com uma muda no II Encontro de Ecoturismo de Ubatuba, em agosto de 2022" },
     ],
@@ -599,14 +602,16 @@ const programas = [
     bg: "bg-ocean/10",
     border: "border-ocean/20",
     images: [
-      { src: "/manus-storage/itaguaazul_voluntarios_praia_f3eed109.jpg", alt: "Crianças do Instituto ensacando o lixo recolhido na praia" },
+      { src: "/imagens/ambiente/guardioes-com-os-sacos.webp", alt: "Guardiões da Natureza com os sacos de lixo e os recicláveis separados, no fim do mutirão" },
       { src: "/imagens/ambiente/itagua-mutirao-voluntarios.webp", alt: "Mutirão do Itaguá Azul reunido na praia, com os sacos do que foi recolhido" },
+      { src: "/imagens/ambiente/guardioes-catando-na-areia.webp", alt: "Crianças dos Guardiões catando resíduos na areia com pegadores e baldes" },
       { src: "/imagens/acoes/limpeza-de-praia.webp", alt: "Limpeza de praia — o que a turma recolheu em uma manhã" },
       { src: "/imagens/ambiente/itagua-entrega-de-luvas.webp", alt: "Entrega de luvas às crianças antes de começar a limpeza, com as canoas ao fundo" },
+      { src: "/imagens/ambiente/guardioes-no-arco.webp", alt: "Turma dos Guardiões da Natureza sob o arco inflável do Instituto, na praia" },
       { src: "/imagens/acoes/acao-na-praia.webp", alt: "Dia de ação na praia — a tenda do Instituto e os coletes dos Guardiões" },
+      { src: "/imagens/ambiente/coleta-seletiva-no-evento.webp", alt: "Sacos de coleta seletiva alinhados na areia durante uma ação aberta ao público" },
       { src: "/imagens/ambiente/itagua-canoa-havaiana.webp", alt: "Voluntárias do Itaguá Azul carregando a canoa havaiana na areia" },
-      { src: "/manus-storage/itaguaazul_limpeza_praia_8b82609f.jpg", alt: "Limpeza da praia de Ubatuba" },
-      { src: "/manus-storage/itaguaazul_grupo_limpeza_734d6de7.jpg", alt: "Grupo de voluntários em ação de limpeza" },
+      { src: "/manus-storage/itaguaazul_voluntarios_praia_f3eed109.jpg", alt: "Crianças do Instituto ensacando o lixo recolhido na praia" },
     ],
   },
   {
