@@ -196,16 +196,32 @@ const causasData = [
     description: "Limpeza de praias, reflorestamento da Mata Atlântica e a Bituqueira Ecológica. Com o Projeto Itaguá Azul, protegemos os ecossistemas marinhos e terrestres de Ubatuba para as próximas gerações.",
     image: NATUREZA_IMAGE,
     link: "#acoes",
+    /* Alterna Itagua Azul e BitucAqui, para que as duas frentes aparecam
+       logo nas primeiras laminas em vez de seis fotos de limpeza seguidas.
+
+       Saiu daqui o card "PROIBIDO FUMAR E JOGAR BITUCA DE CIGARRO", que e
+       uma peca grafica de rede social, nao uma foto: num carrossel de fotos
+       de acao ele parecia um anuncio. O arquivo continua no repositorio. */
     gallery: [
-      { src: "/manus-storage/itaguaazul_voluntarios_praia_f3eed109.jpg", alt: "Voluntários do Itaguá Azul na praia" },
+      { src: "/manus-storage/itaguaazul_voluntarios_praia_f3eed109.jpg", alt: "Crianças do Instituto ensacando o lixo recolhido na praia" },
+      { src: "/imagens/ambiente/bitucaqui-coletor-na-arvore.webp", alt: "Coletor do BitucAqui instalado no tronco de uma árvore, na beira da praia" },
+      { src: "/imagens/ambiente/itagua-mutirao-voluntarios.webp", alt: "Mutirão do Itaguá Azul reunido na praia, com os sacos do que foi recolhido" },
+      { src: "/imagens/ambiente/bitucaqui-coletor-instalado.webp", alt: "Equipe e parceiro ao lado de um coletor do BitucAqui recém-instalado" },
       { src: "/imagens/acoes/limpeza-de-praia.webp", alt: "Limpeza de praia — o que a turma recolheu em uma manhã" },
+      { src: "/imagens/ambiente/bitucas-instalacao-artistica.webp", alt: "Bitucas recolhidas na areia, reunidas em uma instalação artística sobre uma peneira" },
+      { src: "/imagens/ambiente/itagua-entrega-de-luvas.webp", alt: "Entrega de luvas às crianças antes de começar a limpeza, com as canoas ao fundo" },
+      /* O alt deste arquivo dizia "coletor fixado em arvore". Nao e: aqui o
+         coletor esta sendo parafusado no pilar azulejado de um quiosque.
+         A foto de coletor em arvore chegou depois e esta cinco linhas acima,
+         e a da instalacao artistica, que estava noutro arquivo errado, esta
+         duas linhas acima. As duas legendas existiam antes das fotos. */
+      { src: "/manus-storage/bituqueira_coletor_arvore_6c62721b.jpg", alt: "Instalação de um coletor do BitucAqui no pilar azulejado de um quiosque" },
       { src: "/imagens/acoes/acao-na-praia.webp", alt: "Dia de ação na praia — a tenda do Instituto e os coletes dos Guardiões" },
-      { src: "/manus-storage/itaguaazul_grupo_limpeza_734d6de7.jpg", alt: "Grupo de voluntários em ação de limpeza" },
+      { src: "/imagens/ambiente/bitucaqui-montagem-da-placa.webp", alt: "Montagem da placa do BitucAqui, com o coletor fixado antes da instalação" },
+      { src: "/imagens/ambiente/itagua-canoa-havaiana.webp", alt: "Voluntárias do Itaguá Azul carregando a canoa havaiana na areia" },
+      { src: "/manus-storage/bituqueira_ponto_coleta_961501c5.jpg", alt: "Ponto de coleta montado em uma ação na orla" },
       { src: "/manus-storage/itaguaazul_limpeza_praia_8b82609f.jpg", alt: "Limpeza da praia de Ubatuba" },
-      { src: "/manus-storage/itaguaazul_canoa_bc570881.jpg", alt: "Voluntárias com canoa na praia" },
-      { src: "/manus-storage/bituqueira_flyer_6acac4ec.jpg", alt: "Projeto BitucAqui" },
-      { src: "/manus-storage/bituqueira_ponto_coleta_961501c5.jpg", alt: "Ponto de coleta de bitucas" },
-      { src: "/manus-storage/bituqueira_coletor_arvore_6c62721b.jpg", alt: "Coletor de bitucas na praia" },
+      { src: "/imagens/ambiente/ecoturismo-muda.webp", alt: "Representante do Instituto com uma muda no II Encontro de Ecoturismo de Ubatuba, em agosto de 2022" },
     ],
   },
 ];
@@ -583,12 +599,14 @@ const programas = [
     bg: "bg-ocean/10",
     border: "border-ocean/20",
     images: [
-      { src: "/manus-storage/itaguaazul_voluntarios_praia_f3eed109.jpg", alt: "Voluntários do Itaguá Azul na praia" },
+      { src: "/manus-storage/itaguaazul_voluntarios_praia_f3eed109.jpg", alt: "Crianças do Instituto ensacando o lixo recolhido na praia" },
+      { src: "/imagens/ambiente/itagua-mutirao-voluntarios.webp", alt: "Mutirão do Itaguá Azul reunido na praia, com os sacos do que foi recolhido" },
       { src: "/imagens/acoes/limpeza-de-praia.webp", alt: "Limpeza de praia — o que a turma recolheu em uma manhã" },
+      { src: "/imagens/ambiente/itagua-entrega-de-luvas.webp", alt: "Entrega de luvas às crianças antes de começar a limpeza, com as canoas ao fundo" },
       { src: "/imagens/acoes/acao-na-praia.webp", alt: "Dia de ação na praia — a tenda do Instituto e os coletes dos Guardiões" },
-      { src: "/manus-storage/itaguaazul_grupo_limpeza_734d6de7.jpg", alt: "Grupo de voluntários em ação de limpeza" },
+      { src: "/imagens/ambiente/itagua-canoa-havaiana.webp", alt: "Voluntárias do Itaguá Azul carregando a canoa havaiana na areia" },
       { src: "/manus-storage/itaguaazul_limpeza_praia_8b82609f.jpg", alt: "Limpeza da praia de Ubatuba" },
-      { src: "/manus-storage/itaguaazul_canoa_bc570881.jpg", alt: "Voluntárias com canoa na praia" },
+      { src: "/manus-storage/itaguaazul_grupo_limpeza_734d6de7.jpg", alt: "Grupo de voluntários em ação de limpeza" },
     ],
   },
   {
@@ -608,11 +626,21 @@ const programas = [
     color: "text-forest",
     bg: "bg-forest/10",
     border: "border-forest/20",
+    /* Sairam as duas pecas graficas de rede social que estavam aqui no meio
+       das fotos: o flyer "PROIBIDO FUMAR E JOGAR BITUCA" e o card "Voce sabia
+       que a bituca de cigarro e o item mais comum de lixo coletado nas
+       praias". Os dois arquivos continuam no repositorio.
+
+       As legendas das duas fotos que chegaram depois ja existiam aqui, so que
+       presas nos arquivos errados: "em arvore" estava na foto da instalacao
+       no pilar, e "instalacao artistica" estava no card informativo. */
     images: [
-      { src: "/manus-storage/bituqueira_flyer_6acac4ec.jpg", alt: "Flyer do projeto BitucAqui com coletor" },
-      { src: "/manus-storage/bituqueira_ponto_coleta_961501c5.jpg", alt: "Ponto de coleta de bitucas instalado" },
-      { src: "/manus-storage/bituqueira_bitucas_arte_71330acd.jpg", alt: "Bitucas coletadas em instalação artística" },
-      { src: "/manus-storage/bituqueira_coletor_arvore_6c62721b.jpg", alt: "Coletor de bitucas fixado em árvore na praia" },
+      { src: "/imagens/ambiente/bitucaqui-coletor-na-arvore.webp", alt: "Coletor do BitucAqui instalado no tronco de uma árvore, na beira da praia" },
+      { src: "/imagens/ambiente/bitucaqui-coletor-instalado.webp", alt: "Equipe e parceiro ao lado de um coletor do BitucAqui recém-instalado" },
+      { src: "/manus-storage/bituqueira_coletor_arvore_6c62721b.jpg", alt: "Instalação de um coletor do BitucAqui no pilar azulejado de um quiosque" },
+      { src: "/imagens/ambiente/bitucaqui-montagem-da-placa.webp", alt: "Montagem da placa do BitucAqui, com o coletor fixado antes da instalação" },
+      { src: "/imagens/ambiente/bitucas-instalacao-artistica.webp", alt: "Bitucas recolhidas na areia, reunidas em uma instalação artística sobre uma peneira" },
+      { src: "/manus-storage/bituqueira_ponto_coleta_961501c5.jpg", alt: "Ponto de coleta montado em uma ação na orla" },
     ],
   },
   {
