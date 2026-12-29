@@ -29,7 +29,12 @@ const _unused_postsDemo = [
     slug: "instituto-ubatuba-publicado-no-diario-oficial-da-uniao",
     title: "Instituto Ubatuba é reconhecido com publicação no Diário Oficial da União",
     excerpt: "O Instituto Ubatuba Santuário Ecológico teve suas ações reconhecidas com publicação no Diário Oficial da União, consolidando seu papel como referência em conservação socioambiental e bem-estar animal no litoral norte de São Paulo.",
-    coverImage: "/manus-storage/ig_foto5_aaa5e221.jpg",
+    /* O arquivo anterior nao existe no repositorio: a capa desta materia
+       aparecia como caixa vazia. Nao ha foto do Instituto que registre a
+       publicacao no Diario Oficial, entao entra a mesma imagem ilustrativa
+       que a pagina de Transparencia ja usa no cartao de OSCIP — um selo de
+       reconhecimento. E ilustrativa, nao registro do ato. */
+    coverImage: "/imagens/transparencia/oscip.webp",
     category: "Institucional",
     publishedAt: new Date("2025-10-15"),
     published: true,
@@ -59,7 +64,10 @@ const _unused_postsDemo = [
     slug: "transparencia-e-governanca-pilares-do-instituto-ubatuba",
     title: "Transparência e governança: os pilares do Instituto Ubatuba",
     excerpt: "Em apresentação realizada para parceiros e colaboradores, o Instituto Ubatuba destacou seus mecanismos de transparência e prestação de contas. A iniciativa reflete os valores centrais da organização: ética, integridade e responsabilidade socioambiental.",
-    coverImage: "/manus-storage/ig_foto2_d635a26f.jpg",
+    /* Mesma situacao: arquivo ausente, caixa vazia. Entra a imagem que a
+       pagina de Transparencia ja usa no cartao de Governanca. Tambem
+       ilustrativa — nao e foto da apresentacao de que a materia fala. */
+    coverImage: "/imagens/transparencia/governanca.webp",
     category: "Governança",
     publishedAt: new Date("2025-08-05"),
     published: true,

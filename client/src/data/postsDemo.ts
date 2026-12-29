@@ -80,7 +80,9 @@ export const postsDemo = [
     slug: "feira-literaria-ods-educacao-cultura",
     title: "Feira Literária: Páginas que Transformam",
     excerpt: "Em parceria com a Escola Marina Nepomuceno do Amaral, a Feira Literária promove acesso à literatura e fortalece a identidade cultural. Conectada aos ODS 4, 10 e 11.",
-    coverImage: "/manus-storage/feira_literaria_criancas_db3322cc.jpg",
+    /* Arquivo ausente. Aqui ha foto de verdade: a oficina com as criancas
+       na propria Feira Literaria, publicada no site. */
+    coverImage: "/imagens/feira/feira-oficina-com-as-criancas.webp",
     category: "Educação e Cultura",
     publishedAt: new Date("2026-07-15T00:44:44.000Z"),
     published: true,
@@ -95,7 +97,9 @@ export const postsDemo = [
     slug: "festivais-culturais-ods-turismo-sustentavel",
     title: "Festivais Culturais: Arte, Tradição e Sustentabilidade",
     excerpt: "O Festival de Pipas e o Festival de Escultura na Areia celebram a cultura local e promovem turismo sustentável em Ubatuba. Alinhados aos ODS 8, 11, 12 e 17.",
-    coverImage: "/manus-storage/festival_pipas_praia_a67c2a3e.webp",
+    /* Arquivo ausente. Entra a foto real do Festival de Pipas: a pipa
+       montada com as cores da bandeira de Ubatuba, pronta para subir. */
+    coverImage: "/imagens/festivais/pipas-pronta-para-soltar.webp",
     category: "Educação e Cultura",
     publishedAt: new Date("2026-07-15T00:44:44.000Z"),
     published: true,

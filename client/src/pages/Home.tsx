@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { LinkAncora } from "@/components/LinkAncora";
 import { ArrowRight, Leaf, Users, Heart, BookOpen, Fish, TreePine, Waves, ChevronDown, ChevronLeft, ChevronRight, Droplets, GraduationCap, Stethoscope, Trophy, Music } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { cn } from "@/lib/utils";
@@ -1086,13 +1087,17 @@ export default function Home() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up" style={{ animationDelay: "0.25s" }}>
-              <Link
+              {/* LinkAncora, nao Link: quatro das seis laminas apontam para
+                  "/#acoes", e estando na propria home o Link do wouter trocava
+                  a URL sem rolar a pagina. Era este o botao que nao levava a
+                  lugar nenhum. */}
+              <LinkAncora
                 href={heroSlides[currentSlide].ctaHref}
                 className="inline-flex items-center gap-2 px-8 py-4 bg-white text-forest font-semibold rounded-sm hover:bg-white/90 transition-all duration-200 shadow-lg hover:shadow-xl active:scale-[0.98]"
               >
                 {heroSlides[currentSlide].cta}
                 <ArrowRight className="w-4 h-4" />
-              </Link>
+              </LinkAncora>
               <Link
                 href="/apoie"
                 className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/60 text-white font-semibold rounded-sm hover:bg-white/10 hover:border-white transition-all duration-200 active:scale-[0.98]"
@@ -1185,13 +1190,13 @@ export default function Home() {
                 Sua doação transforma vidas e preserva a natureza em Ubatuba.
               </p>
             </div>
-            <Link
+            <LinkAncora
               href="/apoie#doacoes"
               className="inline-flex items-center gap-2 px-10 py-4 bg-white text-forest font-bold rounded-sm hover:bg-white/90 transition-all shadow-lg hover:shadow-xl active:scale-[0.98] whitespace-nowrap"
             >
               Doar Agora
               <Heart className="w-5 h-5" />
-            </Link>
+            </LinkAncora>
           </div>
         </div>
       </RevealSection>
@@ -1364,9 +1369,9 @@ export default function Home() {
           </div>
 
           <div className="text-center mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/apoie#parcerias" className="btn-primary">
+            <LinkAncora href="/apoie#parcerias" className="btn-primary">
               Seja nosso parceiro <ArrowRight className="w-4 h-4" />
-            </Link>
+            </LinkAncora>
           </div>
         </div>
       </RevealSection>
@@ -1388,13 +1393,13 @@ export default function Home() {
             Seja como voluntário, doador ou parceiro institucional — sua contribuição é fundamental para ampliar nosso impacto em Ubatuba e região.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/apoie#doacoes" className="inline-flex items-center gap-2 px-8 py-4 bg-ocean text-white font-semibold rounded-sm hover:bg-ocean/90 transition-all active:scale-[0.98]">
+            <LinkAncora href="/apoie#doacoes" className="inline-flex items-center gap-2 px-8 py-4 bg-ocean text-white font-semibold rounded-sm hover:bg-ocean/90 transition-all active:scale-[0.98]">
               Fazer uma doação
               <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link href="/apoie#voluntariado" className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/40 text-white font-semibold rounded-sm hover:bg-white/10 hover:border-white/70 transition-all active:scale-[0.98]">
+            </LinkAncora>
+            <LinkAncora href="/apoie#voluntariado" className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/40 text-white font-semibold rounded-sm hover:bg-white/10 hover:border-white/70 transition-all active:scale-[0.98]">
               Ser voluntário
-            </Link>
+            </LinkAncora>
           </div>
         </div>
       </section>
