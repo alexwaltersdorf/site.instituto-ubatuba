@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { MapaPercurso } from "@/components/MapaPercurso";
 
 /* As doze imagens que esta página usava apontavam para "/manus-storage/" e
    nenhuma existe no repositório: a página inteira aparecia com caixas vazias.
@@ -530,7 +531,7 @@ export default function Ubatuba() {
             <Credito de="cachoeiraPrumirim" />
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
             {CACHOEIRAS.map((cachoeira) => (
               <div key={cachoeira.nome} className="bg-emerald-50 rounded-xl p-5 hover:shadow-md transition-shadow">
                 <h3 className="font-bold text-gray-900 mb-2">{cachoeira.nome}</h3>
@@ -550,6 +551,7 @@ export default function Ubatuba() {
                     {cachoeira.distancia}
                   </span>
                 </div>
+                <MapaPercurso de={cachoeira.nome} />
               </div>
             ))}
           </div>
@@ -605,6 +607,7 @@ export default function Ubatuba() {
                     </span>
                   </div>
                 </div>
+                <MapaPercurso de={trilha.nome} />
               </div>
             ))}
           </div>
