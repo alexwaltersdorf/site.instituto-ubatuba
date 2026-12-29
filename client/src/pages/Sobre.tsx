@@ -25,7 +25,9 @@ const equipe = [
 export default function Sobre() {
   useSEO({
     title: "Sobre Nós | Instituto Ubatuba Santuário Ecológico",
-    description: "Conheça a história, missão, visão e valores do Instituto Ubatuba. Atuamos desde 2019 promovendo inclusão social, saúde e conservação ambiental em Ubatuba-SP.",
+    // "desde 2021": a ata de fundacao publicada em /transparencia e de 30/08/2021.
+    // Este texto dizia 2019 e a caixa logo abaixo na mesma pagina dizia 2020.
+    description: "Conheça a história, missão, visão e valores do Instituto Ubatuba. Atuamos desde 2021 promovendo inclusão social, saúde e conservação ambiental em Ubatuba-SP.",
     keywords: "sobre instituto ubatuba, história, missão, visão, valores, ODS, conservação, ubatuba",
     canonical: "/sobre",
     ogTitle: "Sobre o Instituto Ubatuba",
@@ -76,8 +78,15 @@ export default function Sobre() {
                 alt="Natureza de Ubatuba"
                 className="rounded-lg shadow-2xl w-full h-[450px] object-cover"
               />
+              {/* 2021, nao 2020. A ata da Assembleia Geral de Criacao e Fundacao,
+                  que o proprio site publica em /transparencia, e de 30/08/2021,
+                  convocada por edital de 24/07/2021 no Jornal A Cidade. O termo de
+                  abertura do Diario Geral de 2024 confirma: atos constitutivos
+                  arquivados no 1o Cartorio da Comarca de Ubatuba em sessao de
+                  10/09/2021. A pagina de transparencia ja nomeava o documento como
+                  "Ata de Fundacao (30/08/2021)" — era esta caixa que destoava. */}
               <div className="absolute -top-6 -right-6 bg-forest rounded-lg p-6 text-white shadow-xl">
-                <div className="text-3xl font-extrabold">2020</div>
+                <div className="text-3xl font-extrabold">2021</div>
                 <div className="text-xs text-white/70 mt-1">Ano de fundação</div>
               </div>
             </div>
