@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
+import { LinkAncora } from "@/components/LinkAncora";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -172,7 +173,7 @@ export default function Header() {
             </Link>
 
             {/* Ações */}
-            <a
+            <LinkAncora
               href="/#acoes"
               className={cn(
                 "px-4 py-2 text-sm font-medium tracking-wide rounded-sm transition-all duration-200",
@@ -182,7 +183,7 @@ export default function Header() {
               )}
             >
               Ações
-            </a>
+            </LinkAncora>
 
             {/* Mascotes */}
             <Link
@@ -337,12 +338,12 @@ export default function Header() {
           </Link>
 
           {/* Ações */}
-          <a
+          <LinkAncora
             href="/#acoes"
             className="px-4 py-3 text-sm font-medium rounded-sm transition-colors text-foreground/70 hover:text-forest hover:bg-accent/60"
           >
             Ações
-          </a>
+          </LinkAncora>
 
           {/* Mascotes */}
           <Link
