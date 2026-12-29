@@ -2,7 +2,16 @@ import { Leaf, Target, Eye, Heart, Users, Shield, Lightbulb, Scale, TreePine, St
 import { useSEO } from "@/components/SEOHead";
 
 
-const MATA_IMAGE = "/manus-storage/santuario-mata_c008072f.jpg";
+/* O banner desta pagina apontava para "/manus-storage/santuario-mata_c008072f.jpg",
+   arquivo que nao existe no repositorio e que dava 404 em producao. Ninguem
+   percebeu porque ha um filtro verde-escuro a 80% por cima: o banner aparecia
+   como uma faixa verde lisa, sem foto nenhuma.
+
+   Entra a aerea de Ubatuba, que ja esta no repositorio e e a unica paisagem do
+   acervo — a baia e a Serra do Mar, o territorio que da nome ao Santuario. As
+   outras fotos de capa sao de atividades com pessoas, que nao dizem a mesma
+   coisa debaixo do titulo "Quem Somos". */
+const MATA_IMAGE = "/imagens/capa/hero-3-ubatuba.webp";
 const NATUREZA_IMAGE = "/manus-storage/ubatuba-natureza.jpg";
 
 const valores = [
@@ -39,7 +48,7 @@ export default function Sobre() {
       {/* ── Hero da Página ── */}
       <section className="relative py-28 overflow-hidden">
         <div className="absolute inset-0">
-          <img src={MATA_IMAGE} alt="Santuário Ecológico" className="w-full h-full object-cover" />
+          <img src={MATA_IMAGE} alt="Vista aérea da baía de Ubatuba e da Serra do Mar" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-forest-dark/80" />
         </div>
         <div className="relative container text-center text-white">
