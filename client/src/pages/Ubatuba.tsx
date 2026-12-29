@@ -1,20 +1,74 @@
 import { Link } from "wouter";
 
-// Image URLs from storage
+/* As doze imagens que esta página usava apontavam para "/manus-storage/" e
+   nenhuma existe no repositório: a página inteira aparecia com caixas vazias.
+   Nenhuma foto do acervo do Instituto é desses lugares, e rotular uma praia
+   qualquer como "Ilha das Couves" seria falso, então entraram fotos de
+   licença livre do Wikimedia Commons — cada uma conferida na fonte, olhada
+   antes de entrar, e creditada ao lado da imagem, como as licenças exigem.
+
+   Ficaram de fora o Quilombo da Fazenda e a Aldeia Boa Vista. São comunidades
+   reais, não têm foto no Commons, e pôr ali a imagem de outra comunidade
+   (a vila de pescadores de Picinguaba, por exemplo) diria ao leitor que
+   aquelas pessoas são essas. Melhor um cartão sem foto. */
+
 const IMAGES = {
-  hero: "/manus-storage/ubatuba-praia-paradise_3ba192d3.jpg",
-  ilhaCouves: "/manus-storage/ubatuba-ilha-couves_50b2c97e.jpg",
-  itamambuca: "/manus-storage/ubatuba-praia-itamambuca_8f058337.jpg",
-  praiaAerial: "/manus-storage/ubatuba-praia-aerial_234b8965.jpg",
-  cachoeiraPrumirim: "/manus-storage/ubatuba-cachoeira-prumirim_f938804b.jpg",
-  cachoeiraPrumirim2: "/manus-storage/ubatuba-cachoeira-prumirim2_6d325974.jpg",
-  ilhaAnchieta: "/manus-storage/ubatuba-ilha-anchieta_097f8ca1.jpg",
-  trilha: "/manus-storage/ubatuba-trilha_650f3abf.webp",
-  ilhaAnchieta2: "/manus-storage/ubatuba-ilha-anchieta2_8e667f0e.jpg",
-  quilomboFazenda: "/manus-storage/ubatuba-quilombo-fazenda_03b071d5.jpg",
-  aldeiaBoaVista: "/manus-storage/ubatuba-aldeia-boa-vista_a5e42bb9.jpg",
-  praiaFazenda: "/manus-storage/ubatuba-praia-fazenda_4328246b.jpg",
+  // Foto do próprio Instituto: a aérea da baía, a mesma dos banners de Sobre e Contato
+  hero: "/imagens/capa/hero-3-ubatuba.webp",
+  ilhaCouves: "/imagens/ubatuba/ilha-das-couves.webp",
+  itamambuca: "/imagens/ubatuba/praia-de-itamambuca.webp",
+  cachoeiraPrumirim: "/imagens/ubatuba/cachoeira-do-prumirim.webp",
+  ilhaAnchieta: "/imagens/ubatuba/ilha-anchieta.webp",
+  trilha: "/imagens/ubatuba/trilha-mata-atlantica.webp",
 };
+
+/* Crédito exigido pela licença de cada foto, conferido na página do arquivo
+   no Wikimedia Commons. A aérea da capa é do Instituto e não leva crédito. */
+const CREDITOS: Record<string, { autor: string; licenca: string; url: string }> = {
+  ilhaCouves: {
+    autor: "Fabiane Pereira",
+    licenca: "CC BY 4.0",
+    url: "https://creativecommons.org/licenses/by/4.0/",
+  },
+  itamambuca: {
+    autor: "Deyves Martins / Ubatuba Guide",
+    licenca: "CC BY-SA 2.0",
+    url: "https://creativecommons.org/licenses/by-sa/2.0/",
+  },
+  cachoeiraPrumirim: {
+    autor: "Ícaro Gimenez",
+    licenca: "CC BY-SA 3.0",
+    url: "https://creativecommons.org/licenses/by-sa/3.0/",
+  },
+  ilhaAnchieta: {
+    autor: "Deyves Martins",
+    licenca: "CC BY-SA 4.0",
+    url: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
+  trilha: {
+    autor: "Joalpe",
+    licenca: "CC BY-SA 4.0",
+    url: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
+};
+
+function Credito({ de }: { de: keyof typeof CREDITOS }) {
+  const c = CREDITOS[de];
+  return (
+    <p className="px-3 py-1.5 text-[11px] leading-snug text-gray-500 bg-gray-50">
+      Foto: {c.autor} ·{" "}
+      <a
+        href={c.url}
+        target="_blank"
+        rel="noopener noreferrer license"
+        className="underline hover:text-gray-700"
+      >
+        {c.licenca}
+      </a>{" "}
+      · via Wikimedia Commons
+    </p>
+  );
+}
 
 // Data
 const PRAIAS_DESTAQUE = [
@@ -312,9 +366,12 @@ export default function Ubatuba() {
           <div className="mb-12 rounded-2xl overflow-hidden shadow-xl">
             <img
               src={IMAGES.itamambuca}
-              alt="Vista aérea da Praia de Itamambuca - Ubatuba"
+              alt="Praia de Itamambuca ao entardecer, com a foz do rio refletindo o céu"
+              loading="lazy"
+              decoding="async"
               className="w-full h-64 md:h-96 object-cover"
             />
+            <Credito de="itamambuca" />
           </div>
 
           {/* Beach cards */}
@@ -361,16 +418,22 @@ export default function Ubatuba() {
             <div className="rounded-2xl overflow-hidden shadow-lg">
               <img
                 src={IMAGES.ilhaAnchieta}
-                alt="Ilha Anchieta - Ubatuba"
+                alt="Ilha Anchieta vista do mar, com a Praia das Palmas ao fundo"
                 className="w-full h-64 object-cover"
+                loading="lazy"
+                decoding="async"
               />
+              <Credito de="ilhaAnchieta" />
             </div>
             <div className="rounded-2xl overflow-hidden shadow-lg">
               <img
                 src={IMAGES.ilhaCouves}
-                alt="Ilha das Couves - Ubatuba"
+                alt="Praia de águas turquesa na Ilha das Couves, cercada por mata"
                 className="w-full h-64 object-cover"
+                loading="lazy"
+                decoding="async"
               />
+              <Credito de="ilhaCouves" />
             </div>
           </div>
 
@@ -406,21 +469,18 @@ export default function Ubatuba() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
-            <div className="rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src={IMAGES.cachoeiraPrumirim}
-                alt="Cachoeira do Prumirim - Ubatuba"
-                className="w-full h-72 object-cover"
-              />
-            </div>
-            <div className="rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src={IMAGES.cachoeiraPrumirim2}
-                alt="Cachoeira do Prumirim - vista das quedas"
-                className="w-full h-72 object-cover"
-              />
-            </div>
+          {/* Havia duas fotos aqui. Só existe uma foto de licença livre que
+              seja mesmo da Cachoeira do Prumirim; a segunda ficaria com a
+              legenda certa e a imagem de outra queda. Ficou uma, inteira. */}
+          <div className="mb-12 rounded-2xl overflow-hidden shadow-lg max-w-3xl mx-auto">
+            <img
+              src={IMAGES.cachoeiraPrumirim}
+              alt="Queda d'água da Cachoeira do Prumirim caindo no poço de pedras"
+              className="w-full h-72 md:h-96 object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+            <Credito de="cachoeiraPrumirim" />
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -466,9 +526,12 @@ export default function Ubatuba() {
           <div className="mb-12 rounded-2xl overflow-hidden shadow-xl">
             <img
               src={IMAGES.trilha}
-              alt="Trilha na Mata Atlântica - Ubatuba"
+              alt="Entrada de trilha na Mata Atlântica, com portal de madeira e mata fechada"
               className="w-full h-64 md:h-80 object-cover"
+              loading="lazy"
+              decoding="async"
             />
+            <Credito de="trilha" />
           </div>
 
           <div className="space-y-4">
@@ -524,28 +587,17 @@ export default function Ubatuba() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
-            <div className="rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src={IMAGES.quilomboFazenda}
-                alt="Quilombo da Fazenda - Turismo de Base Comunitária"
-                className="w-full h-64 object-cover"
-              />
-              <div className="p-4 bg-purple-50">
-                <p className="text-sm font-medium text-purple-900">Quilombo da Fazenda — Turismo de Base Comunitária</p>
-              </div>
-            </div>
-            <div className="rounded-2xl overflow-hidden shadow-lg">
-              <img
-                src={IMAGES.aldeiaBoaVista}
-                alt="Aldeia Indígena Boa Vista - Comunidade Guarani"
-                className="w-full h-64 object-cover"
-              />
-              <div className="p-4 bg-purple-50">
-                <p className="text-sm font-medium text-purple-900">Aldeia Indígena Boa Vista — Comunidade Guarani</p>
-              </div>
-            </div>
-          </div>
+          {/* Havia aqui duas fotos em destaque, do Quilombo da Fazenda e da
+              Aldeia Boa Vista, apontando para arquivos que não existem. São
+              comunidades reais e não há foto delas com licença livre; pôr a
+              imagem de outra comunidade no lugar diria ao leitor que aquelas
+              pessoas são estas. A foto certa é a que as próprias comunidades
+              quiserem ceder.
+
+              O destaque saiu em vez de virar cartão de texto, porque as duas
+              comunidades já aparecem, com a mesma descrição, na grade de
+              PONTOS_CULTURAIS logo abaixo — eram duas caixas repetindo o que
+              vem a seguir. Quando houver foto, o destaque volta. */}
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {PONTOS_CULTURAIS.map((ponto) => (
