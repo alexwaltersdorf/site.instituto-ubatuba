@@ -7,107 +7,12 @@ import { useSEO } from "@/components/SEOHead";
 
 const HERO_IMAGE = "/manus-storage/ubatuba-praia_8ed0b366.jpg";
 
-/* Dados demo importados de @/data/postsDemo.ts */
-const _unused_postsDemo = [
-  {
-    id: 1,
-    slug: "instituto-ubatuba-realiza-capacitacao-com-parceiros-em-dezembro-2025",
-    title: "Instituto Ubatuba realiza grande capacitação com parceiros em dezembro de 2025",
-    excerpt: "O Instituto Ubatuba reuniu sua equipe e parceiros estratégicos em um evento de capacitação realizado em dezembro de 2025. A iniciativa reforça o compromisso do instituto com a transparência, a governança e a construção coletiva de soluções socioambientais para Ubatuba.",
-    coverImage: "/manus-storage/ig_foto3_24660931.jpg",
-    category: "Institucional",
-    publishedAt: new Date("2025-12-10"),
-    published: true,
-    content: "",
-    tags: null,
-    authorId: null,
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  },
-  {
-    id: 2,
-    slug: "instituto-ubatuba-publicado-no-diario-oficial-da-uniao",
-    title: "Instituto Ubatuba é reconhecido com publicação no Diário Oficial da União",
-    excerpt: "O Instituto Ubatuba Santuário Ecológico teve suas ações reconhecidas com publicação no Diário Oficial da União, consolidando seu papel como referência em conservação socioambiental e bem-estar animal no litoral norte de São Paulo.",
-    /* O arquivo anterior nao existe no repositorio: a capa desta materia
-       aparecia como caixa vazia. Nao ha foto do Instituto que registre a
-       publicacao no Diario Oficial, entao entra a mesma imagem ilustrativa
-       que a pagina de Transparencia ja usa no cartao de OSCIP — um selo de
-       reconhecimento. E ilustrativa, nao registro do ato. */
-    coverImage: "/imagens/transparencia/oscip.webp",
-    category: "Institucional",
-    publishedAt: new Date("2025-10-15"),
-    published: true,
-    content: "",
-    tags: null,
-    authorId: null,
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  },
-  {
-    id: 3,
-    slug: "capacitacao-em-saude-fortalece-parceria-com-o-sus",
-    title: "Capacitação em saúde fortalece parceria do instituto com o SUS",
-    excerpt: "O Instituto Ubatuba participou de capacitação sobre certificação de entidades de saúde e integração com o Sistema Único de Saúde (SUS). A iniciativa reforça a parceria com a Total Quality Medicina Diagnóstica, que já realizou mais de 5.000 exames e atendimentos gratuitos para a comunidade.",
-    coverImage: "/manus-storage/ig_foto1_2593cca7.jpg",
-    category: "Saúde",
-    publishedAt: new Date("2025-09-20"),
-    published: true,
-    content: "",
-    tags: null,
-    authorId: null,
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  },
-  {
-    id: 4,
-    slug: "transparencia-e-governanca-pilares-do-instituto-ubatuba",
-    title: "Transparência e governança: os pilares do Instituto Ubatuba",
-    excerpt: "Em apresentação realizada para parceiros e colaboradores, o Instituto Ubatuba destacou seus mecanismos de transparência e prestação de contas. A iniciativa reflete os valores centrais da organização: ética, integridade e responsabilidade socioambiental.",
-    /* Mesma situacao: arquivo ausente, caixa vazia. Entra a imagem que a
-       pagina de Transparencia ja usa no cartao de Governanca. Tambem
-       ilustrativa — nao e foto da apresentacao de que a materia fala. */
-    coverImage: "/imagens/transparencia/governanca.webp",
-    category: "Governança",
-    publishedAt: new Date("2025-08-05"),
-    published: true,
-    content: "",
-    tags: null,
-    authorId: null,
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  },
-  {
-    id: 5,
-    slug: "escolinhas-esportivas-ultrapassam-7500-aulas",
-    title: "Escolinhas esportivas ultrapassam 7.500 aulas ministradas em Ubatuba",
-    excerpt: "As escolinhas de surfe (+ de 3.000 aulas), futebol (+ de 2.500 aulas) e futevôlei (+ de 2.000 aulas) do instituto ultrapassaram a marca de 7.500 aulas ministradas, consolidando o programa como referência em inclusão social pelo esporte no litoral norte paulista.",
-    coverImage: "/manus-storage/ubatuba-praia_8ed0b366.jpg",
-    category: "Ações",
-    publishedAt: new Date("2025-07-10"),
-    published: true,
-    content: "",
-    tags: null,
-    authorId: null,
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  },
-  {
-    id: 6,
-    slug: "bituqueira-ecologica-e-projeto-itaguaa-azul-em-acao",
-    title: "Bituqueira Ecológica e Projeto Itaguá Azul avançam na conservação das praias",
-    excerpt: "O Instituto Ubatuba intensifica as ações da Bituqueira Ecológica e do Projeto Itaguá Azul, iniciativas que combatem a poluição nas praias de Ubatuba e promovem a conservação dos ecossistemas costeiros, alinhadas à ODS 17 de parcerias para o desenvolvimento sustentável.",
-    coverImage: "/manus-storage/ubatuba-natureza.jpg",
-    category: "Meio Ambiente",
-    publishedAt: new Date("2025-05-22"),
-    published: true,
-    content: "",
-    tags: null,
-    authorId: null,
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  },
-];
+/* A lista de posts de demonstração vive em @/data/postsDemo.ts e é usada
+   como reserva quando o banco não devolve nada. Havia aqui uma segunda
+   cópia dela, chamada _unused_postsDemo, que nada referenciava: 100
+   linhas de código morto, com duas capas apontando para arquivos que não
+   existem. Em vez de remendar as capas de um array que ninguém lê, a
+   cópia foi removida. */
 
 function formatDate(date: Date | null | undefined) {
   if (!date) return "";
