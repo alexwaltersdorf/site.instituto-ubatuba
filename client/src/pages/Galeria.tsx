@@ -7,67 +7,95 @@ import { useSEO } from "@/components/SEOHead";
 
 const HERO_IMAGE = "/manus-storage/ubatuba-natureza.jpg";
 
-// Galeria com fotos reais do instituto (Instagram e Facebook)
+/* A galeria mostrava oito fotos, e cinco delas estavam quebradas: apontavam
+   para arquivos de "/manus-storage/" que nao existem no repositorio. Na pagina
+   isso aparecia como caixas vazias com o texto alternativo a mostra —
+   "Transparencia em Acao", "Acoes de Saude", "Reconhecimento Oficial".
+
+   Entram as 62 fotos do proprio Instituto que ja estao no repositorio. As
+   legendas nao foram reescritas aqui: foram extraidas das que ja existiam em
+   Home.tsx e Programas.tsx, onde cada foto foi conferida uma a uma quando
+   entrou no site. So as seis laminas de capa ganharam legenda nova, porque la
+   nao tinham.
+
+   Duas fotos ficaram de fora por serem repetidas: "ambiente/guardioes-no-arco"
+   e "esporte/futebol-turma-serra" sao as mesmas imagens de
+   "capa/hero-1-santuario" e "capa/hero-4-futebol" (medi: diferenca de 0,004
+   numa escala em que as outras ficam entre 0,27 e 0,36). Ficaram as de capa,
+   que tem 2000x1500 contra 1200x900 — a galeria amplia a foto no lightbox,
+   entao a resolucao conta.
+
+   As quatro imagens de "transparencia/" tambem ficaram de fora: sao fundos
+   ilustrativos dos cartoes de documentos, nao registros das acoes. */
 const galeriaDemo = [
-  {
-    id: 1,
-    imageUrl: "/manus-storage/ig_foto3_24660931.jpg",
-    title: "Capacitação com Parceiros",
-    category: "Eventos",
-    description: "Equipe do Instituto Ubatuba reunida com parceiros em evento de capacitação — Dezembro 2025",
-  },
-  {
-    id: 2,
-    imageUrl: "/manus-storage/ig_foto2_d635a26f.jpg",
-    title: "Transparência em Ação",
-    category: "Eventos",
-    description: "Apresentação sobre transparência e governança do instituto para parceiros e colaboradores",
-  },
-  {
-    id: 3,
-    imageUrl: "/manus-storage/ig_foto1_2593cca7.jpg",
-    title: "Certificação de Saúde",
-    category: "Saúde",
-    description: "Capacitação sobre certificação de entidades de saúde e parceria com o SUS",
-  },
-  {
-    id: 4,
-    imageUrl: "/manus-storage/ig_foto4_6643d6c8.jpg",
-    title: "Ações de Saúde",
-    category: "Saúde",
-    description: "Projeto de saúde comunitária com + de 5.000 exames e atendimentos realizados",
-  },
-  {
-    id: 5,
-    imageUrl: "/manus-storage/ig_foto5_aaa5e221.jpg",
-    title: "Reconhecimento Oficial",
-    category: "Institucional",
-    description: "Publicação no Diário Oficial da União — reconhecimento das ações do Instituto Ubatuba",
-  },
-  {
-    id: 6,
-    imageUrl: "/manus-storage/ubatuba-hero_110ea313.jpg",
-    title: "Litoral de Ubatuba",
-    category: "Natureza",
-    description: "Beleza natural do litoral norte paulista, lar do Instituto Ubatuba Santuário Ecológico",
-  },
-  {
-    id: 7,
-    imageUrl: "/manus-storage/ubatuba-praia_8ed0b366.jpg",
-    title: "Escolinha de Surfe",
-    category: "Ações",
-    description: "+ de 3.000 aulas ministradas pela Escolinha de Surfe Social do instituto",
-  },
-  {
-    id: 8,
-    imageUrl: "/manus-storage/ubatuba-natureza.jpg",
-    title: "Mata Atlântica",
-    category: "Natureza",
-    description: "Conservação da Mata Atlântica — um dos biomas mais ameaçados do planeta",
-  },
+  { id: 1, imageUrl: "/imagens/capa/hero-1-santuario.webp", title: "Guardiões da Natureza", category: "Meio Ambiente", description: "Turma dos Guardiões da Natureza sob o arco inflável do Instituto, na praia" },
+  { id: 2, imageUrl: "/imagens/capa/hero-2-escolinhas.webp", title: "As escolinhas", category: "Esporte", description: "Alunos e instrutores das escolinhas reunidos na areia, com as camisas das modalidades" },
+  { id: 3, imageUrl: "/imagens/acoes/acao-na-praia.webp", title: "Ação na praia", category: "Meio Ambiente", description: "Dia de ação na praia — a tenda do Instituto e os coletes dos Guardiões" },
+  { id: 4, imageUrl: "/imagens/saude/avaliacao-corporal.webp", title: "Avaliação corporal", category: "Saúde", description: "Avaliação de composição corporal durante atendimento" },
+  { id: 5, imageUrl: "/imagens/feira/feira-bate-papo-com-o-autor.webp", title: "Feira Literária", category: "Cultura", description: "Bate-papo com o autor convidado, de microfone na mão, durante a Feira" },
+  { id: 6, imageUrl: "/imagens/capa/hero-4-futebol.webp", title: "Escolinha de Futebol", category: "Esporte", description: "Turma da Escolinha de Futebol posada no gramado, com a serra ao fundo" },
+  { id: 7, imageUrl: "/imagens/acoes/limpeza-de-praia.webp", title: "Limpeza de praia", category: "Meio Ambiente", description: "Limpeza de praia — o que a turma recolheu em uma manhã" },
+  { id: 8, imageUrl: "/imagens/saude/conferencia-de-saude.webp", title: "Conferência de Saúde", category: "Saúde", description: "Representantes do Instituto na 9ª Conferência Municipal de Saúde" },
+  { id: 9, imageUrl: "/imagens/feira/feira-equipe-e-parceiros.webp", title: "Feira Literária", category: "Cultura", description: "Equipe e parceiros da Feira Literária com as camisetas da edição, no pátio da escola" },
+  { id: 10, imageUrl: "/imagens/esporte/futebol-treino-com-os-tecnicos.webp", title: "Escolinha de Futebol", category: "Esporte", description: "Escolinha de Futebol — professores orientando a turma em roda, no meio do treino" },
+  { id: 11, imageUrl: "/imagens/ambiente/bitucaqui-coletor-instalado.webp", title: "BitucAqui", category: "Meio Ambiente", description: "Equipe e parceiro ao lado de um coletor do BitucAqui recém-instalado" },
+  { id: 12, imageUrl: "/imagens/saude/encontro-sus.webp", title: "Em defesa do SUS", category: "Saúde", description: "Encontro de conselheiros e movimentos em defesa do SUS" },
+  { id: 13, imageUrl: "/imagens/feira/feira-montagem-das-oficinas.webp", title: "Feira Literária", category: "Cultura", description: "Montagem das oficinas: uma das maquetes de papelão sendo preparada antes da abertura" },
+  { id: 14, imageUrl: "/imagens/esporte/futebol-treino-cones.webp", title: "Escolinha de Futebol", category: "Esporte", description: "Escolinha de Futebol — treino de condução de bola entre cones" },
+  { id: 15, imageUrl: "/imagens/ambiente/bitucaqui-coletor-na-arvore.webp", title: "BitucAqui", category: "Meio Ambiente", description: "Coletor do BitucAqui instalado no tronco de uma árvore, na beira da praia" },
+  { id: 16, imageUrl: "/imagens/saude/outubro-rosa-comunidade.webp", title: "Outubro Rosa", category: "Saúde", description: "Encontro do Outubro Rosa reunindo equipe de saúde e mulheres da comunidade" },
+  { id: 17, imageUrl: "/imagens/feira/feira-oficina-com-as-criancas.webp", title: "Feira Literária", category: "Cultura", description: "Oficina com as crianças durante a Feira, com as peças de papel sobre a mesa" },
+  { id: 18, imageUrl: "/imagens/esporte/futebol-turma-campo.webp", title: "Escolinha de Futebol", category: "Esporte", description: "Escolinha de Futebol — turma reunida no gramado no fim do treino" },
+  { id: 19, imageUrl: "/imagens/ambiente/bitucaqui-montagem-da-placa.webp", title: "BitucAqui", category: "Meio Ambiente", description: "Montagem da placa do BitucAqui, com o coletor fixado antes da instalação" },
+  { id: 20, imageUrl: "/imagens/saude/outubro-rosa-equipe.webp", title: "Outubro Rosa", category: "Saúde", description: "Equipe e participantes do Outubro Rosa na clínica parceira" },
+  { id: 21, imageUrl: "/imagens/feira/feira-tenda-da-semana-literaria.webp", title: "Feira Literária", category: "Cultura", description: "A tenda da Semana Literária montada com tecidos coloridos no pátio da escola" },
+  { id: 22, imageUrl: "/imagens/esporte/futebol-turma-com-as-bolas.webp", title: "Escolinha de Futebol", category: "Esporte", description: "Turma da Escolinha de Futebol posada com as bolas e os dois professores, no campo" },
+  { id: 23, imageUrl: "/imagens/ambiente/bitucas-instalacao-artistica.webp", title: "BitucAqui", category: "Meio Ambiente", description: "Bitucas recolhidas na areia, reunidas em uma instalação artística sobre uma peneira" },
+  { id: 24, imageUrl: "/imagens/saude/oximetro.webp", title: "Atendimento na praia", category: "Saúde", description: "Oximetria em uma criança durante atendimento na praia" },
+  { id: 25, imageUrl: "/imagens/festivais/batuque-apresentacao.webp", title: "Batuque", category: "Cultura", description: "Grupo de percussão se apresentando em uma ação cultural do Instituto" },
+  { id: 26, imageUrl: "/imagens/esporte/futebol-turma-perfilada.webp", title: "Escolinha de Futebol", category: "Esporte", description: "Escolinha de Futebol — turma perfilada de braços cruzados, com as bolas na linha" },
+  { id: 27, imageUrl: "/imagens/ambiente/coleta-seletiva-no-evento.webp", title: "Coleta seletiva", category: "Meio Ambiente", description: "Sacos de coleta seletiva alinhados na areia durante uma ação aberta ao público" },
+  { id: 28, imageUrl: "/imagens/saude/posto-na-praia.webp", title: "Posto na praia", category: "Saúde", description: "Aferição de pressão em um posto de saúde do Instituto montado na praia, com fila de moradores" },
+  { id: 29, imageUrl: "/imagens/festivais/escultura-criancas-na-areia.webp", title: "Esculturas de areia", category: "Cultura", description: "Crianças do Instituto esculpindo na areia, cada equipe em sua quadra demarcada" },
+  { id: 30, imageUrl: "/imagens/esporte/futevolei-cabeceio.webp", title: "Escolinha de Futevôlei", category: "Esporte", description: "Escolinha de Futevôlei — treino de cabeceio na beira da praia" },
+  { id: 31, imageUrl: "/imagens/ambiente/ecoturismo-muda.webp", title: "Encontro de Ecoturismo", category: "Meio Ambiente", description: "Representante do Instituto com uma muda no II Encontro de Ecoturismo de Ubatuba, em agosto de 2022" },
+  { id: 32, imageUrl: "/imagens/saude/teste-itagua-azul.webp", title: "Itaguá Azul", category: "Saúde", description: "Teste rápido de glicemia durante uma ação do Itaguá Azul, na orla" },
+  { id: 33, imageUrl: "/imagens/festivais/escultura-elefante.webp", title: "Esculturas de areia", category: "Cultura", description: "Escultura de areia de um elefante deitado, acabada, com os detalhes talhados" },
+  { id: 34, imageUrl: "/imagens/esporte/futevolei-retrato.webp", title: "Escolinha de Futevôlei", category: "Esporte", description: "Escolinha de Futevôlei — aluno com a camisa da modalidade, na orla" },
+  { id: 35, imageUrl: "/imagens/ambiente/guardioes-cartazes-do-plantio.webp", title: "Guardiões da Natureza", category: "Meio Ambiente", description: "Estudantes dos Guardiões com os cartazes que fizeram para a ação de plantio" },
+  { id: 36, imageUrl: "/imagens/festivais/pipas-equipe-no-arco.webp", title: "Festival de Pipas", category: "Cultura", description: "Equipe e parceiros do Festival diante do arco do Instituto, na praia" },
+  { id: 37, imageUrl: "/imagens/esporte/futevolei-turma-praia.webp", title: "Escolinha de Futevôlei", category: "Esporte", description: "Turma da Escolinha de Futevôlei na areia, antes do treino" },
+  { id: 38, imageUrl: "/imagens/ambiente/guardioes-catando-na-areia.webp", title: "Guardiões da Natureza", category: "Meio Ambiente", description: "Crianças dos Guardiões catando resíduos na areia com pegadores e baldes" },
+  { id: 39, imageUrl: "/imagens/festivais/pipas-oficina-nas-mesas.webp", title: "Festival de Pipas", category: "Cultura", description: "Mesas da oficina de pipas, com as varetas e o papel de seda sendo montados" },
+  { id: 40, imageUrl: "/imagens/esporte/skate-alongamento.webp", title: "Escolinha de Skate", category: "Esporte", description: "Escolinha de Skate — alongamento em roda antes de subir no skate" },
+  { id: 41, imageUrl: "/imagens/ambiente/guardioes-com-os-sacos.webp", title: "Guardiões da Natureza", category: "Meio Ambiente", description: "Guardiões da Natureza com os sacos de lixo e os recicláveis separados, no fim do mutirão" },
+  { id: 42, imageUrl: "/imagens/festivais/pipas-oficina-sob-o-arco.webp", title: "Festival de Pipas", category: "Cultura", description: "Oficina de pipas do Festival, montada na areia sob o arco do Instituto" },
+  { id: 43, imageUrl: "/imagens/esporte/skate-aquecimento-bowl.webp", title: "Escolinha de Skate", category: "Esporte", description: "Escolinha de Skate — aquecimento no bowl, cercado pela mata" },
+  { id: 44, imageUrl: "/imagens/ambiente/guardioes-fim-do-mutirao.webp", title: "Guardiões da Natureza", category: "Meio Ambiente", description: "A turma reunida com os sacos cheios, no fim do mutirão de limpeza" },
+  { id: 45, imageUrl: "/imagens/festivais/pipas-pronta-para-soltar.webp", title: "Festival de Pipas", category: "Cultura", description: "Pipa montada com as cores da bandeira de Ubatuba, pronta para subir" },
+  { id: 46, imageUrl: "/imagens/esporte/skate-primeiros-passos.webp", title: "Escolinha de Skate", category: "Esporte", description: "Escolinha de Skate — os primeiros metros, de mãos dadas com o professor" },
+  { id: 47, imageUrl: "/imagens/ambiente/guardioes-limpeza-com-sacos.webp", title: "Guardiões da Natureza", category: "Meio Ambiente", description: "Guardiões recolhendo resíduos na areia, com a serra do mar ao fundo" },
+  { id: 48, imageUrl: "/imagens/esporte/skate-turma-pista.webp", title: "Escolinha de Skate", category: "Esporte", description: "Escolinha de Skate — turma da pista, cada um com o seu skate" },
+  { id: 49, imageUrl: "/imagens/ambiente/itagua-canoa-havaiana.webp", title: "Itaguá Azul", category: "Meio Ambiente", description: "Voluntárias do Itaguá Azul carregando a canoa havaiana na areia" },
+  { id: 50, imageUrl: "/imagens/esporte/surfe-na-onda.webp", title: "Escolinha de Surfe", category: "Esporte", description: "Escolinha de Surfe — aluno de pé na prancha, na onda" },
+  { id: 51, imageUrl: "/imagens/ambiente/itagua-entrega-de-luvas.webp", title: "Itaguá Azul", category: "Meio Ambiente", description: "Entrega de luvas às crianças antes de começar a limpeza, com as canoas ao fundo" },
+  { id: 52, imageUrl: "/imagens/esporte/surfe-parafina.webp", title: "Escolinha de Surfe", category: "Esporte", description: "Escolinha de Surfe — parafinando as pranchas antes de entrar no mar" },
+  { id: 53, imageUrl: "/imagens/ambiente/itagua-mutirao-voluntarios.webp", title: "Itaguá Azul", category: "Meio Ambiente", description: "Mutirão do Itaguá Azul reunido na praia, com os sacos do que foi recolhido" },
+  { id: 54, imageUrl: "/imagens/esporte/surfe-saindo-do-mar.webp", title: "Escolinha de Surfe", category: "Esporte", description: "Escolinha de Surfe — saindo da água com a prancha, no fim da aula" },
+  { id: 55, imageUrl: "/imagens/ambiente/plantio-entrega-de-mudas.webp", title: "Plantio de nativas", category: "Meio Ambiente", description: "Entrega das mudas aos estudantes, no início da ação de plantio" },
+  { id: 56, imageUrl: "/imagens/esporte/surfe-turma-praia.webp", title: "Escolinha de Surfe", category: "Esporte", description: "Turma e instrutores da Escolinha de Surfe na praia, depois da aula" },
+  { id: 57, imageUrl: "/imagens/ambiente/plantio-grupo-no-calcadao.webp", title: "Plantio de nativas", category: "Meio Ambiente", description: "Todos os participantes da ação de plantio reunidos no calçadão da orla" },
+  { id: 58, imageUrl: "/imagens/ambiente/plantio-muda-na-terra.webp", title: "Plantio de nativas", category: "Meio Ambiente", description: "Plantio de uma muda nativa, com as mãos firmando a terra em volta do caule" },
+  { id: 59, imageUrl: "/imagens/ambiente/plantio-mudas-na-mao.webp", title: "Plantio de nativas", category: "Meio Ambiente", description: "Guardiões da Natureza e voluntários com as mudas nativas na mão, antes do plantio" },
+  { id: 60, imageUrl: "/imagens/capa/hero-3-ubatuba.webp", title: "A baía e a Serra", category: "Meio Ambiente", description: "Vista aérea da baía de Ubatuba e da Serra do Mar" },
+  { id: 61, imageUrl: "/imagens/capa/hero-5-plantio.webp", title: "Plantio de nativas", category: "Meio Ambiente", description: "Voluntários do Instituto com as mudas, sob a tenda montada para a ação de plantio" },
+  { id: 62, imageUrl: "/imagens/capa/hero-6-ciclovia.webp", title: "Mobilidade por bicicleta", category: "Meio Ambiente", description: "Ação pela ciclovia: participantes com os cartazes que fizeram, e as bicicletas ao fundo" },
 ];
 
-const categorias = ["Todos", "Eventos", "Saúde", "Institucional", "Natureza", "Ações"];
+/* As categorias acompanham o que o acervo tem de fato. As antigas —
+   "Eventos", "Institucional", "Natureza", "Acoes" — sobraram da galeria de
+   demonstracao e tres delas ficariam vazias ou com uma foto so. */
+const categorias = ["Todos", "Esporte", "Meio Ambiente", "Saúde", "Cultura"];
 
 export default function Galeria() {
   useSEO({
@@ -146,7 +174,9 @@ export default function Galeria() {
                 >
                   <img
                     src={item.imageUrl}
-                    alt={item.title || "Galeria"}
+                    alt={item.description || item.title || "Galeria"}
+                    loading={i < 6 ? "eager" : "lazy"}
+                    decoding="async"
                     className={cn(
                       "w-full object-cover transition-transform duration-700 group-hover:scale-110",
                       i === 0 ? "h-[500px]" : "h-64"
