@@ -45,7 +45,10 @@ export const routesMetadata: Record<string, RouteMetadata> = {
   },
   "sobre": {
     title: "Sobre Nós | Instituto Ubatuba Santuário Ecológico",
-    description: "Conheça a história, missão, visão e valores do Instituto Ubatuba. Atuamos desde 2019 promovendo inclusão social, saúde e conservação ambiental em Ubatuba-SP.",
+    // Mesma correcao de Sobre.tsx: "desde 2021", conforme a ata de fundacao de
+    // 30/08/2021 publicada em /transparencia. Esta copia do servidor e a que vai
+    // para os buscadores, entao precisa andar junto com a do cliente.
+    description: "Conheça a história, missão, visão e valores do Instituto Ubatuba. Atuamos desde 2021 promovendo inclusão social, saúde e conservação ambiental em Ubatuba-SP.",
     keywords: "sobre instituto ubatuba, história, missão, visão, valores, ODS, conservação, ubatuba",
     ogTitle: "Sobre o Instituto Ubatuba",
     ogDescription: "Nossa história, missão e valores. Atuamos com saúde, esporte social e meio ambiente em Ubatuba-SP.",

@@ -1636,7 +1636,10 @@ var routesMetadata = {
   },
   "sobre": {
     title: "Sobre N\xF3s | Instituto Ubatuba Santu\xE1rio Ecol\xF3gico",
-    description: "Conhe\xE7a a hist\xF3ria, miss\xE3o, vis\xE3o e valores do Instituto Ubatuba. Atuamos desde 2019 promovendo inclus\xE3o social, sa\xFAde e conserva\xE7\xE3o ambiental em Ubatuba-SP.",
+    // Mesma correcao de Sobre.tsx: "desde 2021", conforme a ata de fundacao de
+    // 30/08/2021 publicada em /transparencia. Esta copia do servidor e a que vai
+    // para os buscadores, entao precisa andar junto com a do cliente.
+    description: "Conhe\xE7a a hist\xF3ria, miss\xE3o, vis\xE3o e valores do Instituto Ubatuba. Atuamos desde 2021 promovendo inclus\xE3o social, sa\xFAde e conserva\xE7\xE3o ambiental em Ubatuba-SP.",
     keywords: "sobre instituto ubatuba, hist\xF3ria, miss\xE3o, vis\xE3o, valores, ODS, conserva\xE7\xE3o, ubatuba",
     ogTitle: "Sobre o Instituto Ubatuba",
     ogDescription: "Nossa hist\xF3ria, miss\xE3o e valores. Atuamos com sa\xFAde, esporte social e meio ambiente em Ubatuba-SP.",
