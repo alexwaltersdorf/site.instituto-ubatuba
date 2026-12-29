@@ -50,6 +50,53 @@ const CREDITOS: Record<string, { autor: string; licenca: string; url: string }> 
     licenca: "CC BY-SA 4.0",
     url: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
+  cacandoca: {
+    autor: "Ícaro Gimenez",
+    licenca: "CC BY-SA 3.0",
+    url: "https://creativecommons.org/licenses/by-sa/3.0/",
+  },
+  picinguaba: {
+    autor: "Ricardosdag",
+    licenca: "CC BY-SA 3.0",
+    url: "https://creativecommons.org/licenses/by-sa/3.0/",
+  },
+  presidio: {
+    autor: "Tony My Friend",
+    licenca: "CC BY-SA 4.0",
+    url: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
+};
+
+/* Fotos dos pontos culturais, pelo nome do ponto. Só entram os que têm foto
+   de verdade daquele lugar.
+
+   Ficaram sem foto a Aldeia Boa Vista, o Quilombo da Fazenda e o Quilombo do
+   Camburi: não há foto deles com licença livre, e a imagem de outra
+   comunidade no lugar diria ao leitor que aquelas pessoas são estas.
+
+   Ficou de fora também a melhor foto das ruínas do presídio, um panorama do
+   pátio: o próprio Commons a marca como "precisa de revisão de fonte", e a
+   foto traz um aviso de direitos de um fotógrafo. Entrou no lugar uma ruína
+   fotografada por outra pessoa, com licença conferida. */
+const FOTOS_CULTURAIS: Record<
+  string,
+  { src: string; alt: string; credito: keyof typeof CREDITOS }
+> = {
+  "Quilombo da Caçandoca": {
+    src: "/imagens/ubatuba/quilombo-cacandoca.webp",
+    alt: "Centro comunitário do Quilombo da Caçandoca, em meio à mata",
+    credito: "cacandoca",
+  },
+  "Núcleo Picinguaba": {
+    src: "/imagens/ubatuba/nucleo-picinguaba.webp",
+    alt: "Foz do Rio da Fazenda encontrando o mar, com a Serra do Mar ao fundo",
+    credito: "picinguaba",
+  },
+  "Ruínas do Presídio (Ilha Anchieta)": {
+    src: "/imagens/ubatuba/ruinas-presidio.webp",
+    alt: "Parede de tijolos e grade enferrujada das ruínas do presídio da Ilha Anchieta",
+    credito: "presidio",
+  },
 };
 
 function Credito({ de }: { de: keyof typeof CREDITOS }) {
@@ -600,22 +647,53 @@ export default function Ubatuba() {
               vem a seguir. Quando houver foto, o destaque volta. */}
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {PONTOS_CULTURAIS.map((ponto) => (
-              <div key={ponto.nome} className="bg-gray-50 rounded-xl p-6 hover:shadow-md transition-shadow">
-                <span className="text-xs font-medium px-2 py-1 bg-purple-100 text-purple-700 rounded-full">
-                  {ponto.tipo}
-                </span>
-                <h3 className="text-lg font-bold text-gray-900 mt-3 mb-2">{ponto.nome}</h3>
-                <p className="text-sm text-gray-600 mb-4 leading-relaxed">{ponto.descricao}</p>
-                <div className="flex flex-wrap gap-2">
-                  {ponto.atividades.map((a) => (
-                    <span key={a} className="text-xs px-2 py-1 bg-white text-gray-600 rounded-full border border-gray-200">
-                      {a}
+            {PONTOS_CULTURAIS.map((ponto) => {
+              const foto = FOTOS_CULTURAIS[ponto.nome];
+              return (
+                <div
+                  key={ponto.nome}
+                  className="bg-gray-50 rounded-xl overflow-hidden hover:shadow-md transition-shadow flex flex-col"
+                >
+                  {foto ? (
+                    <>
+                      <img
+                        src={foto.src}
+                        alt={foto.alt}
+                        className="w-full h-44 object-cover"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <Credito de={foto.credito} />
+                    </>
+                  ) : (
+                    /* Sem foto: uma faixa da mesma altura da imagem, e o aviso
+                       na mesma linha em que os outros cartões trazem o crédito,
+                       para que os seis fiquem alinhados. */
+                    <>
+                      <div className="h-44 bg-purple-100/50" />
+                      <p className="px-3 py-1.5 text-[11px] leading-snug text-purple-900/60 bg-purple-50">
+                        Sem foto por ora — a imagem certa é a que a própria
+                        comunidade quiser ceder
+                      </p>
+                    </>
+                  )}
+                  <div className="p-6 flex-1">
+                    <span className="text-xs font-medium px-2 py-1 bg-purple-100 text-purple-700 rounded-full">
+                      {ponto.tipo}
                     </span>
-                  ))}
+                    <h3 className="text-lg font-bold text-gray-900 mt-3 mb-2">{ponto.nome}</h3>
+                    <p className="text-sm text-gray-600 mb-4 leading-relaxed">{ponto.descricao}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {ponto.atividades.map((a) => (
+                        <span key={a} className="text-xs px-2 py-1 bg-white text-gray-600 rounded-full border border-gray-200">
+                          {a}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
