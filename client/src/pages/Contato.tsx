@@ -6,7 +6,10 @@ import { MapView } from "@/components/Map";
 import { useSEO } from "@/components/SEOHead";
 
 
-const HERO_IMAGE = "/manus-storage/santuario-mata_c008072f.jpg";
+/* Mesmo defeito da pagina Sobre: este caminho nao existe no repositorio e dava
+   404 em producao, escondido pelo filtro verde-escuro a 80% que cobre o banner.
+   As duas paginas apontavam para o mesmo arquivo ausente. */
+const HERO_IMAGE = "/imagens/capa/hero-3-ubatuba.webp";
 
 const tiposContato = [
   { value: "geral", label: "Informações Gerais" },
@@ -64,7 +67,7 @@ export default function Contato() {
       {/* ── Hero ── */}
       <section className="relative py-28 overflow-hidden">
         <div className="absolute inset-0">
-          <img src={HERO_IMAGE} alt="Contato" className="w-full h-full object-cover" />
+          <img src={HERO_IMAGE} alt="Vista aérea da baía de Ubatuba e da Serra do Mar" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-forest-dark/80" />
         </div>
         <div className="relative container text-center text-white">
