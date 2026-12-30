@@ -58,6 +58,84 @@ export const PERCURSOS: Record<string, Percurso> = {
   },
 };
 
+/* Foto real do lugar, quando existe uma de licença livre que seja mesmo dele.
+   Como nas fotos do resto da página, o crédito fica ao lado da imagem.
+
+   Entram poucas, e de propósito: a maior parte das trilhas e cachoeiras de
+   Ubatuba não tem foto livre, e uma foto de outro lugar com a legenda deste
+   seria uma afirmação falsa sobre onde a pessoa vai chegar. Duas candidatas
+   foram descartadas pelo que mostravam, não pelo nome: a chamada "Por-do-sol
+   no pico do Corcovado" é um rio com pedras, e a "No topo da Trilha para a
+   Fortaleza" é a praia vista da areia. */
+const FOTOS: Record<
+  string,
+  { src: string; alt: string; autor: string; licenca: string; url: string }
+> = {
+  "Pico do Corcovado": {
+    src: "/imagens/ubatuba/pico-do-corcovado.webp",
+    alt: "O cume pontiagudo do Pico do Corcovado acima da mata, visto de baixo em dia de céu azul",
+    autor: "Rafael Rodrigues Camargo",
+    licenca: "CC BY-SA 4.0",
+    url: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
+  "Trilha Brava da Almada": {
+    src: "/imagens/ubatuba/trilha-brava-da-almada.webp",
+    alt: "Vista do alto sobre a praia e a ponta de mata da Almada, enquadrada por folhagem",
+    autor: "Gustavo Asciutti",
+    licenca: "CC BY-SA 4.0",
+    url: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
+  "Cachoeira da Escada": {
+    src: "/imagens/ubatuba/cachoeira-da-escada.webp",
+    alt: "Queda d'água caindo num poço de banho entre pedras, sob a mata fechada",
+    autor: "Marianaamorimello",
+    licenca: "CC BY-SA 3.0",
+    url: "https://creativecommons.org/licenses/by-sa/3.0/",
+  },
+};
+
+export function FotoLocal({ de }: { de: string }) {
+  const f = FOTOS[de];
+  if (!f) return null;
+
+  return (
+    <figure className="w-full max-w-[340px] rounded-xl overflow-hidden border border-gray-200 bg-white">
+      <img
+        src={f.src}
+        alt={f.alt}
+        className="w-full aspect-square object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption className="px-3 py-2 bg-gray-50">
+        <p className="text-[11px] leading-snug text-gray-500">
+          Foto: {f.autor} ·{" "}
+          <a
+            href={f.url}
+            target="_blank"
+            rel="noopener noreferrer license"
+            className="underline hover:text-gray-700"
+          >
+            {f.licenca}
+          </a>{" "}
+          · via Wikimedia Commons
+        </p>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Põe a foto e o mapa lado a lado, e some sozinho quando não há nenhum dos dois. */
+export function FotoEMapa({ de }: { de: string }) {
+  if (!FOTOS[de] && !PERCURSOS[de]) return null;
+  return (
+    <div className="mt-5 flex flex-wrap gap-4">
+      <FotoLocal de={de} />
+      <MapaPercurso de={de} />
+    </div>
+  );
+}
+
 export function MapaPercurso({ de }: { de: string }) {
   const p = PERCURSOS[de];
   if (!p) return null;
@@ -68,7 +146,7 @@ export function MapaPercurso({ de }: { de: string }) {
     /* Largura travada: o mapa é quadrado, e num cartão de largura inteira um
        quadrado de 1200 px engoliria o texto da trilha. Na coluna estreita das
        cachoeiras ele ocupa a coluna toda. */
-    <figure className="mt-5 w-full max-w-[340px] rounded-xl overflow-hidden border border-gray-200 bg-white">
+    <figure className="w-full max-w-[340px] rounded-xl overflow-hidden border border-gray-200 bg-white">
       <img
         src={p.arquivo}
         alt={p.alt}
