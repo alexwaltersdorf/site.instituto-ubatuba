@@ -46,7 +46,21 @@ LIVRES = re.compile(
     re.I,
 )
 # Marcas de que a origem do arquivo NÃO foi conferida pelo próprio Commons.
-SUSPEITA = re.compile(r"need of review|no permission|missing permission|delet", re.I)
+#
+# Cada padrão aqui é uma frase inteira das categorias de manutenção do
+# Commons, e não um pedaço de palavra. A primeira versão deste padrão trazia
+# "delet", que casa com o link "Nominate for deletion" existente em TODA
+# página do acervo: reprovou os 154 arquivos da primeira varredura, inclusive
+# os de licença perfeitamente livre. Um filtro que reprova tudo não protege
+# ninguém — só esconde o acervo e faz parecer que não há foto.
+SUSPEITA = re.compile(
+    r"Files in need of review|"
+    r"Media (?:missing permission|without a source)|"
+    r"Nominated for deletion|"
+    r"No permission since|"
+    r"This file (?:is a candidate for|has been nominated for) (?:speedy )?deletion",
+    re.I,
+)
 
 
 def buscar(url, espera):
@@ -129,7 +143,20 @@ def ler_ficha(nome, espera):
             + r"[\s\S]{0,70}?</td>\s*<td[^>]*>([\s\S]{0,%d}?)</td>" % limite, t)
         return re.sub(r"\s+", " ", unescape(re.sub("<[^>]+>", " ", g.group(1)))).strip() if g else ""
 
-    tam = re.search(r"(\d[\d,]{2,})\s*×\s*(\d[\d,]{2,})\s*pixels", txt)
+    # O tamanho do ORIGINAL, que é o MAIOR dos tamanhos que a página cita, e
+    # não o primeiro. A página abre com "Size of this preview: 960 × 720
+    # pixels" e só adiante diz "Original file (2,048 × 1,536 pixels)". Pegar o
+    # primeiro fazia todo arquivo do acervo parecer ter 960 px de largura — e a
+    # largura é justamente o critério para escolher entre duas fotos do mesmo
+    # lugar, ainda mais quando o pedido é "a melhor resolução possível".
+    pares = re.findall(r"([\d,]{3,})\s*×\s*([\d,]{3,})\s*pixels", txt)
+    largura = altura = 0
+    if pares:
+        largura, altura = max(
+            ((int(a.replace(",", "")), int(b.replace(",", ""))) for a, b in pares),
+            key=lambda p: p[0] * p[1],
+        )
+
     return {
         "arquivo": nome,
         "licenca": licenca,
@@ -137,8 +164,8 @@ def ler_ficha(nome, espera):
         "suspeita": bool(SUSPEITA.search(txt)),
         "autor": campo("Author", 240)[:120],
         "descricao": campo("Description")[:260],
-        "largura": int(tam.group(1).replace(",", "")) if tam else 0,
-        "altura": int(tam.group(2).replace(",", "")) if tam else 0,
+        "largura": largura,
+        "altura": altura,
         "pagina": url,
     }
 
