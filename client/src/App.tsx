@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { BotaoWhatsapp } from "@/components/BotaoWhatsapp";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
@@ -57,6 +58,7 @@ function Layout({ children }: { children: React.ReactNode }) {
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
+      <BotaoWhatsapp />
     </div>
   );
 }

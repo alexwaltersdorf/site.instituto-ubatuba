@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { MapPin, Mail, Phone, Clock, Send, CheckCircle } from "lucide-react";
+import { TELEFONE, TELEFONE_LINK, EMAIL, linkWhatsapp } from "@/lib/contato";
+import { LinkWhatsapp } from "@/components/BotaoWhatsapp";
+import { MapPin, Mail, Phone, Clock, Send, CheckCircle , MessageCircle} from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { MapView } from "@/components/Map";
@@ -112,8 +114,8 @@ export default function Contato() {
                   </div>
                   <div>
                     <h4 className="font-semibold text-foreground text-sm mb-1">E-mail</h4>
-                    <a href="mailto:ubatuba@institutoubatuba.org" className="text-sm text-forest hover:underline">
-                      ubatuba@institutoubatuba.org
+                    <a href={`mailto:${EMAIL}`} className="text-sm text-forest hover:underline">
+                      {EMAIL}
                     </a>
                   </div>
                 </div>
@@ -124,9 +126,24 @@ export default function Contato() {
                   </div>
                   <div>
                     <h4 className="font-semibold text-foreground text-sm mb-1">Telefone</h4>
-                    <p className="text-sm text-muted-foreground">(12) 99999-0000</p>
+                    <a href={TELEFONE_LINK} className="text-sm text-forest hover:underline">
+                      {TELEFONE}
+                    </a>
+                    <p className="text-xs text-muted-foreground mt-0.5">Ligação gratuita</p>
                   </div>
                 </div>
+
+                {linkWhatsapp() && (
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-full bg-[#25D366]/10 flex items-center justify-center shrink-0">
+                      <MessageCircle className="w-4 h-4 text-[#1da851]" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-foreground text-sm mb-2">WhatsApp</h4>
+                      <LinkWhatsapp />
+                    </div>
+                  </div>
+                )}
 
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-full bg-forest/10 flex items-center justify-center shrink-0">

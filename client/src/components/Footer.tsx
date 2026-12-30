@@ -3,6 +3,8 @@ import { Leaf, Mail, MapPin, Phone, Instagram, Facebook, Shield, ArrowRight, Hea
 import { useState } from "react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
+import { TELEFONE, TELEFONE_LINK, EMAIL, linkWhatsapp } from "@/lib/contato";
+import { LinkWhatsapp } from "@/components/BotaoWhatsapp";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -197,14 +199,21 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-ocean shrink-0" />
-                <a href="mailto:ubatuba@institutoubatuba.org" className="text-sm text-white/60 hover:text-white transition-colors">
-                  ubatuba@institutoubatuba.org
+                <a href={`mailto:${EMAIL}`} className="text-sm text-white/60 hover:text-white transition-colors">
+                  {EMAIL}
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-ocean shrink-0" />
-                <span className="text-sm text-white/60">(12) 99999-0000</span>
+                <a href={TELEFONE_LINK} className="text-sm text-white/60 hover:text-white transition-colors">
+                  {TELEFONE}
+                </a>
               </li>
+              {linkWhatsapp() && (
+                <li className="pt-1">
+                  <LinkWhatsapp rotulo="Falar no WhatsApp" />
+                </li>
+              )}
             </ul>
           </div>
         </div>
