@@ -1,0 +1,85 @@
+{
+  "_leia": [
+    "Os percursos desenhados nos cartões de trilhas e cachoeiras da página Ubatuba.",
+    "O traçado vem do OpenStreetMap, pelos ids de via abaixo. Nenhuma linha é",
+    "desenhada à mão: uma linha inventada sobre a Mata Atlântica diria a alguém",
+    "por onde andar. Um percurso que não tem via mapeada simplesmente não entra",
+    "aqui, e o cartão fica sem mapa.",
+    "",
+    "'confianca' diz o que a fonte garante:",
+    "  'via_nomeada'  — o OpenStreetMap nomeia a via com o nome da trilha.",
+    "  'via_proxima'  — a via não tem nome; é um caminho mapeado que chega ao",
+    "                   destino. A metragem até ele está em 'chega_a_m'.",
+    "'queda' é a coordenada da cachoeira no OpenStreetMap, para marcar a chegada.",
+    "Fora: Cachoeira do Ipiranguinha — o caminho mapeado mais próximo para a 302 m da queda.",
+    "Rodar: python3 scripts/gerar-mapa-percurso.py"
+  ],
+  "percursos": [
+    {
+      "id": "trilha-sete-praias",
+      "de": "Trilha das Sete Praias",
+      "vias_osm": [
+        471496218,
+        1356775969,
+        1356775970,
+        1359414592,
+        1359886845,
+        1359886846
+      ],
+      "confianca": "via_nomeada",
+      "nome_osm": "Trilha das 7 Praias"
+    },
+    {
+      "id": "trilha-praia-do-sul",
+      "de": "Trilha da Praia do Sul (Ilha Anchieta)",
+      "vias_osm": [
+        839396981
+      ],
+      "confianca": "via_nomeada",
+      "nome_osm": "Trilha da Praia do Sul"
+    },
+    {
+      "id": "cachoeira-prumirim",
+      "de": "Cachoeira do Prumirim",
+      "vias_osm": [
+        694417034,
+        694417032,
+        694417033,
+        694417035
+      ],
+      "confianca": "via_proxima",
+      "chega_a_m": 23,
+      "queda": [
+        -23.3752,
+        -44.9648
+      ]
+    },
+    {
+      "id": "cachoeira-renata",
+      "de": "Cachoeira da Renata",
+      "vias_osm": [
+        1427443927,
+        1427443928
+      ],
+      "confianca": "via_proxima",
+      "chega_a_m": 18,
+      "queda": [
+        -23.5176,
+        -45.244
+      ]
+    },
+    {
+      "id": "cachoeira-agua-branca",
+      "de": "Cachoeira da Água Branca",
+      "vias_osm": [
+        1427443929
+      ],
+      "confianca": "via_proxima",
+      "chega_a_m": 33,
+      "queda": [
+        -23.4894,
+        -45.2567
+      ]
+    }
+  ]
+}

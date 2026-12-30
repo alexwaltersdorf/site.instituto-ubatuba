@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { FotoEMapa, FotoCartao } from "@/components/MapaPercurso";
 
 /* As doze imagens que esta página usava apontavam para "/manus-storage/" e
    nenhuma existe no repositório: a página inteira aparecia com caixas vazias.
@@ -422,9 +423,10 @@ export default function Ubatuba() {
           </div>
 
           {/* Beach cards */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
             {PRAIAS_DESTAQUE.map((praia) => (
-              <div key={praia.nome} className="bg-gray-50 rounded-xl p-5 hover:shadow-md transition-shadow">
+              <div key={praia.nome} className="bg-gray-50 rounded-xl p-5 hover:shadow-md transition-shadow overflow-hidden">
+                <FotoCartao de={praia.nome} recuo="-mx-5 -mt-5" />
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-xs font-medium px-2 py-1 bg-blue-100 text-blue-700 rounded-full">
                     {praia.regiao}
@@ -484,9 +486,10 @@ export default function Ubatuba() {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-6 items-start">
             {ILHAS.map((ilha) => (
-              <div key={ilha.nome} className="bg-white rounded-xl p-6 shadow-sm border border-blue-100 hover:shadow-md transition-shadow">
+              <div key={ilha.nome} className="bg-white rounded-xl p-6 shadow-sm border border-blue-100 hover:shadow-md transition-shadow overflow-hidden">
+                <FotoCartao de={ilha.nome} recuo="-mx-6 -mt-6" />
                 <h3 className="text-xl font-bold text-gray-900 mb-2">{ilha.nome}</h3>
                 <p className="text-gray-600 mb-4 leading-relaxed">{ilha.descricao}</p>
                 <div className="flex flex-wrap gap-2">
@@ -530,7 +533,7 @@ export default function Ubatuba() {
             <Credito de="cachoeiraPrumirim" />
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
             {CACHOEIRAS.map((cachoeira) => (
               <div key={cachoeira.nome} className="bg-emerald-50 rounded-xl p-5 hover:shadow-md transition-shadow">
                 <h3 className="font-bold text-gray-900 mb-2">{cachoeira.nome}</h3>
@@ -550,6 +553,7 @@ export default function Ubatuba() {
                     {cachoeira.distancia}
                   </span>
                 </div>
+                <FotoEMapa de={cachoeira.nome} />
               </div>
             ))}
           </div>
@@ -605,6 +609,7 @@ export default function Ubatuba() {
                     </span>
                   </div>
                 </div>
+                <FotoEMapa de={trilha.nome} />
               </div>
             ))}
           </div>
