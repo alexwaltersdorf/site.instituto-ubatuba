@@ -67,13 +67,38 @@ export const PERCURSOS: Record<string, Percurso> = {
    foram descartadas pelo que mostravam, não pelo nome: a chamada "Por-do-sol
    no pico do Corcovado" é um rio com pedras, e a "No topo da Trilha para a
    Fortaleza" é a praia vista da areia. */
-type Foto = { src: string; alt: string; autor: string; licenca: string; url: string };
+
+/* De onde veio a foto, com link para a página dela.
+ *
+ * As licenças Creative Commons pedem que se aponte para o original, e não só
+ * para o texto da licença. Enquanto todas as fotos vinham do Wikimedia
+ * Commons, a legenda trazia esse nome escrito à mão; agora que há fotos do
+ * Flickr, cada uma diz de onde veio e leva à página de origem. Sem o campo, a
+ * legenda segue dizendo Wikimedia Commons, como antes. */
+type Fonte = { rotulo: string; url: string };
+
+type Foto = {
+  src: string;
+  alt: string;
+  autor: string;
+  licenca: string;
+  url: string;
+  fonte?: Fonte;
+  /* Largura real do arquivo cheio, em pixels, quando não for 2000. O srcset
+     precisa dizer a verdade: anunciar 2000w num arquivo de 1024 faz o
+     navegador escolher errado, achando que há mais detalhe do que existe. */
+  larguraCheia?: number;
+};
 
 const CC_BY_2 = "https://creativecommons.org/licenses/by/2.0/";
 const CC_BY_3 = "https://creativecommons.org/licenses/by/3.0/";
 const CC_BY_4 = "https://creativecommons.org/licenses/by/4.0/";
+const CC_BY_SA_2 = "https://creativecommons.org/licenses/by-sa/2.0/";
 const CC_BY_SA_3 = "https://creativecommons.org/licenses/by-sa/3.0/";
 const CC_BY_SA_4 = "https://creativecommons.org/licenses/by-sa/4.0/";
+
+/** A origem no Flickr, pela URL da página da foto. */
+const flickr = (url: string): Fonte => ({ rotulo: "Flickr", url });
 
 const FOTOS: Record<string, Foto> = {
   "Pico do Corcovado": {
@@ -153,6 +178,54 @@ const FOTOS: Record<string, Foto> = {
     licenca: "CC BY-SA 4.0",
     url: CC_BY_SA_4,
   },
+
+  /* As quatro abaixo vêm do Flickr, com filtro de licença, e não do Commons.
+     Ficaram em 1024 px no lado maior porque é o tamanho em que foram
+     enviadas — não existe versão maior para pedir, e ampliar só inventaria
+     pixels. No cartão a imagem aparece com cerca de 300 px de largura, então
+     1024 sobra. Por isso também não têm variante -800: o arquivo inteiro já
+     é leve. */
+
+  "Praia de Itamambuca": {
+    src: "/imagens/ubatuba/praia-de-itamambuca-rio.webp",
+    alt: "A foz do rio Itamambuca encontrando o mar, com a Serra do Mar coberta de nuvens ao fundo",
+    autor: "Diego Torres Silvestre",
+    licenca: "CC BY 2.0",
+    url: CC_BY_2,
+    fonte: flickr("https://www.flickr.com/photos/3336/2426398054/"),
+    larguraCheia: 1024,
+  },
+  "Praia do Prumirim": {
+    src: "/imagens/ubatuba/praia-do-prumirim.webp",
+    alt: "Ondas quebrando sobre as pedras da Praia do Prumirim, com a ponta de mata ao fundo",
+    autor: "Rafael Acorsi",
+    licenca: "CC BY-SA 2.0",
+    url: CC_BY_SA_2,
+    fonte: flickr("https://www.flickr.com/photos/acorsi/3618976219/"),
+    larguraCheia: 1024,
+  },
+  "Ilha Anchieta": {
+    src: "/imagens/ubatuba/ilha-anchieta-praia.webp",
+    alt: "Árvore coberta de bromélias inclinada sobre a areia e a água esverdeada de uma praia da Ilha Anchieta",
+    autor: "Talita Ribeiro",
+    licenca: "CC BY 2.0",
+    url: CC_BY_2,
+    fonte: flickr("https://www.flickr.com/photos/talitaribeiro/3604408706/"),
+    larguraCheia: 1024,
+  },
+  /* Entrou o panorama da enseada, e não a foto mais nítida do mesmo
+     fotógrafo: nela um banhista aparece em primeiro plano, e ninguém pediu a
+     ele para ilustrar o site de uma organização. Aqui as pessoas são
+     pequenas e distantes, e a vista é a que identifica a ilha. */
+  "Ilha das Couves": {
+    src: "/imagens/ubatuba/ilha-das-couves-enseada.webp",
+    alt: "A enseada da Ilha das Couves em panorama: areia clara, água rasa e transparente, pedras e mata fechada dos dois lados",
+    autor: "Marcio Okabe",
+    licenca: "CC BY 2.0",
+    url: CC_BY_2,
+    fonte: flickr("https://www.flickr.com/photos/marciookabe/15570386253/"),
+    larguraCheia: 1024,
+  },
 };
 
 export function FotoLocal({ de }: { de: string }) {
@@ -167,7 +240,7 @@ export function FotoLocal({ de }: { de: string }) {
           de foto para mostrar miniaturas. */}
       <img
         src={f.src}
-        srcSet={`${f.src.replace(/\.webp$/, "-800.webp")} 800w, ${f.src} 2000w`}
+        srcSet={`${f.src.replace(/\.webp$/, "-800.webp")} 800w, ${f.src} ${f.larguraCheia ?? 2000}w`}
         sizes="(max-width: 767px) 92vw, 340px"
         alt={f.alt}
         className="w-full aspect-square object-cover"
@@ -185,7 +258,7 @@ export function FotoLocal({ de }: { de: string }) {
           >
             {f.licenca}
           </a>{" "}
-          · via Wikimedia Commons
+          · <Origem de={f.fonte} />
         </p>
       </figcaption>
     </figure>
@@ -206,7 +279,7 @@ export function FotoCartao({ de, recuo }: { de: string; recuo: string }) {
     <figure className={`${recuo} mb-4 overflow-hidden rounded-t-xl bg-gray-100`}>
       <img
         src={f.src}
-        srcSet={`${f.src.replace(/\.webp$/, "-800.webp")} 800w, ${f.src} 2000w`}
+        srcSet={`${f.src.replace(/\.webp$/, "-800.webp")} 800w, ${f.src} ${f.larguraCheia ?? 2000}w`}
         sizes="(max-width: 767px) 92vw, 300px"
         alt={f.alt}
         className="w-full h-40 object-cover"
@@ -222,9 +295,31 @@ export function FotoCartao({ de, recuo }: { de: string; recuo: string }) {
           className="underline hover:text-gray-700"
         >
           {f.licenca}
-        </a>
+        </a>{" "}
+        · <Origem de={f.fonte} />
       </figcaption>
     </figure>
+  );
+}
+
+/* De onde a foto veio, com link quando há um.
+ *
+ * Sem o campo `fonte` diz "Wikimedia Commons" sem link, que é como a legenda
+ * sempre foi — o acervo inteiro vinha de lá e o link ficava só na licença. */
+function Origem({ de }: { de?: Fonte }) {
+  if (!de) return <>via Wikimedia Commons</>;
+  return (
+    <>
+      via{" "}
+      <a
+        href={de.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline hover:text-gray-700"
+      >
+        {de.rotulo}
+      </a>
+    </>
   );
 }
 
