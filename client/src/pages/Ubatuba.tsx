@@ -66,14 +66,25 @@ const CREDITOS: Record<string, { autor: string; licenca: string; url: string }> 
     licenca: "CC BY-SA 4.0",
     url: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
+  joalpe: {
+    autor: "Joalpe",
+    licenca: "CC BY-SA 4.0",
+    url: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
 };
 
 /* Fotos dos pontos culturais, pelo nome do ponto. Só entram os que têm foto
    de verdade daquele lugar.
 
-   Ficaram sem foto a Aldeia Boa Vista, o Quilombo da Fazenda e o Quilombo do
-   Camburi: não há foto deles com licença livre, e a imagem de outra
-   comunidade no lugar diria ao leitor que aquelas pessoas são estas.
+   Seguem sem foto a Aldeia Boa Vista e o Quilombo do Camburi: não há foto
+   deles com licença livre, e a imagem de outra comunidade no lugar diria ao
+   leitor que aquelas pessoas são estas.
+
+   O Quilombo da Fazenda entrou pela casa de farinha, que é um dos roteiros de
+   turismo de base comunitária que a própria comunidade oferece. A foto é do
+   lugar, não das pessoas: o maquinário de moer sob o telhado. Ela não mostra
+   ninguém, o que aqui é uma vantagem — a imagem ilustra o ponto de visita sem
+   expor moradores que não foram consultados.
 
    Ficou de fora também a melhor foto das ruínas do presídio, um panorama do
    pátio: o próprio Commons a marca como "precisa de revisão de fonte", e a
@@ -83,6 +94,11 @@ const FOTOS_CULTURAIS: Record<
   string,
   { src: string; alt: string; credito: keyof typeof CREDITOS }
 > = {
+  "Quilombo da Fazenda": {
+    src: "/imagens/ubatuba/casa-da-farinha.webp",
+    alt: "Casa de farinha do Quilombo da Fazenda: roda d'água e maquinário de moer mandioca sob telhado de telha, apoiado em colunas de pedra",
+    credito: "joalpe",
+  },
   "Quilombo da Caçandoca": {
     src: "/imagens/ubatuba/quilombo-cacandoca.webp",
     alt: "Centro comunitário do Quilombo da Caçandoca, em meio à mata",
