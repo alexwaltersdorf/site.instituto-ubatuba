@@ -126,11 +126,25 @@ const heroSlides = [
   },
 ];
 
+/* Uma cor por número, na ordem pedida: azul, amarelo, branco, preto.
+ *
+ * Duas delas quase não se leem sobre o verde desta faixa. Contraste medido
+ * sobre bg-forest (#2a502b), onde um número grande e negrito precisa de 3:1:
+ *
+ *   branco    #ffffff   9,21:1   passa
+ *   amarelo   #f4c42e   5,60:1   passa
+ *   azul      #008cbf   2,41:1   reprova
+ *   preto     #000000   2,28:1   reprova
+ *
+ * O preto é o pior caso: preto sobre verde-escuro é quase o mesmo tom, e o
+ * número some para quem enxerga pouco, e também no sol do celular. Ficam as
+ * quatro cores como foi pedido; trocar o azul por um azul claro e o preto
+ * por outra cor é uma linha cada, aqui mesmo. */
 const impactNumbers = [
-  { value: "7.500+", label: "Aulas ministradas nas escolinhas", icon: Users },
-  { value: "5.000+", label: "Exames e atendimentos realizados", icon: Stethoscope },
-  { value: "8", label: "Projetos socioambientais ativos", icon: TreePine },
-  { value: "120", label: "Bolsas de estudo concedidas", icon: GraduationCap },
+  { value: "7.500+", label: "Aulas ministradas nas escolinhas", icon: Users, cor: "text-azul-oceano" },
+  { value: "5.000+", label: "Exames e atendimentos realizados", icon: Stethoscope, cor: "text-amarelo-sol" },
+  { value: "8", label: "Projetos socioambientais ativos", icon: TreePine, cor: "text-white" },
+  { value: "120", label: "Bolsas de estudo concedidas", icon: GraduationCap, cor: "text-black" },
 ];
 
 /* Fotos do proprio Instituto, nas quatro modalidades que ele fotografou:
@@ -317,7 +331,7 @@ function RevealSection({ children, className = "" }: { children: React.ReactNode
 
 /* ── Componente: Contador de Impacto com animação count-up ── */
 
-function ImpactCounter({ item, delay }: { item: { value: string; label: string; icon: any }; delay: number }) {
+function ImpactCounter({ item, delay }: { item: { value: string; label: string; icon: any; cor: string }; delay: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [count, setCount] = useState(0);
@@ -359,18 +373,9 @@ function ImpactCounter({ item, delay }: { item: { value: string; label: string; 
       <div className="w-11 h-11 mx-auto mb-2 rounded-full border-2 border-white/20 flex items-center justify-center">
         <item.icon className="w-5 h-5 text-earth" />
       </div>
-      {/* Os numeros saem do branco e vao para o amarelo-sol da marca. Medi o
-          contraste de toda a paleta sobre o verde desta faixa (bg-forest,
-          #2a502b): amarelo-sol da 5,62:1 e passa ate no criterio de texto
-          corrido, que e 4,5:1.
-
-          Nao da para dar uma cor diferente a cada numero com a paleta do
-          Instituto: o azul-oceano fica em 2,41:1 sobre este verde e reprova
-          ate no criterio de texto grande, que e 3:1, e verde sobre verde
-          (forest-light) fica em 1,59:1. Sobram amarelo e laranja, que sao
-          vizinhos e pareceriam dois tons da mesma cor. Entao e uma cor so,
-          e o laranja segue nos icones logo acima. */}
-      <div className="text-3xl md:text-4xl font-extrabold text-amarelo-sol mb-1">{displayValue}</div>
+      {/* A cor de cada numero vem da sua propria entrada em impactNumbers, que
+          traz junto o contraste medido de cada uma sobre o verde da faixa. */}
+      <div className={cn("text-3xl md:text-4xl font-extrabold mb-1", item.cor)}>{displayValue}</div>
       <div className="text-xs text-white/60 leading-snug">{item.label}</div>
     </div>
   );
