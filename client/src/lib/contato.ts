@@ -17,15 +17,15 @@ export const EMAIL = "ubatuba@institutoubatuba.org";
  * exige: o código do país e o número, sem o zero inicial, sem espaço, traço
  * ou parêntese. Aqui é o próprio 0800 — 55 + 800 125 0000.
  *
- * ATENÇÃO, e isto foi dito a quem decidiu: é provável que este link não
- * funcione. Um 0800 normalmente não se registra no WhatsApp, porque a
- * verificação depende de receber SMS ou uma chamada, que um número gratuito
- * de entrada não recebe. Se o número não estiver no WhatsApp, quem clicar vai
- * ver a tela "o número compartilhado por link é inválido".
+ * Sim, um 0800 no WhatsApp: funciona, e foi testado no celular. Fica o
+ * registro porque parece errado à primeira vista — a suposição comum é que
+ * um 0800 não se registra no WhatsApp, já que a verificação costuma depender
+ * de SMS ou chamada. Neste caso está registrado. Quem for mexer aqui não
+ * precisa "consertar" o que não está quebrado.
  *
- * Para corrigir, basta trocar esta linha por um celular com DDD (55, DDD,
- * número), e o botão passa a funcionar em todo o site. Deixar a string vazia
- * faz todo o WhatsApp do site desaparecer, sem quebrar nada. */
+ * Para trocar, basta esta linha: um celular com DDD (55, DDD, número), e o
+ * botão segue funcionando em todo o site. Deixar a string vazia faz todo o
+ * WhatsApp do site desaparecer, sem quebrar nada. */
 export const WHATSAPP = "558001250000";
 
 /** A primeira mensagem já escrita, para a conversa não começar em branco. */
