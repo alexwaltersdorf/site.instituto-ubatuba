@@ -126,25 +126,32 @@ const heroSlides = [
   },
 ];
 
-/* Uma cor por número, na ordem pedida: azul, amarelo, branco, preto.
+/* Uma cor por número: azul, amarelo, branco, laranja.
  *
- * Duas delas quase não se leem sobre o verde desta faixa. Contraste medido
- * sobre bg-forest (#2a502b), onde um número grande e negrito precisa de 3:1:
+ * O pedido era azul, amarelo, branco e preto. Os dois primeiros e o branco
+ * ficaram; o azul mudou de tom e o preto deu lugar ao laranja da marca,
+ * porque sobre o verde desta faixa os originais não se leem. Contraste
+ * medido sobre bg-forest (#2a502b), onde um número grande e negrito precisa
+ * de 3:1 e texto corrido precisa de 4,5:1:
  *
- *   branco    #ffffff   9,21:1   passa
- *   amarelo   #f4c42e   5,60:1   passa
- *   azul      #008cbf   2,41:1   reprova
- *   preto     #000000   2,28:1   reprova
+ *   branco          #ffffff   9,21:1
+ *   amarelo-sol     #f4c42e   5,60:1
+ *   azul claro      #7dd3fc   5,52:1   (azul-oceano dava 2,41:1)
+ *   laranja-praia   #ec9939   4,03:1   (preto dava 2,28:1)
  *
- * O preto é o pior caso: preto sobre verde-escuro é quase o mesmo tom, e o
- * número some para quem enxerga pouco, e também no sol do celular. Ficam as
- * quatro cores como foi pedido; trocar o azul por um azul claro e o preto
- * por outra cor é uma linha cada, aqui mesmo. */
+ * Preto legível sobre este verde não existe: é quase o mesmo tom, e o
+ * número some no sol do celular e para quem enxerga pouco. O laranja entrou
+ * no lugar por já ser cor da marca e ser a única restante que se distingue
+ * das outras três.
+ *
+ * O azul claro não é cor de manual: é o próprio azul-oceano clareado, com o
+ * mesmo matiz, para onde o original não pode ir. Está definido no tema como
+ * --color-azul-oceano-claro, com a nota de que serve só para fundo escuro. */
 const impactNumbers = [
-  { value: "7.500+", label: "Aulas ministradas nas escolinhas", icon: Users, cor: "text-azul-oceano" },
+  { value: "7.500+", label: "Aulas ministradas nas escolinhas", icon: Users, cor: "text-azul-oceano-claro" },
   { value: "5.000+", label: "Exames e atendimentos realizados", icon: Stethoscope, cor: "text-amarelo-sol" },
   { value: "8", label: "Projetos socioambientais ativos", icon: TreePine, cor: "text-white" },
-  { value: "120", label: "Bolsas de estudo concedidas", icon: GraduationCap, cor: "text-black" },
+  { value: "120", label: "Bolsas de estudo concedidas", icon: GraduationCap, cor: "text-earth" },
 ];
 
 /* Fotos do proprio Instituto, nas quatro modalidades que ele fotografou:
