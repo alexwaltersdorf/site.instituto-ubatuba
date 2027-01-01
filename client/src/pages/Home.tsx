@@ -126,11 +126,32 @@ const heroSlides = [
   },
 ];
 
+/* Uma cor por número: azul, amarelo, branco, laranja.
+ *
+ * O pedido era azul, amarelo, branco e preto. Os dois primeiros e o branco
+ * ficaram; o azul mudou de tom e o preto deu lugar ao laranja da marca,
+ * porque sobre o verde desta faixa os originais não se leem. Contraste
+ * medido sobre bg-forest (#2a502b), onde um número grande e negrito precisa
+ * de 3:1 e texto corrido precisa de 4,5:1:
+ *
+ *   branco          #ffffff   9,21:1
+ *   amarelo-sol     #f4c42e   5,60:1
+ *   azul claro      #7dd3fc   5,52:1   (azul-oceano dava 2,41:1)
+ *   laranja-praia   #ec9939   4,03:1   (preto dava 2,28:1)
+ *
+ * Preto legível sobre este verde não existe: é quase o mesmo tom, e o
+ * número some no sol do celular e para quem enxerga pouco. O laranja entrou
+ * no lugar por já ser cor da marca e ser a única restante que se distingue
+ * das outras três.
+ *
+ * O azul claro não é cor de manual: é o próprio azul-oceano clareado, com o
+ * mesmo matiz, para onde o original não pode ir. Está definido no tema como
+ * --color-azul-oceano-claro, com a nota de que serve só para fundo escuro. */
 const impactNumbers = [
-  { value: "7.500+", label: "Aulas ministradas nas escolinhas", icon: Users },
-  { value: "5.000+", label: "Exames e atendimentos realizados", icon: Stethoscope },
-  { value: "8", label: "Projetos socioambientais ativos", icon: TreePine },
-  { value: "120", label: "Bolsas de estudo concedidas", icon: GraduationCap },
+  { value: "7.500+", label: "Aulas ministradas nas escolinhas", icon: Users, cor: "text-azul-oceano-claro" },
+  { value: "5.000+", label: "Exames e atendimentos realizados", icon: Stethoscope, cor: "text-amarelo-sol" },
+  { value: "8", label: "Projetos socioambientais ativos", icon: TreePine, cor: "text-white" },
+  { value: "120", label: "Bolsas de estudo concedidas", icon: GraduationCap, cor: "text-earth" },
 ];
 
 /* Fotos do proprio Instituto, nas quatro modalidades que ele fotografou:
@@ -317,7 +338,7 @@ function RevealSection({ children, className = "" }: { children: React.ReactNode
 
 /* ── Componente: Contador de Impacto com animação count-up ── */
 
-function ImpactCounter({ item, delay }: { item: { value: string; label: string; icon: any }; delay: number }) {
+function ImpactCounter({ item, delay }: { item: { value: string; label: string; icon: any; cor: string }; delay: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [count, setCount] = useState(0);
@@ -359,18 +380,9 @@ function ImpactCounter({ item, delay }: { item: { value: string; label: string; 
       <div className="w-11 h-11 mx-auto mb-2 rounded-full border-2 border-white/20 flex items-center justify-center">
         <item.icon className="w-5 h-5 text-earth" />
       </div>
-      {/* Os numeros saem do branco e vao para o amarelo-sol da marca. Medi o
-          contraste de toda a paleta sobre o verde desta faixa (bg-forest,
-          #2a502b): amarelo-sol da 5,62:1 e passa ate no criterio de texto
-          corrido, que e 4,5:1.
-
-          Nao da para dar uma cor diferente a cada numero com a paleta do
-          Instituto: o azul-oceano fica em 2,41:1 sobre este verde e reprova
-          ate no criterio de texto grande, que e 3:1, e verde sobre verde
-          (forest-light) fica em 1,59:1. Sobram amarelo e laranja, que sao
-          vizinhos e pareceriam dois tons da mesma cor. Entao e uma cor so,
-          e o laranja segue nos icones logo acima. */}
-      <div className="text-3xl md:text-4xl font-extrabold text-amarelo-sol mb-1">{displayValue}</div>
+      {/* A cor de cada numero vem da sua propria entrada em impactNumbers, que
+          traz junto o contraste medido de cada uma sobre o verde da faixa. */}
+      <div className={cn("text-3xl md:text-4xl font-extrabold mb-1", item.cor)}>{displayValue}</div>
       <div className="text-xs text-white/60 leading-snug">{item.label}</div>
     </div>
   );
