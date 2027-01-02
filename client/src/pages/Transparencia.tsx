@@ -1854,10 +1854,10 @@ export default function Transparencia() {
             </Link>
             <a
               href="mailto:compliance@institutoubatuba.org"
-              className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/40 text-white font-semibold rounded-sm hover:bg-white/10 hover:border-white/70 transition-all"
+              className="inline-flex max-w-full items-center justify-center gap-2 px-8 py-4 border-2 border-white/40 text-white font-semibold rounded-sm hover:bg-white/10 hover:border-white/70 transition-all"
             >
-              <ExternalLink className="w-4 h-4" />
-              compliance@institutoubatuba.org
+              <ExternalLink className="w-4 h-4 shrink-0" />
+              <span className="break-all sm:break-normal">compliance@institutoubatuba.org</span>
             </a>
           </div>
         </div>
