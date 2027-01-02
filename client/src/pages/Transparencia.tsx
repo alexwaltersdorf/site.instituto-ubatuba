@@ -427,10 +427,20 @@ const anosOferecidos = competenciasOferecidas
 const achaCompetencia = (ano: number, mes: number) =>
   competencias.find((c) => c.ano === ano && c.mes === mes) ?? null;
 
-/* A competência que a página abre: a mais recente que tem documento. */
-const competenciaInicial = [...competencias].sort(
-  (a, b) => ordemDa(b.ano, b.mes) - ordemDa(a.ano, a.mes),
-)[0];
+/* A competência que a página abre: a mais recente cujo documento está em
+ * arquivo, e não simplesmente a mais recente de todas.
+ *
+ * O mês mais novo é o mais atual, mas hoje é um dos declarados, e dezembro
+ * ainda é o mês em que cai o décimo terceiro. Abrir numa competência
+ * conferida contra papel é coerente com o que a seção promete; quem quer o
+ * mês corrente o escolhe no seletor, a dois cliques. Se um dia nenhuma
+ * estiver documentada, abre na mais recente. */
+const competenciaInicial = (() => {
+  const recentePrimeiro = [...competencias].sort(
+    (a, b) => ordemDa(b.ano, b.mes) - ordemDa(a.ano, a.mes),
+  );
+  return recentePrimeiro.find((c) => c.documentada) ?? recentePrimeiro[0];
+})();
 
 const certificacoes = [
   {
@@ -612,19 +622,17 @@ function SecaoPessoal() {
             Mês
           </label>
           <Select value={String(mes)} onValueChange={(v) => setMes(Number(v))}>
-            {/* Largo o bastante para "Setembro — sem documento", que é o
-                rótulo mais comprido, caber sem cortar. */}
-            <SelectTrigger id="pessoal-mes" className="w-[17rem]"><SelectValue /></SelectTrigger>
+            {/* Só o nome do mês. A procedência não vem aqui: ela é do mês
+                escolhido, e aparece no selo junto da tabela, onde estão os
+                números a que se refere. Repeti-la em cada linha da lista
+                transforma a escolha do mês num texto para ler. */}
+            <SelectTrigger id="pessoal-mes" className="w-44"><SelectValue /></SelectTrigger>
             <SelectContent>
-              {mesesDoAno.map((m) => {
-                const c = achaCompetencia(ano, m);
-                return (
-                  <SelectItem key={m} value={String(m)}>
-                    {maiusculaInicial(nomesDosMeses[m - 1])}
-                    {!c ? " — sem documento" : c.documentada ? " · documento em arquivo" : ""}
-                  </SelectItem>
-                );
-              })}
+              {mesesDoAno.map((m) => (
+                <SelectItem key={m} value={String(m)}>
+                  {maiusculaInicial(nomesDosMeses[m - 1])}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         </div>
