@@ -3,7 +3,8 @@ import { Link } from "wouter";
 import {
   Shield, FileText, BarChart3, Scale, AlertTriangle, Award,
   ChevronDown, Download, ExternalLink, CheckCircle2,
-  Eye, Lock, Users, Globe, ArrowRight, Search, Send, Copy, Check
+  Eye, Lock, Users, Globe, ArrowRight, Search, Send, Copy, Check,
+  Building2, Briefcase, Wallet
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { cn } from "@/lib/utils";
@@ -319,6 +320,27 @@ const voluntarios = [
   { nome: "Matheus Martins Pereira Ferreira", cargo: "Conselheiro Membro", orgao: "Conselho Fiscal" },
 ];
 
+/* ── Terceirizados e contratados ───────────────────────────────────────────
+ *
+ * As outras duas formas de alguém trabalhar para o Instituto, ao lado do
+ * registrado em carteira e do voluntário.
+ *
+ * Terceirizado é serviço prestado por empresa contratada — a nota é da
+ * empresa, e não há vínculo com as pessoas que a executam. Contratado é
+ * pessoa física prestando serviço sem vínculo de emprego: autônomo, RPA.
+ *
+ * As duas listas estão vazias porque o Instituto não informou ninguém
+ * nelas. Ficam no filtro mesmo assim, e vazias à vista: categoria escondida
+ * e categoria sem ninguém parecem a mesma coisa de fora, e não são. Quem
+ * abre o filtro vê que a pergunta foi feita e que a resposta é nenhum.
+ *
+ * Havendo alguém, é só acrescentar à lista — os cartões, as tabelas e o
+ * total se viram sozinhos. */
+type Prestador = { nome: string; servico: string; desde: string; valorMensal: number };
+
+const terceirizados: Prestador[] = [];
+const contratados: Prestador[] = [];
+
 const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 /* Porcentagem escrita como se escreve em português: com vírgula. A largura da
@@ -427,10 +449,20 @@ const anosOferecidos = competenciasOferecidas
 const achaCompetencia = (ano: number, mes: number) =>
   competencias.find((c) => c.ano === ano && c.mes === mes) ?? null;
 
-/* A competência que a página abre: a mais recente que tem documento. */
-const competenciaInicial = [...competencias].sort(
-  (a, b) => ordemDa(b.ano, b.mes) - ordemDa(a.ano, a.mes),
-)[0];
+/* A competência que a página abre: a mais recente cujo documento está em
+ * arquivo, e não simplesmente a mais recente de todas.
+ *
+ * O mês mais novo é o mais atual, mas hoje é um dos declarados, e dezembro
+ * ainda é o mês em que cai o décimo terceiro. Abrir numa competência
+ * conferida contra papel é coerente com o que a seção promete; quem quer o
+ * mês corrente o escolhe no seletor, a dois cliques. Se um dia nenhuma
+ * estiver documentada, abre na mais recente. */
+const competenciaInicial = (() => {
+  const recentePrimeiro = [...competencias].sort(
+    (a, b) => ordemDa(b.ano, b.mes) - ordemDa(a.ano, a.mes),
+  );
+  return recentePrimeiro.find((c) => c.documentada) ?? recentePrimeiro[0];
+})();
 
 const certificacoes = [
   {
@@ -566,12 +598,81 @@ function CardCategoria({ cat, ativo, onSelect }: {
 
 const dadosDo = (id: string) => colaboradores.find((c) => c.id === id);
 
-/* A seção vive num componente próprio por causa do seletor: ele precisa de
- * estado, e prendê-lo aqui evita que a página inteira se redesenhe a cada
- * troca de mês. */
+/* As quatro formas de alguém trabalhar para o Instituto, na ordem em que
+ * aparecem. O filtro liga e desliga cada uma; tudo o que se vê na seção —
+ * cartões, tabelas e o total do fim — segue essa escolha. */
+const tiposDeVinculo = [
+  { id: "registrado", rotulo: "Registrados", legenda: "Carteira assinada, CLT" },
+  { id: "voluntario", rotulo: "Voluntários", legenda: "Sem nenhuma remuneração" },
+  { id: "terceirizado", rotulo: "Terceirizados", legenda: "Serviço prestado por empresa" },
+  { id: "contratado", rotulo: "Contratados", legenda: "Pessoa física sem vínculo de emprego" },
+] as const;
+
+type VinculoId = (typeof tiposDeVinculo)[number]["id"];
+
+const somaPrestadores = (lista: Prestador[]) =>
+  centavos(lista.reduce((t, p) => t + p.valorMensal, 0));
+
+/* ── Tabela de prestador, usada por terceirizados e por contratados ── */
+function TabelaPrestadores({ lista, coluna }: { lista: Prestador[]; coluna: string }) {
+  return (
+    <div className="card-elegant overflow-x-auto mb-8">
+      <table className="w-full min-w-[620px] text-sm border-collapse">
+        <thead>
+          <tr className="bg-forest text-white text-left">
+            <th className="px-4 py-3 font-semibold">{coluna}</th>
+            <th className="px-4 py-3 font-semibold">Serviço</th>
+            <th className="px-4 py-3 font-semibold">Desde</th>
+            <th className="px-4 py-3 font-semibold text-right">Valor no mês</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lista.map((p, i) => (
+            <tr key={p.nome} className={cn("border-t border-border", i % 2 === 1 && "bg-sand/50")}>
+              <td className="px-4 py-3 font-semibold text-foreground">{p.nome}</td>
+              <td className="px-4 py-3 text-muted-foreground">{p.servico}</td>
+              <td className="px-4 py-3 text-muted-foreground whitespace-nowrap">{p.desde}</td>
+              <td className="px-4 py-3 text-right tabular-nums font-semibold">{brl(p.valorMensal)}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr className="border-t-2 border-forest bg-sand">
+            <td className="px-4 py-3 font-bold text-foreground" colSpan={3}>
+              Total — {lista.length} {lista.length === 1 ? "prestador" : "prestadores"}
+            </td>
+            <td className="px-4 py-3 text-right tabular-nums font-bold text-forest">
+              {brl(somaPrestadores(lista))}
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  );
+}
+
+/* Categoria sem ninguém. Dizer que está vazia, e não sumir com ela: de fora
+ * não se distingue uma categoria escondida de uma sem gente. */
+function VinculoVazio({ titulo, explicacao }: { titulo: string; explicacao: string }) {
+  return (
+    <div className="card-elegant p-6 border-l-4 border-border mb-8">
+      <h4 className="font-bold text-foreground mb-1">{titulo}: nenhum</h4>
+      <p className="text-sm text-muted-foreground leading-relaxed">{explicacao}</p>
+    </div>
+  );
+}
+
+/* A seção vive num componente próprio por causa dos filtros: eles precisam
+ * de estado, e prendê-lo aqui evita que a página inteira se redesenhe a
+ * cada troca de mês ou de vínculo. */
 function SecaoPessoal() {
   const [ano, setAno] = useState(competenciaInicial.ano);
   const [mes, setMes] = useState(competenciaInicial.mes);
+  const [vinculos, setVinculos] = useState<VinculoId[]>(tiposDeVinculo.map((v) => v.id));
+
+  const mostra = (id: VinculoId) => vinculos.includes(id);
+  const alternar = (id: VinculoId) =>
+    setVinculos((atual) => (atual.includes(id) ? atual.filter((v) => v !== id) : [...atual, id]));
 
   const mesesDoAno = competenciasOferecidas.filter((c) => c.ano === ano).map((c) => c.mes).sort((a, b) => b - a);
 
@@ -591,50 +692,25 @@ function SecaoPessoal() {
   const publicadas = competencias.length;
   const comDocumento = competencias.filter((c) => c.documentada).length;
 
-  const seletor = (
-    <div className="card-elegant p-5 mb-8">
-      <div className="flex flex-wrap items-end gap-4">
-        <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1.5" htmlFor="pessoal-ano">
-            Ano
-          </label>
-          <Select value={String(ano)} onValueChange={(v) => trocarAno(Number(v))}>
-            <SelectTrigger id="pessoal-ano" className="w-32"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              {anosOferecidos.map((a) => (
-                <SelectItem key={a} value={String(a)}>{a}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div>
-          <label className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1.5" htmlFor="pessoal-mes">
-            Mês
-          </label>
-          <Select value={String(mes)} onValueChange={(v) => setMes(Number(v))}>
-            {/* Largo o bastante para "Setembro — sem documento", que é o
-                rótulo mais comprido, caber sem cortar. */}
-            <SelectTrigger id="pessoal-mes" className="w-[17rem]"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              {mesesDoAno.map((m) => {
-                const c = achaCompetencia(ano, m);
-                return (
-                  <SelectItem key={m} value={String(m)}>
-                    {maiusculaInicial(nomesDosMeses[m - 1])}
-                    {!c ? " — sem documento" : c.documentada ? " · documento em arquivo" : ""}
-                  </SelectItem>
-                );
-              })}
-            </SelectContent>
-          </Select>
-        </div>
-        <p className="text-sm text-muted-foreground pb-2.5">
-          {publicadas} competências publicadas desde a admissão,{" "}
-          {comDocumento} com documento em arquivo.
-        </p>
-      </div>
-    </div>
-  );
+  /* Quanto cada vínculo custa no mês, e quantas pessoas tem. Os dois totais
+     saem daqui, então nenhum número do rodapé é digitado à mão. */
+  const porVinculo: Record<VinculoId, { pessoas: number; custo: number }> = {
+    registrado: { pessoas: comp ? resumo.registrados : 0, custo: comp ? resumo.custo : 0 },
+    voluntario: { pessoas: voluntarios.length, custo: 0 },
+    terceirizado: { pessoas: terceirizados.length, custo: somaPrestadores(terceirizados) },
+    contratado: { pessoas: contratados.length, custo: somaPrestadores(contratados) },
+  };
+
+  const selecionados = tiposDeVinculo.filter((v) => mostra(v.id));
+  const totalPessoas = selecionados.reduce((t, v) => t + porVinculo[v.id].pessoas, 0);
+  const totalCusto = centavos(selecionados.reduce((t, v) => t + porVinculo[v.id].custo, 0));
+
+  const visual: Record<VinculoId, { borda: string; circulo: string; icone: string; numero: string; Icone: typeof Users }> = {
+    registrado: { borda: "border-forest", circulo: "bg-forest", icone: "text-white", numero: "text-forest", Icone: Users },
+    voluntario: { borda: "border-ocean", circulo: "bg-ocean", icone: "text-white", numero: "text-ocean", Icone: Award },
+    terceirizado: { borda: "border-earth", circulo: "bg-earth", icone: "text-forest", numero: "text-forest", Icone: Building2 },
+    contratado: { borda: "border-amarelo-sol", circulo: "bg-amarelo-sol", icone: "text-forest", numero: "text-forest", Icone: Briefcase },
+  };
 
   return (
     <section id="pessoal" className="section-padding">
@@ -643,251 +719,442 @@ function SecaoPessoal() {
           <span className="section-label block mb-4">Pessoal</span>
           <h2 className="section-title mx-auto mb-4">Quem trabalha e quanto custa</h2>
           <p className="section-subtitle mx-auto">
-            A folha de pagamento do Instituto, pessoa a pessoa, e o quadro de integrantes que atuam sem receber nada por isso.
+            Todas as formas de alguém trabalhar para o Instituto, pessoa a pessoa, e o que cada uma custa.
           </p>
         </div>
 
-        {seletor}
+        {/* ── Filtros ── */}
+        <div className="card-elegant p-5 mb-8">
+          <div className="flex flex-wrap items-end gap-4 mb-5">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1.5" htmlFor="pessoal-ano">
+                Ano
+              </label>
+              <Select value={String(ano)} onValueChange={(v) => trocarAno(Number(v))}>
+                <SelectTrigger id="pessoal-ano" className="w-32"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {anosOferecidos.map((a) => (
+                    <SelectItem key={a} value={String(a)}>{a}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1.5" htmlFor="pessoal-mes">
+                Mês
+              </label>
+              {/* Só o nome do mês. A procedência é do mês escolhido, não da
+                  lista, e aparece no selo junto da tabela. */}
+              <Select value={String(mes)} onValueChange={(v) => setMes(Number(v))}>
+                <SelectTrigger id="pessoal-mes" className="w-44"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {mesesDoAno.map((m) => (
+                    <SelectItem key={m} value={String(m)}>
+                      {maiusculaInicial(nomesDosMeses[m - 1])}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <p className="text-sm text-muted-foreground pb-2.5">
+              {publicadas} competências publicadas desde a admissão, {comDocumento} com documento em arquivo.
+            </p>
+          </div>
 
-        {!comp ? (
-          /* Mês sem documento. Dizer o que falta, em vez de repetir o mês
-             anterior ou estimar: a página só vale enquanto cada número tiver
-             papel por trás. */
-          <div className="card-elegant p-8 border-l-4 border-earth mb-12 text-center">
+          {/* Vínculos: botões que ligam e desligam, em vez de uma lista
+              suspensa, porque a escolha é de vários ao mesmo tempo e o
+              estado precisa ficar à vista sem abrir nada. */}
+          <fieldset className="border-t border-border pt-4">
+            <legend className="sr-only">Vínculos a incluir</legend>
+            <span className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2.5">
+              Incluir
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {tiposDeVinculo.map((v) => {
+                const ativo = mostra(v.id);
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    aria-pressed={ativo}
+                    onClick={() => alternar(v.id)}
+                    title={v.legenda}
+                    className={cn(
+                      "inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition",
+                      ativo
+                        ? "border-forest bg-forest text-white shadow-sm"
+                        : "border-border bg-white text-muted-foreground hover:border-forest/50 hover:text-foreground",
+                    )}
+                  >
+                    {ativo && <Check className="w-3.5 h-3.5" />}
+                    {v.rotulo}
+                    <span className={cn("tabular-nums", ativo ? "text-white/70" : "text-muted-foreground")}>
+                      {porVinculo[v.id].pessoas}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+        </div>
+
+        {selecionados.length === 0 ? (
+          <div className="card-elegant p-8 border-l-4 border-earth text-center">
             <AlertTriangle className="w-7 h-7 text-earth mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-foreground mb-2">
-              {maiusculaInicial(nomeDaCompetencia(ano, mes))} ainda não foi publicada
-            </h3>
-            <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
-              Esta página só publica competência de que exista documento — recibo de pagamento ou guia de recolhimento. Nenhum mês é estimado nem repetido do anterior, porque o desconto de INSS muda com a tabela da Receita e o bruto muda com férias e décimo terceiro. Assim que a contabilidade disponibilizar os documentos deste mês, ele entra aqui.
+            <h3 className="text-lg font-bold text-foreground mb-2">Nenhum vínculo selecionado</h3>
+            <p className="text-sm text-muted-foreground">
+              Escolha ao menos um dos quatro acima para ver quem trabalha para o Instituto.
             </p>
           </div>
         ) : (
           <>
-            {/* Cartões de resumo. A cor vem da tarja lateral e do círculo do
-                ícone; os números ficam em verde ou azul, que são as duas
-                cores da marca que se leem sobre fundo claro. */}
-            <div className="grid sm:grid-cols-3 gap-4 mb-10">
-              <div className="card-elegant p-6 border-l-4 border-forest">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-9 h-9 rounded-full bg-forest flex items-center justify-center shrink-0">
-                    <Users className="w-4 h-4 text-white" />
+            {/* ── Cartões, um por vínculo incluído ── */}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+              {selecionados.map((v) => {
+                const e = visual[v.id];
+                const d = porVinculo[v.id];
+                return (
+                  <div key={v.id} className={cn("card-elegant p-6 border-l-4", e.borda)}>
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className={cn("w-9 h-9 rounded-full flex items-center justify-center shrink-0", e.circulo)}>
+                        <e.Icone className={cn("w-4 h-4", e.icone)} />
+                      </div>
+                      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        {v.rotulo}
+                      </span>
+                    </div>
+                    <div className={cn("text-4xl font-extrabold mb-1", e.numero)}>{d.pessoas}</div>
+                    <p className="text-sm text-muted-foreground">
+                      {v.legenda} · {d.custo > 0 ? `${brl(d.custo)} no mês` : "sem custo para o Instituto"}
+                    </p>
                   </div>
-                  <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Registrados</span>
-                </div>
-                <div className="text-4xl font-extrabold text-forest mb-1">{resumo.registrados}</div>
-                <p className="text-sm text-muted-foreground">
-                  {resumo.registrados === 1 ? "colaborador com carteira assinada" : "colaboradores com carteira assinada"}
-                </p>
-              </div>
-
-              <div className="card-elegant p-6 border-l-4 border-ocean">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-9 h-9 rounded-full bg-ocean flex items-center justify-center shrink-0">
-                    <Award className="w-4 h-4 text-white" />
-                  </div>
-                  <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Voluntários</span>
-                </div>
-                <div className="text-4xl font-extrabold text-ocean mb-1">{voluntarios.length}</div>
-                <p className="text-sm text-muted-foreground">integrantes sem nenhuma remuneração</p>
-              </div>
-
-              <div className="card-elegant p-6 border-l-4 border-earth">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-9 h-9 rounded-full bg-earth flex items-center justify-center shrink-0">
-                    <BarChart3 className="w-4 h-4 text-forest" />
-                  </div>
-                  <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Custo no mês</span>
-                </div>
-                <div className="text-3xl font-extrabold text-forest mb-1">{brl(resumo.custo)}</div>
-                <p className="text-sm text-muted-foreground">
-                  remuneração bruta, INSS patronal, Terceiros, PIS e FGTS
-                </p>
-              </div>
+                );
+              })}
             </div>
 
-            {/* ── Folha de pagamento ── */}
-            <h3 className="text-xl font-bold text-foreground mb-2">Folha de pagamento</h3>
-            <p className="text-sm text-muted-foreground mb-4 flex flex-wrap items-center gap-x-2 gap-y-1.5">
-              {/* O selo de procedência fica junto do título da tabela, e não
-                  escondido numa nota de rodapé: quem olha os números tem de
-                  ver na mesma linha se eles saíram de papel conferido ou de
-                  declaração. */}
-              <span
-                className={cn(
-                  "inline-block rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap",
-                  comp.documentada ? "bg-forest text-white" : "bg-amarelo-sol text-forest",
-                )}
-              >
-                {comp.documentada ? "Documento em arquivo" : "Informado pelo Instituto"}
-              </span>
-              <span>
-                Competência de {nomeDaCompetencia(comp.ano, comp.mes)}. Fonte: {comp.fonte}.
-                <span className="md:hidden"> Deslize a tabela para o lado para ver todas as colunas.</span>
-              </span>
-            </p>
+            {/* ── Registrados ── */}
+            {mostra("registrado") && (
+              !comp ? (
+                <div className="card-elegant p-8 border-l-4 border-earth mb-8 text-center">
+                  <AlertTriangle className="w-7 h-7 text-earth mx-auto mb-3" />
+                  <h3 className="text-lg font-bold text-foreground mb-2">
+                    {maiusculaInicial(nomeDaCompetencia(ano, mes))} ainda não foi publicada
+                  </h3>
+                  <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
+                    Esta página só publica competência de que exista documento ou informação do Instituto. Nenhum mês é estimado nem repetido do anterior.
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <h3 className="text-xl font-bold text-foreground mb-2">Folha de pagamento</h3>
+                  <p className="text-sm text-muted-foreground mb-4 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                    {/* O selo de procedência fica junto do título da tabela, e
+                        não escondido numa nota de rodapé: quem olha os números
+                        tem de ver na mesma linha se eles saíram de papel
+                        conferido ou de declaração. */}
+                    <span
+                      className={cn(
+                        "inline-block rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap",
+                        comp.documentada ? "bg-forest text-white" : "bg-amarelo-sol text-forest",
+                      )}
+                    >
+                      {comp.documentada ? "Documento em arquivo" : "Informado pelo Instituto"}
+                    </span>
+                    <span>
+                      Competência de {nomeDaCompetencia(comp.ano, comp.mes)}. Fonte: {comp.fonte}.
+                      <span className="md:hidden"> Deslize a tabela para o lado para ver todas as colunas.</span>
+                    </span>
+                  </p>
 
-            <div className="card-elegant overflow-x-auto mb-6">
-              <table className="w-full min-w-[1100px] text-sm border-collapse">
-                <thead>
-                  <tr className="bg-forest text-white text-left">
-                    <th className="px-4 py-3 font-semibold">Nome e cargo</th>
-                    <th className="px-4 py-3 font-semibold">Vínculo</th>
-                    <th className="px-4 py-3 font-semibold">Admissão</th>
-                    <th className="px-4 py-3 font-semibold text-right">Salário base</th>
-                    <th className="px-4 py-3 font-semibold text-right">= Remuneração bruta</th>
-                    <th className="px-4 py-3 font-semibold text-right">− INSS</th>
-                    <th className="px-4 py-3 font-semibold text-right">− IRRF</th>
-                    <th className="px-4 py-3 font-semibold text-right">+ INSS patronal</th>
-                    <th className="px-4 py-3 font-semibold text-right">+ Terceiros e PIS</th>
-                    <th className="px-4 py-3 font-semibold text-right">+ FGTS</th>
-                    <th className="px-4 py-3 font-semibold text-right">= Custo para o Instituto</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {comp.linhas.map((p, i) => {
-                    const quem = dadosDo(p.id);
-                    const c = custoDe(p);
-                    return (
-                      <tr key={p.id} className={cn("border-t border-border", i % 2 === 1 && "bg-sand/50")}>
-                        <td className="px-4 py-4">
-                          <div className="font-semibold text-foreground">{quem?.nome}</div>
-                          <div className="text-muted-foreground">{quem?.cargo}</div>
-                          <div className="text-xs text-muted-foreground mt-1">CBO {quem?.cbo}</div>
-                        </td>
-                        <td className="px-4 py-4">
-                          <span className="inline-block rounded-full bg-forest px-2.5 py-1 text-xs font-semibold text-white whitespace-nowrap">
-                            {quem?.vinculo}
-                          </span>
-                        </td>
-                        <td className="px-4 py-4 text-muted-foreground whitespace-nowrap">{quem?.admissao}</td>
-                        <td className="px-4 py-4 text-right tabular-nums">{brl(p.salarioBase)}</td>
-                        <td className="px-4 py-4 text-right tabular-nums font-semibold text-foreground">{brl(p.bruto)}</td>
-                        <td className="px-4 py-4 text-right tabular-nums">{brl(p.inss)}</td>
-                        <td className="px-4 py-4 text-right tabular-nums">
-                          {p.irrf === 0 ? <span className="text-muted-foreground">isento</span> : brl(p.irrf)}
-                        </td>
-                        <td className="px-4 py-4 text-right tabular-nums">{brl(c.inssPatronal)}</td>
-                        <td className="px-4 py-4 text-right tabular-nums">{brl(c.terceirosPis)}</td>
-                        <td className="px-4 py-4 text-right tabular-nums">{brl(c.fgts)}</td>
-                        <td className="px-4 py-4 text-right tabular-nums font-bold text-forest">{brl(c.total)}</td>
+                  <div className="card-elegant overflow-x-auto mb-8">
+                    <table className="w-full min-w-[1100px] text-sm border-collapse">
+                      <thead>
+                        <tr className="bg-forest text-white text-left">
+                          <th className="px-4 py-3 font-semibold">Nome e cargo</th>
+                          <th className="px-4 py-3 font-semibold">Vínculo</th>
+                          <th className="px-4 py-3 font-semibold">Admissão</th>
+                          <th className="px-4 py-3 font-semibold text-right">Salário base</th>
+                          <th className="px-4 py-3 font-semibold text-right">= Remuneração bruta</th>
+                          <th className="px-4 py-3 font-semibold text-right">− INSS</th>
+                          <th className="px-4 py-3 font-semibold text-right">− IRRF</th>
+                          <th className="px-4 py-3 font-semibold text-right">+ INSS patronal</th>
+                          <th className="px-4 py-3 font-semibold text-right">+ Terceiros e PIS</th>
+                          <th className="px-4 py-3 font-semibold text-right">+ FGTS</th>
+                          <th className="px-4 py-3 font-semibold text-right">= Custo para o Instituto</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {comp.linhas.map((p, i) => {
+                          const quem = dadosDo(p.id);
+                          const c = custoDe(p);
+                          return (
+                            <tr key={p.id} className={cn("border-t border-border", i % 2 === 1 && "bg-sand/50")}>
+                              <td className="px-4 py-4">
+                                <div className="font-semibold text-foreground">{quem?.nome}</div>
+                                <div className="text-muted-foreground">{quem?.cargo}</div>
+                                <div className="text-xs text-muted-foreground mt-1">CBO {quem?.cbo}</div>
+                              </td>
+                              <td className="px-4 py-4">
+                                <span className="inline-block rounded-full bg-forest px-2.5 py-1 text-xs font-semibold text-white whitespace-nowrap">
+                                  {quem?.vinculo}
+                                </span>
+                              </td>
+                              <td className="px-4 py-4 text-muted-foreground whitespace-nowrap">{quem?.admissao}</td>
+                              <td className="px-4 py-4 text-right tabular-nums">{brl(p.salarioBase)}</td>
+                              <td className="px-4 py-4 text-right tabular-nums font-semibold text-foreground">{brl(p.bruto)}</td>
+                              <td className="px-4 py-4 text-right tabular-nums">{brl(p.inss)}</td>
+                              <td className="px-4 py-4 text-right tabular-nums">
+                                {p.irrf === 0 ? <span className="text-muted-foreground">isento</span> : brl(p.irrf)}
+                              </td>
+                              <td className="px-4 py-4 text-right tabular-nums">{brl(c.inssPatronal)}</td>
+                              <td className="px-4 py-4 text-right tabular-nums">{brl(c.terceirosPis)}</td>
+                              <td className="px-4 py-4 text-right tabular-nums">{brl(c.fgts)}</td>
+                              <td className="px-4 py-4 text-right tabular-nums font-bold text-forest">{brl(c.total)}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                      <tfoot>
+                        <tr className="border-t-2 border-forest bg-sand">
+                          <td className="px-4 py-3 font-bold text-foreground" colSpan={4}>
+                            Total — {resumo.registrados} {resumo.registrados === 1 ? "colaborador" : "colaboradores"}
+                          </td>
+                          <td className="px-4 py-3 text-right tabular-nums font-bold">{brl(resumo.bruto)}</td>
+                          <td className="px-4 py-3 text-right tabular-nums font-bold">{brl(resumo.inss)}</td>
+                          <td className="px-4 py-3 text-right tabular-nums font-bold">{brl(resumo.irrf)}</td>
+                          <td className="px-4 py-3 text-right tabular-nums font-bold">{brl(resumo.inssPatronal)}</td>
+                          <td className="px-4 py-3 text-right tabular-nums font-bold">{brl(resumo.terceirosPis)}</td>
+                          <td className="px-4 py-3 text-right tabular-nums font-bold">{brl(resumo.fgts)}</td>
+                          <td className="px-4 py-3 text-right tabular-nums font-bold text-forest">{brl(resumo.custo)}</td>
+                        </tr>
+                      </tfoot>
+                    </table>
+                  </div>
+                </>
+              )
+            )}
+
+            {/* ── Voluntários, logo abaixo dos registrados ── */}
+            {mostra("voluntario") && (
+              <>
+                <h3 className="text-xl font-bold text-foreground mb-2">Diretoria e Conselho Fiscal</h3>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Eleitos na Assembleia Geral de 10/04/2025. <strong className="text-foreground">Nenhum deles recebe do Instituto:</strong> não há salário, pró-labore, jeton, ajuda de custo nem reembolso fixo. A ata e os termos de posse estão em{" "}
+                  <LinkAncora href="/transparencia#doc-governanca" className="text-forest font-semibold underline underline-offset-2 hover:text-forest-dark">
+                    Governança
+                  </LinkAncora>.
+                </p>
+
+                <div className="card-elegant overflow-x-auto mb-8">
+                  <table className="w-full min-w-[620px] text-sm border-collapse">
+                    <thead>
+                      <tr className="bg-forest text-white text-left">
+                        <th className="px-4 py-3 font-semibold">Nome</th>
+                        <th className="px-4 py-3 font-semibold">Cargo</th>
+                        <th className="px-4 py-3 font-semibold">Órgão</th>
+                        <th className="px-4 py-3 font-semibold text-right">Remuneração</th>
                       </tr>
-                    );
-                  })}
-                </tbody>
-                <tfoot>
-                  <tr className="border-t-2 border-forest bg-sand">
-                    <td className="px-4 py-3 font-bold text-foreground" colSpan={4}>
-                      Total — {resumo.registrados} {resumo.registrados === 1 ? "colaborador" : "colaboradores"}
-                    </td>
-                    <td className="px-4 py-3 text-right tabular-nums font-bold">{brl(resumo.bruto)}</td>
-                    <td className="px-4 py-3 text-right tabular-nums font-bold">{brl(resumo.inss)}</td>
-                    <td className="px-4 py-3 text-right tabular-nums font-bold">{brl(resumo.irrf)}</td>
-                    <td className="px-4 py-3 text-right tabular-nums font-bold">{brl(resumo.inssPatronal)}</td>
-                    <td className="px-4 py-3 text-right tabular-nums font-bold">{brl(resumo.terceirosPis)}</td>
-                    <td className="px-4 py-3 text-right tabular-nums font-bold">{brl(resumo.fgts)}</td>
-                    <td className="px-4 py-3 text-right tabular-nums font-bold text-forest">{brl(resumo.custo)}</td>
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
+                    </thead>
+                    <tbody>
+                      {voluntarios.map((v, i) => (
+                        <tr key={v.nome} className={cn("border-t border-border", i % 2 === 1 && "bg-sand/50")}>
+                          <td className="px-4 py-3 font-semibold text-foreground">{v.nome}</td>
+                          <td className="px-4 py-3 text-muted-foreground">{v.cargo}</td>
+                          <td className="px-4 py-3 text-muted-foreground whitespace-nowrap">{v.orgao}</td>
+                          <td className="px-4 py-3 text-right">
+                            <span className="inline-block rounded-full bg-amarelo-sol px-2.5 py-1 text-xs font-bold text-forest whitespace-nowrap">
+                              R$ 0,00 · voluntário
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                    <tfoot>
+                      <tr className="border-t-2 border-forest bg-sand">
+                        <td className="px-4 py-3 font-bold text-foreground" colSpan={3}>
+                          Total — {voluntarios.length} integrantes voluntários
+                        </td>
+                        <td className="px-4 py-3 text-right tabular-nums font-bold text-forest">R$ 0,00</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </>
+            )}
 
-            {/* Do que é feito o custo: uma barra fina, como a da folha da
-                EMDURB. Os rótulos ficam fora dela, porque dentro a cor não
-                teria contraste suficiente. */}
-            <div className="card-elegant p-6 mb-6">
-              <h4 className="font-bold text-foreground mb-1">Do que é feito esse custo</h4>
-              <p className="text-sm text-muted-foreground mb-4">
-                De cada real que o Instituto gasta com pessoal, quanto chega ao colaborador como remuneração e quanto vai para os encargos.
-              </p>
-              <div className="flex h-6 w-full overflow-hidden rounded-full" role="presentation">
-                <div className="bg-forest" style={{ width: `${resumo.pctBruto}%` }} />
-                <div className="bg-ocean" style={{ width: `${resumo.pctInss}%` }} />
-                <div className="bg-earth" style={{ width: `${resumo.pctTerceiros}%` }} />
-                <div className="bg-amarelo-sol" style={{ width: `${resumo.pctFgts}%` }} />
-              </div>
-              <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                {[
-                  { cor: "bg-forest", rotulo: "Remuneração bruta", valor: resumo.bruto, fatia: resumo.pctBruto },
-                  { cor: "bg-ocean", rotulo: "INSS patronal", valor: resumo.inssPatronal, fatia: resumo.pctInss },
-                  { cor: "bg-earth", rotulo: "Terceiros e PIS", valor: resumo.terceirosPis, fatia: resumo.pctTerceiros },
-                  { cor: "bg-amarelo-sol", rotulo: "FGTS", valor: resumo.fgts, fatia: resumo.pctFgts },
-                ].map((f) => (
-                  <span key={f.rotulo} className="flex items-center gap-2">
-                    <span className={cn("w-3 h-3 rounded-full shrink-0", f.cor)} />
-                    <span className="text-foreground font-medium">{f.rotulo}</span>
-                    <span className="text-muted-foreground tabular-nums">{brl(f.valor)} · {pct(f.fatia)}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
+            {/* ── Terceirizados ── */}
+            {mostra("terceirizado") && (
+              <>
+                <h3 className="text-xl font-bold text-foreground mb-2">Terceirizados</h3>
+                {terceirizados.length > 0 ? (
+                  <>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Serviços prestados por empresa contratada. O pagamento é à empresa, contra nota fiscal; não há vínculo de emprego com as pessoas que executam o serviço.
+                    </p>
+                    <TabelaPrestadores lista={terceirizados} coluna="Empresa" />
+                  </>
+                ) : (
+                  <VinculoVazio
+                    titulo="Terceirizados"
+                    explicacao="O Instituto não mantém contrato de serviço terceirizado nesta competência. A categoria continua no filtro de propósito: de fora, uma categoria escondida e uma categoria sem ninguém parecem a mesma coisa, e não são."
+                  />
+                )}
+              </>
+            )}
 
-            {/* ── Encargos, linha por linha ── */}
-            <h3 className="text-xl font-bold text-foreground mb-2">Encargos do empregador</h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              Tudo o que o Instituto paga <strong className="text-foreground">além</strong> do salário. Nada disso sai do bolso de quem trabalha. Os sete primeiros são recolhidos numa guia única da Receita Federal; o FGTS à parte, no FGTS Digital.
-            </p>
+            {/* ── Contratados ── */}
+            {mostra("contratado") && (
+              <>
+                <h3 className="text-xl font-bold text-foreground mb-2">Contratados</h3>
+                {contratados.length > 0 ? (
+                  <>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Pessoas físicas prestando serviço sem vínculo de emprego — autônomos e recibos de pagamento a autônomo.
+                    </p>
+                    <TabelaPrestadores lista={contratados} coluna="Nome" />
+                  </>
+                ) : (
+                  <VinculoVazio
+                    titulo="Contratados"
+                    explicacao="Nenhum prestador pessoa física sem vínculo de emprego nesta competência. Todo o trabalho remunerado do Instituto passa pela folha, com carteira assinada."
+                  />
+                )}
+              </>
+            )}
 
-            <div className="card-elegant overflow-x-auto mb-6">
-              <table className="w-full min-w-[680px] text-sm border-collapse">
-                <thead>
-                  <tr className="bg-forest text-white text-left">
-                    <th className="px-4 py-3 font-semibold">Código</th>
-                    <th className="px-4 py-3 font-semibold">Contribuição</th>
-                    <th className="px-4 py-3 font-semibold text-right">Alíquota</th>
-                    <th className="px-4 py-3 font-semibold text-right">Valor no mês</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {encargosEmpregador.map((e, i) => (
-                    <tr key={e.nome} className={cn("border-t border-border", i % 2 === 1 && "bg-sand/50")}>
-                      <td className="px-4 py-3 tabular-nums text-muted-foreground">{e.codigo ?? "—"}</td>
-                      <td className="px-4 py-3">
-                        <div className="font-semibold text-foreground">{e.nome}</div>
-                        <div className="text-xs text-muted-foreground">{e.obs}</div>
-                      </td>
-                      <td className="px-4 py-3 text-right tabular-nums whitespace-nowrap">{pct(e.aliquota)}</td>
-                      <td className="px-4 py-3 text-right tabular-nums font-semibold text-foreground">
-                        {brl(valorEncargo(resumo.bruto, e.aliquota))}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-                <tfoot>
-                  <tr className="border-t-2 border-forest bg-sand">
-                    <td className="px-4 py-3 font-bold text-foreground" colSpan={2}>Total de encargos</td>
-                    <td className="px-4 py-3 text-right tabular-nums font-bold">
-                      {pct(centavos(aliquotaInssPatronal + aliquotaDemaisEncargos))}
-                    </td>
-                    <td className="px-4 py-3 text-right tabular-nums font-bold text-forest">{brl(resumo.encargos)}</td>
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
-
-            {/* A guia das alíquotas é de junho. Dizer isso em vez de
-                esconder, já que a página inteira se sustenta em os números
-                virem de documento. */}
-            <div className="card-elegant p-6 border-l-4 border-forest mb-6">
-              <div className="flex items-start gap-3">
-                <FileText className="w-5 h-5 text-forest shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="font-bold text-foreground mb-2">De onde vem cada número</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                    A folha de {nomeDaCompetencia(comp.ano, comp.mes)} vem de: {comp.fonte}.{" "}
-                    {comp.documentada
-                      ? "O documento está em arquivo e cada valor desta tabela foi conferido contra ele."
-                      : `O Instituto declarou que o recibo de todos os meses desde a admissão repete os mesmos valores, e são estes. O documento deste mês ainda não está em arquivo aqui: assim que chegar, a competência passa a constar como conferida, como já constam ${comDocumento} das ${publicadas}.`}
-                  </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                    As alíquotas dos encargos são da {encargosDocumento}, de {encargosCompetencia} — a guia mais recente de que dispomos. Como são percentuais fixos sobre a folha, valem para qualquer mês de mesma base.
-                  </p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    A guia confere a base duas vezes: o INSS retido do empregado é o mesmo {brl(200.68)} que está no recibo, e uma cota patronal de {brl(500)} a {pct(20)} só sai de uma folha de {brl(2500)}.
-                  </p>
+            {/* ── O total, fechando tudo o que está incluído ── */}
+            <div className="rounded-xl bg-forest text-white p-7 mb-10 shadow-sm">
+              <div className="flex flex-wrap items-start justify-between gap-6">
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+                    <Wallet className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-white mb-1">Total dos gastos com pessoal</h3>
+                    <p className="text-sm text-white/70 leading-relaxed max-w-md">
+                      {comp ? `Competência de ${nomeDaCompetencia(comp.ano, comp.mes)}.` : "Competência sem dados publicados."}{" "}
+                      {totalPessoas} {totalPessoas === 1 ? "pessoa" : "pessoas"} em{" "}
+                      {selecionados.length} {selecionados.length === 1 ? "vínculo" : "vínculos"}, com remuneração bruta e todos os encargos.
+                    </p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="text-4xl font-extrabold text-white tabular-nums">{brl(totalCusto)}</div>
+                  <p className="text-sm text-white/60">no mês</p>
                 </div>
               </div>
+              <dl className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 border-t border-white/20 pt-5">
+                {selecionados.map((v) => (
+                  <div key={v.id}>
+                    <dt className="text-xs font-semibold uppercase tracking-wide text-white/60">
+                      {v.rotulo} · {porVinculo[v.id].pessoas}
+                    </dt>
+                    <dd className="text-lg font-bold text-white tabular-nums">{brl(porVinculo[v.id].custo)}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
+
+            {comp && mostra("registrado") && (
+              <>
+                {/* Do que é feito o custo: uma barra fina, como a da folha da
+                    EMDURB. Os rótulos ficam fora dela, porque dentro a cor não
+                    teria contraste suficiente. */}
+                <div className="card-elegant p-6 mb-6">
+                  <h4 className="font-bold text-foreground mb-1">Do que é feito o custo da folha</h4>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    De cada real que o Instituto gasta com quem é registrado, quanto chega ao colaborador como remuneração e quanto vai para os encargos.
+                  </p>
+                  <div className="flex h-6 w-full overflow-hidden rounded-full" role="presentation">
+                    <div className="bg-forest" style={{ width: `${resumo.pctBruto}%` }} />
+                    <div className="bg-ocean" style={{ width: `${resumo.pctInss}%` }} />
+                    <div className="bg-earth" style={{ width: `${resumo.pctTerceiros}%` }} />
+                    <div className="bg-amarelo-sol" style={{ width: `${resumo.pctFgts}%` }} />
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                    {[
+                      { cor: "bg-forest", rotulo: "Remuneração bruta", valor: resumo.bruto, fatia: resumo.pctBruto },
+                      { cor: "bg-ocean", rotulo: "INSS patronal", valor: resumo.inssPatronal, fatia: resumo.pctInss },
+                      { cor: "bg-earth", rotulo: "Terceiros e PIS", valor: resumo.terceirosPis, fatia: resumo.pctTerceiros },
+                      { cor: "bg-amarelo-sol", rotulo: "FGTS", valor: resumo.fgts, fatia: resumo.pctFgts },
+                    ].map((f) => (
+                      <span key={f.rotulo} className="flex items-center gap-2">
+                        <span className={cn("w-3 h-3 rounded-full shrink-0", f.cor)} />
+                        <span className="text-foreground font-medium">{f.rotulo}</span>
+                        <span className="text-muted-foreground tabular-nums">{brl(f.valor)} · {pct(f.fatia)}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* ── Encargos, linha por linha ── */}
+                <h3 className="text-xl font-bold text-foreground mb-2">Encargos do empregador</h3>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Tudo o que o Instituto paga <strong className="text-foreground">além</strong> do salário. Nada disso sai do bolso de quem trabalha. Os sete primeiros são recolhidos numa guia única da Receita Federal; o FGTS à parte, no FGTS Digital.
+                </p>
+
+                <div className="card-elegant overflow-x-auto mb-6">
+                  <table className="w-full min-w-[680px] text-sm border-collapse">
+                    <thead>
+                      <tr className="bg-forest text-white text-left">
+                        <th className="px-4 py-3 font-semibold">Código</th>
+                        <th className="px-4 py-3 font-semibold">Contribuição</th>
+                        <th className="px-4 py-3 font-semibold text-right">Alíquota</th>
+                        <th className="px-4 py-3 font-semibold text-right">Valor no mês</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {encargosEmpregador.map((e, i) => (
+                        <tr key={e.nome} className={cn("border-t border-border", i % 2 === 1 && "bg-sand/50")}>
+                          <td className="px-4 py-3 tabular-nums text-muted-foreground">{e.codigo ?? "—"}</td>
+                          <td className="px-4 py-3">
+                            <div className="font-semibold text-foreground">{e.nome}</div>
+                            <div className="text-xs text-muted-foreground">{e.obs}</div>
+                          </td>
+                          <td className="px-4 py-3 text-right tabular-nums whitespace-nowrap">{pct(e.aliquota)}</td>
+                          <td className="px-4 py-3 text-right tabular-nums font-semibold text-foreground">
+                            {brl(valorEncargo(resumo.bruto, e.aliquota))}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                    <tfoot>
+                      <tr className="border-t-2 border-forest bg-sand">
+                        <td className="px-4 py-3 font-bold text-foreground" colSpan={2}>Total de encargos</td>
+                        <td className="px-4 py-3 text-right tabular-nums font-bold">
+                          {pct(centavos(aliquotaInssPatronal + aliquotaDemaisEncargos))}
+                        </td>
+                        <td className="px-4 py-3 text-right tabular-nums font-bold text-forest">{brl(resumo.encargos)}</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+
+                {/* A guia das alíquotas é de junho. Dizer isso em vez de
+                    esconder, já que a página inteira se sustenta em os números
+                    virem de documento. */}
+                <div className="card-elegant p-6 border-l-4 border-forest mb-6">
+                  <div className="flex items-start gap-3">
+                    <FileText className="w-5 h-5 text-forest shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="font-bold text-foreground mb-2">De onde vem cada número</h4>
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                        A folha de {nomeDaCompetencia(comp.ano, comp.mes)} vem de: {comp.fonte}.{" "}
+                        {comp.documentada
+                          ? "O documento está em arquivo e cada valor desta tabela foi conferido contra ele."
+                          : `O Instituto declarou que o recibo de todos os meses desde a admissão repete os mesmos valores, e são estes. O documento deste mês ainda não está em arquivo aqui: assim que chegar, a competência passa a constar como conferida, como já constam ${comDocumento} das ${publicadas}.`}
+                      </p>
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                        As alíquotas dos encargos são da {encargosDocumento}, de {encargosCompetencia} — a guia mais recente de que dispomos. Como são percentuais fixos sobre a folha, valem para qualquer mês de mesma base.
+                      </p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        A guia confere a base duas vezes: o INSS retido do empregado é o mesmo {brl(200.68)} que está no recibo, e uma cota patronal de {brl(500)} a {pct(20)} só sai de uma folha de {brl(2500)}.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}
           </>
         )}
 
@@ -907,50 +1174,6 @@ function SecaoPessoal() {
           </div>
         </div>
 
-        {/* ── Voluntários ── */}
-        <h3 className="text-xl font-bold text-foreground mb-2">Diretoria e Conselho Fiscal</h3>
-        <p className="text-sm text-muted-foreground mb-4">
-          Eleitos na Assembleia Geral de 10/04/2025. <strong className="text-foreground">Nenhum deles recebe do Instituto:</strong> não há salário, pró-labore, jeton, ajuda de custo nem reembolso fixo. A ata e os termos de posse estão em{" "}
-          <LinkAncora href="/transparencia#doc-governanca" className="text-forest font-semibold underline underline-offset-2 hover:text-forest-dark">
-            Governança
-          </LinkAncora>.
-        </p>
-
-        <div className="card-elegant overflow-x-auto mb-6">
-          <table className="w-full min-w-[620px] text-sm border-collapse">
-            <thead>
-              <tr className="bg-forest text-white text-left">
-                <th className="px-4 py-3 font-semibold">Nome</th>
-                <th className="px-4 py-3 font-semibold">Cargo</th>
-                <th className="px-4 py-3 font-semibold">Órgão</th>
-                <th className="px-4 py-3 font-semibold text-right">Remuneração</th>
-              </tr>
-            </thead>
-            <tbody>
-              {voluntarios.map((v, i) => (
-                <tr key={v.nome} className={cn("border-t border-border", i % 2 === 1 && "bg-sand/50")}>
-                  <td className="px-4 py-3 font-semibold text-foreground">{v.nome}</td>
-                  <td className="px-4 py-3 text-muted-foreground">{v.cargo}</td>
-                  <td className="px-4 py-3 text-muted-foreground whitespace-nowrap">{v.orgao}</td>
-                  <td className="px-4 py-3 text-right">
-                    <span className="inline-block rounded-full bg-amarelo-sol px-2.5 py-1 text-xs font-bold text-forest whitespace-nowrap">
-                      R$ 0,00 · voluntário
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr className="border-t-2 border-forest bg-sand">
-                <td className="px-4 py-3 font-bold text-foreground" colSpan={3}>
-                  Total — {voluntarios.length} integrantes voluntários
-                </td>
-                <td className="px-4 py-3 text-right tabular-nums font-bold text-forest">R$ 0,00</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-
         {/* ── Como ler ── */}
         <div className="card-elegant p-6 border-l-4 border-ocean">
           <div className="flex items-start gap-3">
@@ -960,6 +1183,11 @@ function SecaoPessoal() {
               <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-sm">
                 {[
                   ["Competência", "O mês a que os valores se referem. O seletor só oferece meses a partir da admissão do primeiro colaborador."],
+                  ["Incluir", "Liga e desliga cada um dos quatro vínculos. Tudo o que se vê abaixo — cartões, tabelas e o total — segue essa escolha, e o número no botão é quantas pessoas há em cada um."],
+                  ["Registrado", "Empregado com carteira assinada, regido pela CLT. Custa ao Instituto o salário mais todos os encargos."],
+                  ["Voluntário", "Integrante que atua sem receber nada por isso, como a lei do voluntariado prevê. Remuneração R$ 0,00 não é arredondamento: é ausência de pagamento."],
+                  ["Terceirizado", "Serviço prestado por empresa contratada. O pagamento vai à empresa contra nota fiscal, e o Instituto não tem vínculo com quem executa o serviço."],
+                  ["Contratado", "Pessoa física prestando serviço sem vínculo de emprego — autônomo, RPA. Não entra na folha nem gera FGTS."],
                   ["Documento em arquivo", "Selo verde: os valores do mês foram conferidos contra o recibo ou a guia, que estão guardados aqui. Selo amarelo, \u201cinformado pelo Instituto\u201d: os valores foram declarados pela organização, e o documento do mês ainda não está em arquivo."],
                   ["Salário base", "O valor combinado em contrato para o mês cheio, antes de qualquer acréscimo ou desconto."],
                   ["= Remuneração bruta", "Tudo o que a pessoa ganhou na competência: o salário base mais horas extras, adicionais e gratificações, quando houver."],
@@ -970,7 +1198,6 @@ function SecaoPessoal() {
                   ["+ FGTS", `${pct(aliquotaFgts)} sobre a remuneração, depositados pelo Instituto na conta vinculada do empregado. Não sai do salário: é custo a mais para a organização, e por isso entra no total.`],
                   ["= Custo para o Instituto", "Remuneração bruta mais INSS patronal, Terceiros, PIS e FGTS. É o que a organização desembolsa de fato com aquela pessoa no mês."],
                   ["CBO", "Classificação Brasileira de Ocupações, o código oficial da ocupação exercida."],
-                  ["Voluntário", "Integrante que atua sem receber nada por isso, como a lei do voluntariado prevê. Remuneração R$ 0,00 não é arredondamento: é ausência de pagamento."],
                 ].map(([termo, desc]) => (
                   <div key={termo}>
                     <dt className="font-semibold text-foreground">{termo}</dt>
