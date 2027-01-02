@@ -33,6 +33,15 @@
      entao le-se como o mesmo azul, mais claro. So para texto sobre fundo
      escuro: em fundo claro use o --color-azul-oceano. */
   --color-azul-oceano-claro: oklch(0.828 0.1013 230.3);
+  /* Azul Oceano Escuro #0079AB — o Azul Oceano aprofundado, para botao com
+     texto branco por cima. Tambem nao esta no manual: e a outra variacao
+     necessaria do #008CBF. Branco sobre o azul original da 3,82:1, que
+     reprova para texto pequeno (o minimo e 4,5:1); este da 4,86:1. Mantem
+     matiz e croma do original (233,2 / 0,1248), entao e o mesmo azul, so
+     mais fundo. Em cima dele o hover escurece, nunca clareia: a 90% de
+     opacidade sobre fundo claro a mistura cai para 4,12:1 e volta a
+     reprovar. */
+  --color-azul-oceano-escuro: oklch(0.540 0.1248 233.2);
   /* Areia #F6F1E7 — Fundo */
   --color-areia: oklch(0.959 0.0143 84.6);
   /* Tinta #122019 — Texto */
