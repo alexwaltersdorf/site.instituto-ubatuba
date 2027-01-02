@@ -43,7 +43,7 @@ export default function Footer() {
                 Cadastre-se e fique por dentro das ações do Instituto Ubatuba.
               </p>
             </div>
-            <form onSubmit={handleNewsletter} className="flex w-full md:w-auto gap-2">
+            <form onSubmit={handleNewsletter} className="flex w-full flex-col gap-2 md:w-auto md:flex-row">
               <input
                 type="email"
                 value={email}
@@ -51,19 +51,19 @@ export default function Footer() {
                 placeholder="Seu melhor e-mail"
                 required
                 disabled={subscribeMutation.isPending}
-                className="flex-1 md:w-72 px-4 py-3 bg-white/10 border border-white/20 rounded-sm text-white placeholder:text-white/40 text-sm focus:outline-none focus:border-ocean/60 transition-colors disabled:opacity-50"
+                className="w-full min-w-0 md:flex-1 md:w-72 px-4 py-3 bg-white/10 border border-white/20 rounded-sm text-white placeholder:text-white/40 text-sm focus:outline-none focus:border-ocean/60 transition-colors disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={subscribeMutation.isPending}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-ocean text-white font-semibold text-sm rounded-sm hover:bg-ocean/90 transition-all active:scale-[0.98] disabled:opacity-50"
+                className="inline-flex w-full md:w-auto items-center justify-center gap-2 px-6 py-3 bg-ocean text-white font-semibold text-sm rounded-sm hover:bg-ocean/90 transition-all active:scale-[0.98] disabled:opacity-50"
               >
                 {subscribeMutation.isPending ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
                 ) : (
                   <Send className="w-4 h-4" />
                 )}
-                <span className="hidden sm:inline">Inscrever</span>
+                <span>Inscrever</span>
               </button>
             </form>
           </div>
