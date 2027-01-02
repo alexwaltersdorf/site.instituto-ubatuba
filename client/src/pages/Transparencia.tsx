@@ -175,24 +175,25 @@ const alocacaoRecursos = [
  * vínculo, admissão. `competencias` guarda o que muda: os valores de cada
  * mês, uma linha por pessoa.
  *
- * SÓ ENTRA AQUI COMPETÊNCIA DE QUE SE TENHA O DOCUMENTO. Nada é estimado,
- * repetido do mês anterior nem deduzido de cabeça. Mês sem documento
- * aparece vazio no seletor, dizendo o que falta, e é assim que tem de ser:
- * uma página de transparência que preenche lacuna por conta própria deixa
- * de valer o que vale, e ninguém de fora tem como saber onde ela chutou.
+ * CADA MÊS DIZ DE ONDE VEIO. Dois têm documento em arquivo aqui: o recibo
+ * de outubro de 2026 e a DARF de junho de 2026. Os outros dezenove são
+ * valores que o Instituto informou, declarando que o recibo de todos os
+ * meses desde a admissão repete os mesmos números. A página diz qual é
+ * qual, em vez de deixar parecer que todos vieram de papel conferido.
  *
- * Em especial, não se copia o mês de trás para a frente. O desconto de INSS
- * muda quando muda a tabela da Receita, que é anual, então o mesmo salário
- * dá desconto diferente em 2025 e em 2026. Décimo terceiro e férias também
- * mudam o bruto do mês. Repetir valores seria publicar número errado.
+ * Essa distinção não é formalidade. Ela existe para que quem acompanha
+ * saiba o que foi verificado e o que foi declarado, e é o que separa esta
+ * página de uma que preenche lacuna por conta própria.
  *
- * PARA ACRESCENTAR UMA COMPETÊNCIA
+ * PARA ACRESCENTAR OU CORRIGIR UMA COMPETÊNCIA
  *
  * Do recibo de pagamento saem o salário base, o bruto, o INSS e o IRRF.
  * Não trazer o líquido nem o total de descontos junto, pelo motivo acima.
- * Entrou gente? Acrescentar em `colaboradores` e na linha do mês. Saiu?
- * Deixar de fora das competências seguintes; os meses antigos ficam como
- * estão, porque são o que de fato aconteceu.
+ * Chegando o recibo de um mês informado, pôr os valores dele em
+ * `competenciasFora` e o mês em `documentosEmArquivo`: ele deixa de ser
+ * declarado e passa a ser documentado. Entrou gente? Acrescentar em
+ * `colaboradores`. Saiu? Deixar de fora das competências seguintes; os
+ * meses antigos ficam como estão, porque são o que de fato aconteceu.
  *
  * Os nomes saem como os documentos os escrevem. A ata de eleição e posse
  * usa acentos mesmo em caixa-alta ("CUSTÓDIO"), então onde ela não acentua
@@ -214,25 +215,45 @@ const colaboradores = [
 const primeiraCompetencia = { ano: 2025, mes: 4 };
 const ultimaCompetencia = { ano: 2026, mes: 12 };
 
-const competencias = [
-  {
-    ano: 2026,
-    mes: 10,
-    fonte: "Recibo de pagamento de outubro de 2026",
-    linhas: [{ id: "eugenio", salarioBase: 2500, bruto: 2500, inss: 200.68, irrf: 0 }],
-  },
-  {
-    /* Este mês vem da guia, e não de recibo — mas vem inteiro dela. O bruto
-     * sai da cota patronal: R$ 500,00 a 20% só nascem de uma folha de
-     * R$ 2.500,00. O INSS do empregado é a linha 1082. E o IRRF é zero
-     * porque a guia não traz a linha 0561: se houvesse imposto retido, ela
-     * estaria lá. Nenhum dos três foi suposto. */
-    ano: 2026,
-    mes: 6,
-    fonte: "DARF nº 07.16.26184.8574030-5",
-    linhas: [{ id: "eugenio", salarioBase: 2500, bruto: 2500, inss: 200.68, irrf: 0 }],
-  },
-];
+/* Os valores que se repetem em todas as competências. O Instituto declarou
+ * que o recibo de Eugenio traz os mesmos números desde a admissão, e são
+ * estes — que é também o que consta dos dois documentos em arquivo. */
+const folhaPadrao = { salarioBase: 2500, bruto: 2500, inss: 200.68, irrf: 0 };
+
+/* Os meses cujo documento está em arquivo, com o papel que os prova.
+ *
+ * Junho de 2026 vem de guia, e não de recibo — mas vem inteiro dela. O bruto
+ * sai da cota patronal: R$ 500,00 a 20% só nascem de uma folha de
+ * R$ 2.500,00. O INSS do empregado é a linha 1082. E o IRRF é zero porque a
+ * guia não traz a linha 0561: se houvesse imposto retido, ela estaria lá.
+ * Nenhum dos três foi suposto. */
+const documentosEmArquivo: Record<string, string> = {
+  "2026-10": "Recibo de pagamento de outubro de 2026",
+  "2026-06": "DARF nº 07.16.26184.8574030-5",
+};
+
+const chaveCompetencia = (ano: number, mes: number) => `${ano}-${String(mes).padStart(2, "0")}`;
+
+/* Uma entrada por mês entre a admissão e o último mês fechado, cada uma
+ * marcada como documentada ou declarada. */
+const competencias = (() => {
+  const lista = [];
+  for (let ano = primeiraCompetencia.ano; ano <= ultimaCompetencia.ano; ano++) {
+    const de = ano === primeiraCompetencia.ano ? primeiraCompetencia.mes : 1;
+    const ate = ano === ultimaCompetencia.ano ? ultimaCompetencia.mes : 12;
+    for (let mes = de; mes <= ate; mes++) {
+      const documento = documentosEmArquivo[chaveCompetencia(ano, mes)];
+      lista.push({
+        ano,
+        mes,
+        documentada: Boolean(documento),
+        fonte: documento ?? "Valores informados pelo Instituto",
+        linhas: [{ id: "eugenio", ...folhaPadrao }],
+      });
+    }
+  }
+  return lista;
+})();
 
 /* ENCARGOS DO EMPREGADOR
  *
@@ -568,7 +589,7 @@ function SecaoPessoal() {
   const comp = achaCompetencia(ano, mes);
   const resumo = resumoDa(comp?.linhas ?? []);
   const publicadas = competencias.length;
-  const total = competenciasOferecidas.length;
+  const comDocumento = competencias.filter((c) => c.documentada).length;
 
   const seletor = (
     <div className="card-elegant p-5 mb-8">
@@ -595,17 +616,21 @@ function SecaoPessoal() {
                 rótulo mais comprido, caber sem cortar. */}
             <SelectTrigger id="pessoal-mes" className="w-[17rem]"><SelectValue /></SelectTrigger>
             <SelectContent>
-              {mesesDoAno.map((m) => (
-                <SelectItem key={m} value={String(m)}>
-                  {maiusculaInicial(nomesDosMeses[m - 1])}
-                  {achaCompetencia(ano, m) ? "" : " — sem documento"}
-                </SelectItem>
-              ))}
+              {mesesDoAno.map((m) => {
+                const c = achaCompetencia(ano, m);
+                return (
+                  <SelectItem key={m} value={String(m)}>
+                    {maiusculaInicial(nomesDosMeses[m - 1])}
+                    {!c ? " — sem documento" : c.documentada ? " · documento em arquivo" : ""}
+                  </SelectItem>
+                );
+              })}
             </SelectContent>
           </Select>
         </div>
         <p className="text-sm text-muted-foreground pb-2.5">
-          {publicadas} de {total} competências publicadas desde a admissão.
+          {publicadas} competências publicadas desde a admissão,{" "}
+          {comDocumento} com documento em arquivo.
         </p>
       </div>
     </div>
@@ -683,9 +708,23 @@ function SecaoPessoal() {
 
             {/* ── Folha de pagamento ── */}
             <h3 className="text-xl font-bold text-foreground mb-2">Folha de pagamento</h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              Competência de {nomeDaCompetencia(comp.ano, comp.mes)}. Fonte: {comp.fonte}.
-              <span className="md:hidden"> Deslize a tabela para o lado para ver todas as colunas.</span>
+            <p className="text-sm text-muted-foreground mb-4 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+              {/* O selo de procedência fica junto do título da tabela, e não
+                  escondido numa nota de rodapé: quem olha os números tem de
+                  ver na mesma linha se eles saíram de papel conferido ou de
+                  declaração. */}
+              <span
+                className={cn(
+                  "inline-block rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap",
+                  comp.documentada ? "bg-forest text-white" : "bg-amarelo-sol text-forest",
+                )}
+              >
+                {comp.documentada ? "Documento em arquivo" : "Informado pelo Instituto"}
+              </span>
+              <span>
+                Competência de {nomeDaCompetencia(comp.ano, comp.mes)}. Fonte: {comp.fonte}.
+                <span className="md:hidden"> Deslize a tabela para o lado para ver todas as colunas.</span>
+              </span>
             </p>
 
             <div className="card-elegant overflow-x-auto mb-6">
@@ -835,7 +874,13 @@ function SecaoPessoal() {
                 <div>
                   <h4 className="font-bold text-foreground mb-2">De onde vem cada número</h4>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                    A folha de {nomeDaCompetencia(comp.ano, comp.mes)} vem de: {comp.fonte}. As alíquotas dos encargos são da {encargosDocumento}, de {encargosCompetencia} — a guia mais recente de que dispomos. Como são percentuais fixos sobre a folha, valem para qualquer mês de mesma base.
+                    A folha de {nomeDaCompetencia(comp.ano, comp.mes)} vem de: {comp.fonte}.{" "}
+                    {comp.documentada
+                      ? "O documento está em arquivo e cada valor desta tabela foi conferido contra ele."
+                      : `O Instituto declarou que o recibo de todos os meses desde a admissão repete os mesmos valores, e são estes. O documento deste mês ainda não está em arquivo aqui: assim que chegar, a competência passa a constar como conferida, como já constam ${comDocumento} das ${publicadas}.`}
+                  </p>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                    As alíquotas dos encargos são da {encargosDocumento}, de {encargosCompetencia} — a guia mais recente de que dispomos. Como são percentuais fixos sobre a folha, valem para qualquer mês de mesma base.
                   </p>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     A guia confere a base duas vezes: o INSS retido do empregado é o mesmo {brl(200.68)} que está no recibo, e uma cota patronal de {brl(500)} a {pct(20)} só sai de uma folha de {brl(2500)}.
@@ -914,7 +959,8 @@ function SecaoPessoal() {
               <h4 className="font-bold text-foreground mb-3">Como ler esta página</h4>
               <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-sm">
                 {[
-                  ["Competência", "O mês a que os valores se referem. O seletor só oferece meses a partir da admissão do primeiro colaborador, e marca os que ainda não têm documento."],
+                  ["Competência", "O mês a que os valores se referem. O seletor só oferece meses a partir da admissão do primeiro colaborador."],
+                  ["Documento em arquivo", "Selo verde: os valores do mês foram conferidos contra o recibo ou a guia, que estão guardados aqui. Selo amarelo, \u201cinformado pelo Instituto\u201d: os valores foram declarados pela organização, e o documento do mês ainda não está em arquivo."],
                   ["Salário base", "O valor combinado em contrato para o mês cheio, antes de qualquer acréscimo ou desconto."],
                   ["= Remuneração bruta", "Tudo o que a pessoa ganhou na competência: o salário base mais horas extras, adicionais e gratificações, quando houver."],
                   ["− INSS", "Contribuição previdenciária descontada do empregado, pela tabela oficial. É desconto legal, igual para todo mundo na mesma faixa."],
@@ -1144,13 +1190,18 @@ export default function Transparencia() {
                         href={(doc as any).url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-forest hover:text-forest-dark transition-colors px-3 py-1.5 rounded-lg border border-forest/20 hover:border-forest/40 hover:bg-forest/5"
+                        /* Azul cheio com texto branco. O azul da marca sobre
+                         * branco daria 3,82:1, que reprova para texto deste
+                         * tamanho; por isso o tom escuro, que dá 4,86:1. O
+                         * hover escurece com brightness, e nunca clareia:
+                         * clarear derrubaria o contraste abaixo do mínimo. */
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-azul-oceano-escuro px-3.5 py-2 rounded-lg shadow-sm transition hover:brightness-90 hover:shadow-md active:scale-[0.98]"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         Abrir {doc.tipo}
                       </a>
                     ) : doc.status === "disponivel" ? (
-                      <button className="inline-flex items-center gap-1.5 text-xs font-medium text-forest hover:text-forest-dark transition-colors px-3 py-1.5 rounded-lg border border-forest/20 hover:border-forest/40 hover:bg-forest/5">
+                      <button className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-azul-oceano-escuro px-3.5 py-2 rounded-lg shadow-sm transition hover:brightness-90 hover:shadow-md active:scale-[0.98]">
                         <Download className="w-3.5 h-3.5" />
                         {doc.tipo}
                       </button>
