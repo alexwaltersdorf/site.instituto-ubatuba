@@ -49,6 +49,12 @@ export function LinkAncora({ href, onClick, ...resto }: Props) {
     e.preventDefault();
     alvo.scrollIntoView({ behavior: "smooth" });
     window.history.replaceState(null, "", `${local}#${ancora}`);
+    /* replaceState troca a âncora na barra de endereços sem avisar ninguém:
+     * não dispara hashchange. Uma página que reage à âncora — a de
+     * Transparência abre a categoria de documentos que a âncora nomeia —
+     * ficaria parada, e o link só rolaria a tela. Como já estamos na mesma
+     * página, ninguém mais vai avisar: avisamos aqui. */
+    window.dispatchEvent(new Event("hashchange"));
   }
 
   return <Link href={href} onClick={aoClicar} {...resto} />;

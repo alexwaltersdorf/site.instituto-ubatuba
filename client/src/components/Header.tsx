@@ -12,17 +12,49 @@ const subItems = [
   { href: "/contato", label: "Contato" },
 ];
 
+/* Os quatro primeiros levam às categorias de documentos da página de
+ * Transparência, que já sabem se abrir pela âncora: a página lê a âncora da
+ * URL e seleciona a categoria correspondente. Por isso os endereços repetem
+ * os nomes que estão lá (`doc-governanca`, `doc-oscip`...) — mudar um deles
+ * em Transparencia.tsx quebra o item daqui, e o link passa a só rolar a
+ * página sem abrir a categoria.
+ *
+ * "Financeiro" aponta para a categoria de documentos, onde estão as
+ * demonstrações financeiras, e não para a seção #financeiro mais abaixo, que
+ * é o texto sobre a aplicação dos recursos. Quem procura "Financeiro" num
+ * menu de transparência quer a prestação de contas.
+ *
+ * OSCIP vai em maiúsculas por ser sigla — Organização da Sociedade Civil de
+ * Interesse Público —, como já aparece na própria página.
+ *
+ * Emendas Parlamentares é página própria, não âncora. */
+const transparenciaItems = [
+  { href: "/transparencia#doc-governanca", label: "Governança" },
+  { href: "/transparencia#doc-oscip", label: "Certificação OSCIP" },
+  { href: "/transparencia#doc-certidoes", label: "Certidões Negativas" },
+  { href: "/transparencia#doc-financeiro", label: "Financeiro" },
+  { href: "/emendas-parlamentares", label: "Emendas Parlamentares" },
+];
+
 // Caminhos que mantêm o item "Sobre Nós" ativo
 const sobrePaths = subItems.map((i) => i.href);
+
+/* O mesmo para Transparência. Aqui o caminho é o que vem antes da âncora:
+ * `location` do wouter não traz a âncora, então comparar a URL inteira nunca
+ * daria certo. */
+const transparenciaPaths = transparenciaItems.map((i) => i.href.split("#")[0]);
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [transpOpen, setTranspOpen] = useState(false);
   const [mobileSobreOpen, setMobileSobreOpen] = useState(false);
+  const [mobileTranspOpen, setMobileTranspOpen] = useState(false);
   const [location] = useLocation();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const transpCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -33,12 +65,15 @@ export default function Header() {
   useEffect(() => {
     setMenuOpen(false);
     setDropdownOpen(false);
+    setTranspOpen(false);
     setMobileSobreOpen(false);
+    setMobileTranspOpen(false);
   }, [location]);
 
   const isHome = location === "/";
   const isLight = scrolled || !isHome;
   const sobreActive = sobrePaths.includes(location);
+  const transpActive = transparenciaPaths.includes(location);
 
   const openDropdown = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -47,6 +82,23 @@ export default function Header() {
   const scheduleClose = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => setDropdownOpen(false), 140);
+  };
+
+  const openTransp = () => {
+    if (transpCloseTimer.current) clearTimeout(transpCloseTimer.current);
+    setTranspOpen(true);
+  };
+  const scheduleCloseTransp = () => {
+    if (transpCloseTimer.current) clearTimeout(transpCloseTimer.current);
+    transpCloseTimer.current = setTimeout(() => setTranspOpen(false), 140);
+  };
+
+  /* Clicar num item que só muda a âncora não muda `location`, então o efeito
+     acima não dispara e o menu ficaria aberto sobre a página. */
+  const fecharMenus = () => {
+    setTranspOpen(false);
+    setMenuOpen(false);
+    setMobileTranspOpen(false);
   };
 
   return (
@@ -215,20 +267,77 @@ export default function Header() {
               Cursos
             </Link>
 
-            {/* Transparência */}
-            <Link
-              href="/transparencia"
-              className={cn(
-                "px-4 py-2 text-sm font-medium tracking-wide rounded-sm transition-all duration-200",
-                location === "/transparencia"
-                  ? isLight ? "text-forest bg-accent" : "text-white bg-white/15"
-                  : isLight
-                  ? "text-foreground/70 hover:text-forest hover:bg-accent/60"
-                  : "text-white/80 hover:text-white hover:bg-white/10"
-              )}
+            {/* Transparência (dropdown) */}
+            <div
+              className="relative"
+              onMouseEnter={openTransp}
+              onMouseLeave={scheduleCloseTransp}
             >
-              Transparência
-            </Link>
+              <button
+                onClick={() => setTranspOpen((v) => !v)}
+                className={cn(
+                  "flex items-center gap-1 px-4 py-2 text-sm font-medium tracking-wide rounded-sm transition-all duration-200",
+                  transpActive
+                    ? isLight ? "text-forest bg-accent" : "text-white bg-white/15"
+                    : isLight
+                    ? "text-foreground/70 hover:text-forest hover:bg-accent/60"
+                    : "text-white/80 hover:text-white hover:bg-white/10"
+                )}
+                aria-expanded={transpOpen}
+                aria-haspopup="true"
+              >
+                Transparência
+                <ChevronDown
+                  className={cn(
+                    "w-3.5 h-3.5 transition-transform duration-200",
+                    transpOpen && "rotate-180"
+                  )}
+                />
+              </button>
+
+              {/* Abre para a esquerda: é o último item da barra, e com
+                  left-0 "Emendas Parlamentares" sairia da tela. */}
+              <div
+                className={cn(
+                  "absolute right-0 top-full pt-2 w-64 transition-all duration-200 origin-top",
+                  transpOpen
+                    ? "opacity-100 visible translate-y-0"
+                    : "opacity-0 invisible -translate-y-1 pointer-events-none"
+                )}
+              >
+                <div className="bg-white rounded-md shadow-lg border border-border/50 overflow-hidden py-1.5">
+                  {/* A própria página, antes das suas partes: sem isto o
+                      menu engole o destino que o item sempre teve. */}
+                  <Link
+                    href="/transparencia"
+                    className={cn(
+                      "block px-4 py-2.5 text-sm font-medium transition-colors",
+                      location === "/transparencia"
+                        ? "text-forest bg-accent"
+                        : "text-foreground/75 hover:text-forest hover:bg-accent/60"
+                    )}
+                  >
+                    Transparência
+                  </Link>
+                  <div className="my-1 border-t border-border/50" />
+                  {transparenciaItems.map((item) => (
+                    <LinkAncora
+                      key={item.href}
+                      href={item.href}
+                      onClick={fecharMenus}
+                      className={cn(
+                        "block px-4 py-2.5 text-sm font-medium transition-colors",
+                        location === item.href
+                          ? "text-forest bg-accent"
+                          : "text-foreground/75 hover:text-forest hover:bg-accent/60"
+                      )}
+                    >
+                      {item.label}
+                    </LinkAncora>
+                  ))}
+                </div>
+              </div>
+            </div>
           </nav>
 
           {/* CTA Desktop */}
@@ -264,7 +373,11 @@ export default function Header() {
       <div
         className={cn(
           "lg:hidden overflow-hidden transition-all duration-300 ease-out bg-white border-t border-border/40",
-          menuOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
+          /* Era max-h-[600px]. Com os dois acordeões abertos a lista passa
+             disso e os últimos itens ficavam cortados, sem rolagem — o
+             "Apoie o Instituto" sumia. Agora o teto acompanha a tela e o
+             que exceder rola. */
+          menuOpen ? "max-h-[80vh] overflow-y-auto opacity-100" : "max-h-0 opacity-0"
         )}
       >
         <nav className="container py-4 flex flex-col gap-1">
@@ -371,18 +484,60 @@ export default function Header() {
             Cursos
           </Link>
 
-          {/* Transparência */}
-          <Link
-            href="/transparencia"
+          {/* Transparência (acordeão) */}
+          <button
+            onClick={() => setMobileTranspOpen((v) => !v)}
             className={cn(
-              "px-4 py-3 text-sm font-medium rounded-sm transition-colors",
-              location === "/transparencia"
+              "flex items-center justify-between px-4 py-3 text-sm font-medium rounded-sm transition-colors text-left",
+              transpActive
                 ? "text-forest bg-accent font-semibold"
                 : "text-foreground/70 hover:text-forest hover:bg-accent/60"
             )}
+            aria-expanded={mobileTranspOpen}
           >
             Transparência
-          </Link>
+            <ChevronDown
+              className={cn(
+                "w-4 h-4 transition-transform duration-200",
+                mobileTranspOpen && "rotate-180"
+              )}
+            />
+          </button>
+          <div
+            className={cn(
+              "overflow-hidden transition-all duration-300 ease-out",
+              mobileTranspOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+            )}
+          >
+            <div className="flex flex-col gap-1 pl-3 border-l-2 border-accent ml-4 my-1">
+              <Link
+                href="/transparencia"
+                className={cn(
+                  "px-4 py-2.5 text-sm font-medium rounded-sm transition-colors",
+                  location === "/transparencia"
+                    ? "text-forest bg-accent font-semibold"
+                    : "text-foreground/65 hover:text-forest hover:bg-accent/60"
+                )}
+              >
+                Transparência
+              </Link>
+              {transparenciaItems.map((item) => (
+                <LinkAncora
+                  key={item.href}
+                  href={item.href}
+                  onClick={fecharMenus}
+                  className={cn(
+                    "px-4 py-2.5 text-sm font-medium rounded-sm transition-colors",
+                    location === item.href
+                      ? "text-forest bg-accent font-semibold"
+                      : "text-foreground/65 hover:text-forest hover:bg-accent/60"
+                  )}
+                >
+                  {item.label}
+                </LinkAncora>
+              ))}
+            </div>
+          </div>
 
           <Link
             href="/apoie"
