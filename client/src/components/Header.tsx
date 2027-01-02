@@ -33,6 +33,10 @@ const transparenciaItems = [
   { href: "/transparencia#doc-oscip", label: "Certificação OSCIP" },
   { href: "/transparencia#doc-certidoes", label: "Certidões Negativas" },
   { href: "/transparencia#doc-financeiro", label: "Financeiro" },
+  /* "Pessoal" não é categoria de documento: é uma seção própria da página,
+   * com a folha de pagamento e o quadro de voluntários. Por isso a âncora
+   * não segue o prefixo `doc-`. */
+  { href: "/transparencia#pessoal", label: "Pessoal" },
   { href: "/emendas-parlamentares", label: "Emendas Parlamentares" },
 ];
 
